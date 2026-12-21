@@ -20,6 +20,7 @@ import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { SoftwareAndSpecs } from './components/SoftwareAndSpecs';
 import { ServicesAndEducation } from './components/ServicesAndEducation';
 import { EditablePortfolioGrid } from './components/EditablePortfolioGrid';
+import { ExtraSkillsSection } from './components/ExtraSkillsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { JrPantherChat } from './components/JrPantherChat';
@@ -201,7 +202,28 @@ export default function App() {
           onChangeProjects={(next) => handleUpdateField('projects', next)}
         />
 
-        {/* 8. Contact */}
+        {/* 07. Extra Skills (editable showcase, same layout as 05) */}
+        <ExtraSkillsSection
+          extraSkills={resumeState.extraSkills}
+          heading={resumeState.sectionTitles.extraSkills}
+          subtitle={resumeState.sectionTitles.extraSkillsSubtitle}
+          isEditMode={isEditMode}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              extraSkills: next,
+            })
+          }
+          onChangeSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              extraSkillsSubtitle: next,
+            })
+          }
+          onChangeExtraSkills={(next) => handleUpdateField('extraSkills', next)}
+        />
+
+        {/* 08. Contact */}
         <ContactSection
           name={resumeState.name}
           creativeIdentity={resumeState.creativeIdentity}

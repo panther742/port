@@ -68,7 +68,17 @@ export interface ContactDetails {
   availabilityNote: string;
 }
 
+export interface ExtraSkillItem {
+  id: string;
+  title: string;
+  description: string;
+  linkUrl: string;
+  imageUrl: string;
+}
+
 export interface SectionTitles {
+  extraSkills: string;
+  extraSkillsSubtitle: string;
   experience: string;
   experienceSubtitle: string;
   software: string;
@@ -92,7 +102,7 @@ export interface PantherResumeState {
   software: SoftwareEntry[];
   specializations: SpecializationEntry[];
   skills: string[];
-  extraSkills: string[];
+  extraSkills: ExtraSkillItem[];
   services: ServiceEntry[];
   education: EducationEntry[];
   projects: EditablePortfolioProject[];
@@ -136,6 +146,9 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   creativeIdentity: 'PANTHER',
   professionalTitle: 'Graphic Designer',
   sectionTitles: {
+    extraSkills: 'Extra Skills',
+    extraSkillsSubtitle:
+      'Beyond graphic design — AI builds, content creation, and marketing work.',
     experience: 'Career Progression',
     experienceSubtitle:
       'Verified studio employment history presented chronologically across distinct roles.',
@@ -155,10 +168,35 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   aboutMe:
     "I'm Parth, also known as Panther, a passionate Graphic Designer with 2 years of professional experience at Vihaan Art Studio and currently working at Ajmera Fashion. I specialize in CorelDRAW, Adobe Photoshop, vector artwork, logo design, branding, social media creatives, print design, and laser cutting artwork. I enjoy turning ideas into creative, visually appealing, and production-ready designs. I'm always eager to improve my skills, explore new creative possibilities, and grow as a designer.",
   extraSkills: [
-    'Jr.Panther AI (built an AI assistant with AI knowledge)',
-    'Instagram Content Creator',
-    'AI Development',
-    'Marketing Strategy',
+    {
+      id: 'xskill-jrpanther',
+      title: 'Jr.Panther AI',
+      description:
+        'Built Jr.Panther, my own AI assistant with AI knowledge that answers questions about my design work, skills and experience.',
+      linkUrl: '',
+      imageUrl: '',
+    },
+    {
+      id: 'xskill-insta',
+      title: 'Instagram Content Creator',
+      description: 'Creating reels, edits, and social media content with AI tools and creative direction.',
+      linkUrl: '',
+      imageUrl: '',
+    },
+    {
+      id: 'xskill-ai-dev',
+      title: 'AI Development',
+      description: 'Building and experimenting with AI tools, assistants, and workflow automations.',
+      linkUrl: '',
+      imageUrl: '',
+    },
+    {
+      id: 'xskill-marketing',
+      title: 'Marketing Strategy',
+      description: 'Planning content, promotion and branding strategies for creative projects and pages.',
+      linkUrl: '',
+      imageUrl: '',
+    },
   ],
   experiences: [
     {

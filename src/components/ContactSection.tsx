@@ -96,7 +96,7 @@ export function ContactSection({
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <RevealOnScroll>
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-mono text-[#F5B000] mb-2">07. Contact</p>
+            <p className="text-xs font-mono text-[#F5B000] mb-2">08. Contact</p>
             {isEditMode ? (
               <input
                 type="text"

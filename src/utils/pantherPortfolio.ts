@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v17';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v18';
 
 export interface ContactInquiryInput {
   name: string;
@@ -193,7 +193,17 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
         ? parsed.education
         : DEFAULT_PANTHER_STATE.education,
       extraSkills: Array.isArray(parsed.extraSkills)
-        ? parsed.extraSkills
+        ? parsed.extraSkills.map((item) =>
+            typeof item === 'string'
+              ? {
+                  id: `xskill-${(item as string).slice(0, 8).toLowerCase().replace(/\s+/g, '-')}`,
+                  title: item as string,
+                  description: '',
+                  linkUrl: '',
+                  imageUrl: '',
+                }
+              : item
+          )
         : DEFAULT_PANTHER_STATE.extraSkills,
       // Section 06 starts empty — user will add their own designs.
       projects: DEFAULT_PANTHER_STATE.projects,
