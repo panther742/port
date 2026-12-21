@@ -12,17 +12,17 @@ import {
 } from './pantherPortfolio';
 
 test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented software or experience', () => {
-  assert.equal(DEFAULT_PANTHER_STATE.name, 'Parth M Kachhad');
+  assert.equal(DEFAULT_PANTHER_STATE.name, 'Parth Ahir');
   assert.equal(DEFAULT_PANTHER_STATE.creativeIdentity, 'PANTHER');
   assert.equal(DEFAULT_PANTHER_STATE.experiences.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].company, 'Ajmera Fashion');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].role, 'Graphic Designer');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].statusLabel, 'Currently Working');
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[0].duration, 'Present / Ongoing');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[0].duration, '00 Years');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].company, 'Vihan Art Studio');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].location, 'Vesu, Surat');
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].duration, '2 Years');
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].role, '2nd & 3rd Graphics Designer');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].duration, '2.5 Years');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].role, 'Graphic Designer');
   assert.equal(DEFAULT_PANTHER_STATE.software.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.software[0].name, 'CorelDRAW');
   assert.equal(DEFAULT_PANTHER_STATE.software[0].proficiency, 99);
@@ -32,6 +32,10 @@ test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented s
   assert.equal(DEFAULT_PANTHER_STATE.skills.length, 7);
   assert.equal(DEFAULT_PANTHER_STATE.services.length, 5);
   assert.equal(DEFAULT_PANTHER_STATE.education.length, 2);
+  assert.equal(DEFAULT_PANTHER_STATE.contact.email, 'Parthahir3492@gmail.com');
+  assert.equal(DEFAULT_PANTHER_STATE.contact.phone, '+91 701640 3539');
+  assert.equal(DEFAULT_PANTHER_STATE.contact.linkedin, 'https://www.linkedin.com/in/panther-z7');
+  assert.equal(DEFAULT_PANTHER_STATE.contact.instagram, 'https://www.instagram.com/parth_z74/');
 });
 
 test('clampProficiency enforces 0–100 integer bounds', () => {
@@ -64,11 +68,18 @@ test('editable portfolio project cards filter, update, and remove cleanly', () =
 
 test('parseSavedPantherState gracefully falls back on malformed JSON and merges partial updates', () => {
   const fallback = parseSavedPantherState('{broken json');
-  assert.equal(fallback.name, 'Parth M Kachhad');
+  assert.equal(fallback.name, 'Parth Ahir');
 
   const merged = parseSavedPantherState(JSON.stringify({ aboutMe: 'Updated custom bio' }));
   assert.equal(merged.aboutMe, 'Updated custom bio');
   assert.equal(merged.software.length, 2);
+
+  const legacyContact = parseSavedPantherState(
+    JSON.stringify({ contact: { email: 'old@example.com' } })
+  );
+  assert.equal(legacyContact.contact.email, 'old@example.com');
+  assert.equal(legacyContact.contact.linkedin, DEFAULT_PANTHER_STATE.contact.linkedin);
+  assert.equal(legacyContact.contact.instagram, DEFAULT_PANTHER_STATE.contact.instagram);
 });
 
 test('validateContactForm rejects empty/invalid submissions and accepts complete inquiries', () => {

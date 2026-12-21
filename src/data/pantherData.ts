@@ -63,6 +63,8 @@ export interface ContactDetails {
   location: string;
   email: string;
   phone: string;
+  linkedin: string;
+  instagram: string;
   availabilityNote: string;
 }
 
@@ -101,7 +103,7 @@ export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
 ];
 
 export const DEFAULT_PANTHER_STATE: PantherResumeState = {
-  name: 'Parth M Kachhad',
+  name: 'Parth Ahir',
   creativeIdentity: 'PANTHER',
   professionalTitle: 'Graphic Designer',
   specializationLine: 'CorelDRAW Specialist | Vector Artist | Branding Designer',
@@ -113,7 +115,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       company: 'Ajmera Fashion',
       location: '',
       role: 'Graphic Designer',
-      duration: 'Present / Ongoing',
+      duration: '00 Years',
       statusLabel: 'Currently Working',
       orderLabel: '02',
       isCurrent: true,
@@ -122,8 +124,8 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       id: 'exp-vihan',
       company: 'Vihan Art Studio',
       location: 'Vesu, Surat',
-      role: '2nd & 3rd Graphics Designer',
-      duration: '2 Years',
+      role: 'Graphic Designer',
+      duration: '2.5 Years',
       statusLabel: 'Previous Experience',
       orderLabel: '01',
       isCurrent: false,
@@ -270,8 +272,10 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   ],
   contact: {
     location: 'Surat, Gujarat',
-    email: 'panther74200@gmail.com',
-    phone: '',
+    email: 'Parthahir3492@gmail.com',
+    phone: '+91 701640 3539',
+    linkedin: 'https://www.linkedin.com/in/panther-z7',
+    instagram: 'https://www.instagram.com/parth_z74/',
     availabilityNote: 'Available for graphic design, CorelDRAW vector artwork, branding, print, and laser cutting commissions.',
   },
 };

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import {
   PANTHER_ASSETS,
   type ContactDetails,
@@ -31,6 +31,13 @@ const SERVICE_LIST: ServiceCategory[] = [
   'Print Design',
   'Laser Cutting Design',
 ];
+
+function socialHandle(url: string, label: string): string {
+  const cleaned = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+  const parts = cleaned.split('/').filter(Boolean);
+  const handle = parts[parts.length - 1] ?? cleaned;
+  return handle ? `${label} · ${handle}` : label;
+}
 
 export function ContactSection({
   name,
@@ -164,6 +171,34 @@ export function ContactSection({
                 </label>
                 <label className="block">
                   <span className="text-[11px] font-mono text-[#9EA89A]">
+                    LinkedIn URL (optional)
+                  </span>
+                  <input
+                    type="url"
+                    value={contact.linkedin}
+                    placeholder="https://www.linkedin.com/in/your-profile"
+                    onChange={(e) =>
+                      onChangeContact({ ...contact, linkedin: e.target.value })
+                    }
+                    className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[11px] font-mono text-[#9EA89A]">
+                    Instagram URL (optional)
+                  </span>
+                  <input
+                    type="url"
+                    value={contact.instagram}
+                    placeholder="https://www.instagram.com/your-profile/"
+                    onChange={(e) =>
+                      onChangeContact({ ...contact, instagram: e.target.value })
+                    }
+                    className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[11px] font-mono text-[#9EA89A]">
                     Availability Note
                   </span>
                   <textarea
@@ -201,7 +236,40 @@ export function ContactSection({
                   {contact.phone && (
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-[#F5B000] shrink-0" />
-                      <span>{contact.phone}</span>
+                      <a
+                        href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                        className="hover:text-[#F5B000] underline underline-offset-4"
+                      >
+                        {contact.phone}
+                      </a>
+                    </div>
+                  )}
+
+                  {contact.linkedin && (
+                    <div className="flex items-center gap-3">
+                      <Linkedin className="w-4 h-4 text-[#F5B000] shrink-0" />
+                      <a
+                        href={contact.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F5B000] underline underline-offset-4 break-all"
+                      >
+                        {socialHandle(contact.linkedin, 'LinkedIn')}
+                      </a>
+                    </div>
+                  )}
+
+                  {contact.instagram && (
+                    <div className="flex items-center gap-3">
+                      <Instagram className="w-4 h-4 text-[#F5B000] shrink-0" />
+                      <a
+                        href={contact.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F5B000] underline underline-offset-4 break-all"
+                      >
+                        {socialHandle(contact.instagram, 'Instagram')}
+                      </a>
                     </div>
                   )}
                 </div>

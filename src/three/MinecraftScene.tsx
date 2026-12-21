@@ -1139,7 +1139,7 @@ export function MinecraftScene() {
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#181D19] p-6 text-center">
           <img
             src={PANTHER_ASSETS.parthRealPhoto}
-            alt="Parth M Kachhad portrait"
+            alt="Parth Ahir portrait"
             referrerPolicy="no-referrer"
             className="w-40 h-40 object-cover object-top mb-4 border-2 border-[#F5B000]"
           />

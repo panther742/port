@@ -83,7 +83,7 @@ export function HeroAboutPanther({
                   <div className="w-full h-full bg-[#090B09] overflow-hidden">
                     <img
                       src={PANTHER_ASSETS.parthRealPhoto}
-                      alt="Parth M Kachhad (PANTHER) portrait"
+                      alt="Parth Ahir (PANTHER) portrait"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-[50%_72%] scale-125"
                     />
@@ -216,17 +216,17 @@ export function HeroAboutPanther({
               {currentExp?.company ?? 'Ajmera Fashion'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {currentExp?.role ?? 'Graphic Designer'} · {currentExp?.duration ?? 'Present / Ongoing'}
+              {currentExp?.role ?? 'Graphic Designer'} · {currentExp?.duration ?? '00 Years'}
             </p>
           </div>
 
           <div className="mc-panel p-4">
-            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2 Years'} Experience</p>
+            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2.5 Years'} Experience</p>
             <p className="mt-1.5 font-display text-lg font-bold text-[#F2F4EE] leading-snug">
               {prevExp?.company ?? 'Vihan Art Studio'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? '2nd & 3rd Graphics Designer'}
+              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphic Designer'}
             </p>
           </div>
         </div>

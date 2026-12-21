@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v2';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v3';
 
 export interface ContactInquiryInput {
   name: string;
@@ -56,7 +56,7 @@ export function createEditableProjectCard(input: {
     id: `proj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     title: input.title.trim() || 'Untitled Design Project',
     category: input.category,
-    description: input.description.trim() || 'Custom graphic design work by Parth M Kachhad (PANTHER).',
+    description: input.description.trim() || 'Custom graphic design work by Parth Ahir (PANTHER).',
     toolUsed: input.toolUsed.trim() || 'CorelDRAW',
     imageUrl: input.imageUrl ?? null,
     isPlaceholderSlot: !input.imageUrl,
