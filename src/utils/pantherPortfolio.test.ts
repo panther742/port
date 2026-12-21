@@ -32,7 +32,7 @@ test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented s
   assert.equal(DEFAULT_PANTHER_STATE.software[1].name, 'Adobe Photoshop');
   assert.equal(DEFAULT_PANTHER_STATE.software[1].proficiency, 60);
   assert.equal(DEFAULT_PANTHER_STATE.specializations.length, 5);
-  assert.equal(DEFAULT_PANTHER_STATE.skills.length, 8);
+  assert.equal(DEFAULT_PANTHER_STATE.skills.length, 9);
   assert.equal(DEFAULT_PANTHER_STATE.services.length, 5);
   assert.equal(DEFAULT_PANTHER_STATE.education.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.contact.email, 'Parthahir3492@gmail.com');

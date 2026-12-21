@@ -234,6 +234,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     'Print Design & Prepress',
     'Typography',
     'Logo Design',
+    'Laser Cutting Design',
   ],
   services: [
     {
