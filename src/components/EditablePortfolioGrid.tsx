@@ -115,7 +115,7 @@ export function EditablePortfolioGrid({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                06. Explore Projects
+                05. Explore Projects
               </p>
               {isEditMode ? (
                 <input

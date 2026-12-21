@@ -19,6 +19,7 @@ import { HeroAboutPanther } from './components/HeroAboutPanther';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { SoftwareAndSpecs } from './components/SoftwareAndSpecs';
 import { ServicesAndEducation } from './components/ServicesAndEducation';
+import { ServicesShowcase } from './components/ServicesShowcase';
 import { EditablePortfolioGrid } from './components/EditablePortfolioGrid';
 import { ExtraSkillsSection } from './components/ExtraSkillsSection';
 import { ContactSection } from './components/ContactSection';
@@ -158,37 +159,21 @@ export default function App() {
           onChangeSoftware={(next) => handleUpdateField('software', next)}
         />
 
-        {/* 5. Creative Services + 6. Education & Certification */}
+        {/* 04. Foundation (Education) */}
         <ServicesAndEducation
-          services={resumeState.services}
           education={resumeState.education}
           foundationHeading={resumeState.sectionTitles.foundation}
-          servicesHeading={resumeState.sectionTitles.services}
-          servicesSubtitle={resumeState.sectionTitles.servicesSubtitle}
           isEditMode={isEditMode}
-          onChangeServicesSubtitle={(next) =>
-            handleUpdateField('sectionTitles', {
-              ...resumeState.sectionTitles,
-              servicesSubtitle: next,
-            })
-          }
           onChangeFoundationHeading={(next) =>
             handleUpdateField('sectionTitles', {
               ...resumeState.sectionTitles,
               foundation: next,
             })
           }
-          onChangeServicesHeading={(next) =>
-            handleUpdateField('sectionTitles', {
-              ...resumeState.sectionTitles,
-              services: next,
-            })
-          }
-          onChangeServices={(next) => handleUpdateField('services', next)}
           onChangeEducation={(next) => handleUpdateField('education', next)}
         />
 
-        {/* 7. Selected Portfolio Projects (Editable & Uploadable) */}
+        {/* 05. Explore Projects (editable gallery) */}
         <EditablePortfolioGrid
           projects={resumeState.projects}
           heading={resumeState.sectionTitles.gallery}
@@ -200,6 +185,27 @@ export default function App() {
             })
           }
           onChangeProjects={(next) => handleUpdateField('projects', next)}
+        />
+
+        {/* 06. Creative Services & Visual Mockup Showcase */}
+        <ServicesShowcase
+          services={resumeState.services}
+          heading={resumeState.sectionTitles.services}
+          subtitle={resumeState.sectionTitles.servicesSubtitle}
+          isEditMode={isEditMode}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              services: next,
+            })
+          }
+          onChangeSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              servicesSubtitle: next,
+            })
+          }
+          onChangeServices={(next) => handleUpdateField('services', next)}
         />
 
         {/* 07. Extra Skills (editable showcase, same layout as 05) */}
