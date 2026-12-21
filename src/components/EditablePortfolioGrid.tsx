@@ -25,6 +25,9 @@ import { RevealOnScroll } from './RevealOnScroll';
 
 interface EditablePortfolioGridProps {
   projects: EditablePortfolioProject[];
+  heading: string;
+  isEditMode: boolean;
+  onChangeHeading: (next: string) => void;
   onChangeProjects: (next: EditablePortfolioProject[]) => void;
 }
 
@@ -38,6 +41,9 @@ const SERVICE_OPTIONS: ServiceCategory[] = [
 
 export function EditablePortfolioGrid({
   projects,
+  heading,
+  isEditMode,
+  onChangeHeading,
   onChangeProjects,
 }: EditablePortfolioGridProps) {
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>('All');
@@ -94,19 +100,31 @@ export function EditablePortfolioGrid({
               <p className="text-xs font-mono text-[#F5B000] mb-2">
                 06. Selected Portfolio Projects
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Creative Gallery
-              </h2>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Gallery section heading"
+                  value={heading}
+                  onChange={(e) => onChangeHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {heading}
+                </h2>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleAddCard}
-              className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Project Card</span>
-            </button>
+            {isEditMode && (
+              <button
+                type="button"
+                onClick={handleAddCard}
+                className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Project Card</span>
+              </button>
+            )}
           </div>
         </RevealOnScroll>
 
@@ -148,7 +166,7 @@ export function EditablePortfolioGrid({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleProjects.map((project) => {
-              const isEditing = editingId === project.id;
+              const isEditing = isEditMode || editingId === project.id;
               return (
                 <article
                   key={project.id}
@@ -289,43 +307,22 @@ export function EditablePortfolioGrid({
                       </div>
                     )}
 
-                    {/* Action Bar */}
-                    <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                      <label className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                        <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
-                        <span>{project.imageUrl ? 'Replace Image' : 'Upload Design'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          aria-label={`Upload image for ${project.title}`}
-                          onChange={(e) =>
-                            handleFileUpload(project.id, e.target.files?.[0] ?? null)
-                          }
-                          className="sr-only"
-                        />
-                      </label>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setEditingId(isEditing ? null : project.id)}
-                          aria-label={isEditing ? `Save ${project.title}` : `Edit ${project.title}`}
-                          className={`px-2.5 py-1.5 text-xs font-medium inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
-                            isEditing ? 'mc-btn-emerald' : 'mc-btn text-[#D5DDD1]'
-                          }`}
-                        >
-                          {isEditing ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              <span>Save</span>
-                            </>
-                          ) : (
-                            <>
-                              <Edit3 className="w-3.5 h-3.5" />
-                              <span>Edit</span>
-                            </>
-                          )}
-                        </button>
+                    {/* Action Bar — only visible while Admin Panel Edit Mode is on */}
+                    {isEditMode && (
+                      <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <label className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+                          <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
+                          <span>{project.imageUrl ? 'Replace Image' : 'Upload Design'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            aria-label={`Upload image for ${project.title}`}
+                            onChange={(e) =>
+                              handleFileUpload(project.id, e.target.files?.[0] ?? null)
+                            }
+                            className="sr-only"
+                          />
+                        </label>
 
                         <button
                           type="button"
@@ -339,7 +336,7 @@ export function EditablePortfolioGrid({
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </article>
               );

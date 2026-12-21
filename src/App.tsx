@@ -77,14 +77,42 @@ export default function App() {
         {/* 2. Professional Experience */}
         <ExperienceTimeline
           experiences={resumeState.experiences}
+          heading={resumeState.sectionTitles.experience}
+          subtitle={resumeState.sectionTitles.experienceSubtitle}
           isEditMode={isEditMode}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              experience: next,
+            })
+          }
+          onChangeSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              experienceSubtitle: next,
+            })
+          }
           onChangeExperiences={(next) => handleUpdateField('experiences', next)}
         />
 
         {/* 3. Software & Tools */}
         <SoftwareAndSpecs
           software={resumeState.software}
+          heading={resumeState.sectionTitles.software}
+          subtitle={resumeState.sectionTitles.softwareSubtitle}
           isEditMode={isEditMode}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              software: next,
+            })
+          }
+          onChangeSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              softwareSubtitle: next,
+            })
+          }
           onChangeSoftware={(next) => handleUpdateField('software', next)}
         />
 
@@ -92,7 +120,28 @@ export default function App() {
         <ServicesAndEducation
           services={resumeState.services}
           education={resumeState.education}
+          foundationHeading={resumeState.sectionTitles.foundation}
+          servicesHeading={resumeState.sectionTitles.services}
+          servicesSubtitle={resumeState.sectionTitles.servicesSubtitle}
           isEditMode={isEditMode}
+          onChangeServicesSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              servicesSubtitle: next,
+            })
+          }
+          onChangeFoundationHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              foundation: next,
+            })
+          }
+          onChangeServicesHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              services: next,
+            })
+          }
           onChangeServices={(next) => handleUpdateField('services', next)}
           onChangeEducation={(next) => handleUpdateField('education', next)}
         />
@@ -100,6 +149,14 @@ export default function App() {
         {/* 7. Selected Portfolio Projects (Editable & Uploadable) */}
         <EditablePortfolioGrid
           projects={resumeState.projects}
+          heading={resumeState.sectionTitles.gallery}
+          isEditMode={isEditMode}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              gallery: next,
+            })
+          }
           onChangeProjects={(next) => handleUpdateField('projects', next)}
         />
 
@@ -108,6 +165,20 @@ export default function App() {
           name={resumeState.name}
           creativeIdentity={resumeState.creativeIdentity}
           specializationLine={resumeState.specializationLine}
+          heading={resumeState.sectionTitles.contact}
+          subtitle={resumeState.sectionTitles.contactSubtitle}
+          onChangeHeading={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              contact: next,
+            })
+          }
+          onChangeSubtitle={(next) =>
+            handleUpdateField('sectionTitles', {
+              ...resumeState.sectionTitles,
+              contactSubtitle: next,
+            })
+          }
           contact={resumeState.contact}
           isEditMode={isEditMode}
           loggedInquiries={loggedInquiries}

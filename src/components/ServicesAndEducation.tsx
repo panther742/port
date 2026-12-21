@@ -6,7 +6,13 @@ import { RevealOnScroll } from './RevealOnScroll';
 interface ServicesAndEducationProps {
   services: ServiceEntry[];
   education: EducationEntry[];
+  foundationHeading: string;
+  servicesHeading: string;
+  servicesSubtitle: string;
   isEditMode: boolean;
+  onChangeFoundationHeading: (next: string) => void;
+  onChangeServicesHeading: (next: string) => void;
+  onChangeServicesSubtitle: (next: string) => void;
   onChangeServices: (next: ServiceEntry[]) => void;
   onChangeEducation: (next: EducationEntry[]) => void;
 }
@@ -40,7 +46,13 @@ function IsometricVoxelIcon({ kind }: { kind: ServiceEntry['iconKey'] }) {
 export function ServicesAndEducation({
   services,
   education,
+  foundationHeading,
+  servicesHeading,
+  servicesSubtitle,
   isEditMode,
+  onChangeFoundationHeading,
+  onChangeServicesHeading,
+  onChangeServicesSubtitle,
   onChangeServices,
   onChangeEducation,
 }: ServicesAndEducationProps) {
@@ -65,9 +77,19 @@ export function ServicesAndEducation({
               <p className="text-xs font-mono text-[#F5B000] mb-2">
                 04. Education &amp; Certification
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Foundation
-              </h2>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Foundation section heading"
+                  value={foundationHeading}
+                  onChange={(e) => onChangeFoundationHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {foundationHeading}
+                </h2>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -139,12 +161,32 @@ export function ServicesAndEducation({
               <p className="text-xs font-mono text-[#F5B000] mb-2">
                 05. Creative Services
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Design Services &amp; Visual Mockup Showcase
-              </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-                Inspect each graphic design service with its 3D voxel block emblem and realistic production mockup.
-              </p>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Services section heading"
+                  value={servicesHeading}
+                  onChange={(e) => onChangeServicesHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {servicesHeading}
+                </h2>
+              )}
+              {isEditMode ? (
+                <textarea
+                  rows={2}
+                  aria-label="Services section subtitle"
+                  value={servicesSubtitle}
+                  onChange={(e) => onChangeServicesSubtitle(e.target.value)}
+                  className="mt-3 w-full mc-slot px-3 py-2 text-sm text-[#AEB9AB] leading-relaxed"
+                />
+              ) : (
+                <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
+                  {servicesSubtitle}
+                </p>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -162,7 +204,17 @@ export function ServicesAndEducation({
                   >
                     {isEditMode ? (
                       <div className="p-4 space-y-2">
-                        <p className="font-display text-sm text-[#F5B000]">{srv.title}</p>
+                        <input
+                          type="text"
+                          aria-label={`${srv.title} title`}
+                          value={srv.title}
+                          onChange={(e) =>
+                            handleServiceUpdate(srv.id, {
+                              title: e.target.value as ServiceEntry['title'],
+                            })
+                          }
+                          className="w-full mc-slot px-2.5 py-1.5 font-display text-sm text-[#F5B000]"
+                        />
                         <textarea
                           rows={2}
                           aria-label={`${srv.title} description`}
@@ -200,12 +252,18 @@ export function ServicesAndEducation({
             {activeService && (
               <div className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between">
                 <div className="relative aspect-[16/10] w-full mc-slot overflow-hidden">
-                  <img
-                    src={activeService.mockupUrl}
-                    alt={activeService.mockupAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                  {activeService.mockupUrl.trim() ? (
+                    <img
+                      src={activeService.mockupUrl}
+                      alt={activeService.mockupAlt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#8E9B8B]">
+                      No image selected
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D100D]/90 via-[#0D100D]/25 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
                     <div>

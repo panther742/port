@@ -478,8 +478,8 @@ export function AdminPanel({
                 </p>
                 <p className="text-[11px] text-[#9BA698] mt-0.5">
                   {isEditMode
-                    ? 'Edit Mode is ON — inline fields are visible on the page. Close this panel and edit any text on the site.'
-                    : 'Turn on Edit Mode to edit name, about, experience, services, projects & contact details inline on the page.'}
+                    ? 'Edit Mode is ON — every section heading, subtitle, text, image and card on the page is editable. Close this panel and edit anything directly on the site. Changes save automatically.'
+                    : 'Turn on Edit Mode to edit every heading, subtitle, text, image and card on the site (About, Experience, Software, Foundation, Services, Gallery, Contact) inline on the page.'}
                 </p>
               </div>
               <button

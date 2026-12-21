@@ -73,6 +73,15 @@ export function HeroAboutPanther({
                           className="mt-1 w-full mc-slot px-2.5 py-1.5 text-sm text-[#F2F4EE]"
                         />
                       </label>
+                      <label className="block">
+                        <span className="text-[11px] font-mono text-[#9EA89A]">Professional Title</span>
+                        <input
+                          type="text"
+                          value={state.professionalTitle}
+                          onChange={(e) => onUpdateField('professionalTitle', e.target.value)}
+                          className="mt-1 w-full mc-slot px-2.5 py-1.5 text-sm text-[#F2F4EE]"
+                        />
+                      </label>
                     </div>
                   ) : (
                     <>

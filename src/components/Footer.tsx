@@ -18,12 +18,12 @@ export function Footer({
       <div className="mc-grass-divider" aria-hidden="true" />
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <span className="w-12 h-12 p-0.5 bg-[#F5B000] border-2 border-[#090B09] shadow-[inset_2px_2px_0_#FFE37A,inset_-2px_-2px_0_#9E6B00] shrink-0">
+          <span className="w-12 h-12 flex items-center justify-center shrink-0 p-0.5 bg-[#090B09] border-2 border-[#F5B000] shadow-[inset_2px_2px_0_rgba(255,227,122,0.3),inset_-2px_-2px_0_rgba(158,107,0,0.45),0_3px_0_rgba(0,0,0,0.5)]">
             <img
-              src={PANTHER_ASSETS.pantherLogoMark}
-              alt="PANTHER gold panther logo"
+              src={PANTHER_ASSETS.pantherEmblemLogo}
+              alt="PANTHER golden roaring panther emblem"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center bg-[#090B09]"
+              className="w-full h-full object-contain object-center drop-shadow-[0_0_4px_rgba(245,176,0,0.35)]"
             />
           </span>
           <div>

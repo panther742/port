@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v5';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v6';
 
 export interface ContactInquiryInput {
   name: string;
@@ -120,6 +120,12 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
     return {
       ...DEFAULT_PANTHER_STATE,
       ...parsed,
+      sectionTitles: {
+        ...DEFAULT_PANTHER_STATE.sectionTitles,
+        ...(parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
+          ? parsed.sectionTitles
+          : {}),
+      },
       experiences: Array.isArray(parsed.experiences)
         ? parsed.experiences
         : DEFAULT_PANTHER_STATE.experiences,

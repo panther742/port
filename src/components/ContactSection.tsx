@@ -12,6 +12,10 @@ interface ContactSectionProps {
   name: string;
   creativeIdentity: string;
   specializationLine: string;
+  heading: string;
+  subtitle: string;
+  onChangeHeading: (next: string) => void;
+  onChangeSubtitle: (next: string) => void;
   contact: ContactDetails;
   isEditMode: boolean;
   loggedInquiries: LoggedInquiry[];
@@ -30,6 +34,10 @@ export function ContactSection({
   name,
   creativeIdentity,
   specializationLine,
+  heading,
+  subtitle,
+  onChangeHeading,
+  onChangeSubtitle,
   contact,
   isEditMode,
   loggedInquiries,
@@ -77,12 +85,32 @@ export function ContactSection({
         <RevealOnScroll>
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-mono text-[#F5B000] mb-2">07. Contact</p>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-              Start a Graphic Design Commission
-            </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-              Send project details for CorelDRAW vector artwork, logos, branding, print design, or laser cutting files.
-            </p>
+            {isEditMode ? (
+              <input
+                type="text"
+                aria-label="Contact section heading"
+                value={heading}
+                onChange={(e) => onChangeHeading(e.target.value)}
+                className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+              />
+            ) : (
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                {heading}
+              </h2>
+            )}
+            {isEditMode ? (
+              <textarea
+                rows={2}
+                aria-label="Contact section subtitle"
+                value={subtitle}
+                onChange={(e) => onChangeSubtitle(e.target.value)}
+                className="mt-3 w-full mc-slot px-3 py-2 text-sm text-[#AEB9AB] leading-relaxed"
+              />
+            ) : (
+              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
         </RevealOnScroll>
 

@@ -6,7 +6,11 @@ import { RevealOnScroll } from './RevealOnScroll';
 
 interface SoftwareAndSpecsProps {
   software: SoftwareEntry[];
+  heading: string;
+  subtitle: string;
   isEditMode: boolean;
+  onChangeHeading: (next: string) => void;
+  onChangeSubtitle: (next: string) => void;
   onChangeSoftware: (next: SoftwareEntry[]) => void;
 }
 
@@ -26,7 +30,11 @@ function PixelToolEmblem({ monogram, isCorel }: { monogram: string; isCorel: boo
 
 export function SoftwareAndSpecs({
   software,
+  heading,
+  subtitle,
   isEditMode,
+  onChangeHeading,
+  onChangeSubtitle,
   onChangeSoftware,
 }: SoftwareAndSpecsProps) {
   const handleSoftwareUpdate = (id: string, patch: Partial<SoftwareEntry>) => {
@@ -56,12 +64,32 @@ export function SoftwareAndSpecs({
               <p className="text-xs font-mono text-[#F5B000] mb-2">
                 03. Software &amp; Tools
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Core Production Toolkit
-              </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-                Exact resume-listed software proficiencies rendered as interactive 3D Minecraft tool cards.
-              </p>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Software section heading"
+                  value={heading}
+                  onChange={(e) => onChangeHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {heading}
+                </h2>
+              )}
+              {isEditMode ? (
+                <textarea
+                  rows={2}
+                  aria-label="Software section subtitle"
+                  value={subtitle}
+                  onChange={(e) => onChangeSubtitle(e.target.value)}
+                  className="mt-3 w-full mc-slot px-3 py-2 text-sm text-[#AEB9AB] leading-relaxed"
+                />
+              ) : (
+                <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
+                  {subtitle}
+                </p>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -79,9 +107,21 @@ export function SoftwareAndSpecs({
                           <div className="flex items-center gap-4">
                             <PixelToolEmblem monogram={item.monogram} isCorel={isCorel} />
                             <div>
-                              <p className="text-xs font-mono text-[#96A293]">
-                                {item.category}
-                              </p>
+                              {isEditMode ? (
+                                <input
+                                  type="text"
+                                  aria-label="Software category"
+                                  value={item.category}
+                                  onChange={(e) =>
+                                    handleSoftwareUpdate(item.id, { category: e.target.value })
+                                  }
+                                  className="mb-1 w-full mc-slot px-2.5 py-1 text-xs font-mono text-[#96A293]"
+                                />
+                              ) : (
+                                <p className="text-xs font-mono text-[#96A293]">
+                                  {item.category}
+                                </p>
+                              )}
                               {isEditMode ? (
                                 <input
                                   type="text"

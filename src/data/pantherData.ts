@@ -68,12 +68,26 @@ export interface ContactDetails {
   availabilityNote: string;
 }
 
+export interface SectionTitles {
+  experience: string;
+  experienceSubtitle: string;
+  software: string;
+  softwareSubtitle: string;
+  foundation: string;
+  services: string;
+  servicesSubtitle: string;
+  gallery: string;
+  contact: string;
+  contactSubtitle: string;
+}
+
 export interface PantherResumeState {
   name: string;
   creativeIdentity: string;
   professionalTitle: string;
   specializationLine: string;
   aboutMe: string;
+  sectionTitles: SectionTitles;
   experiences: ExperienceEntry[];
   software: SoftwareEntry[];
   specializations: SpecializationEntry[];
@@ -125,6 +139,22 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   name: 'Parth Ahir',
   creativeIdentity: 'PANTHER',
   professionalTitle: 'Graphic Designer',
+  sectionTitles: {
+    experience: 'Career Progression',
+    experienceSubtitle:
+      'Verified studio employment history presented chronologically across distinct roles.',
+    software: 'Core Production Toolkit',
+    softwareSubtitle:
+      'Exact resume-listed software proficiencies rendered as interactive 3D Minecraft tool cards.',
+    foundation: 'Foundation',
+    services: 'Design Services & Visual Mockup Showcase',
+    servicesSubtitle:
+      'Inspect each graphic design service with its 3D voxel block emblem and realistic production mockup.',
+    gallery: 'Creative Gallery',
+    contact: 'Start a Graphic Design Commission',
+    contactSubtitle:
+      'Send project details for CorelDRAW vector artwork, logos, branding, print design, or laser cutting files.',
+  },
   specializationLine: 'CorelDRAW Specialist | Vector Artist | Branding Designer',
   aboutMe:
     "I'm Parth, also known as Panther — a creative graphic designer specializing in CorelDRAW, vector artwork, logo design, branding, social media creatives, and laser cutting designs. I enjoy transforming creative ideas into high-quality, professional, print-ready visual designs.",
