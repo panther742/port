@@ -1,6 +1,5 @@
 import { ArrowDownRight, Edit3, RotateCcw, Check } from 'lucide-react';
 import { PANTHER_ASSETS, type PantherResumeState } from '../data/pantherData';
-import { MinecraftScene } from '../three/MinecraftScene';
 
 interface HeroAboutPantherProps {
   state: PantherResumeState;
@@ -72,10 +71,10 @@ export function HeroAboutPanther({
           </div>
         </div>
 
-        {/* 2-Column Hero Split: Left Identity + Parth Uploaded Character / Right Live 3D Minecraft World */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between mc-panel p-6 sm:p-7">
+        {/* Full-Width Hero Identity Panel (3D Minecraft World removed) */}
+        <div className="grid grid-cols-1 gap-8 items-stretch">
+          {/* Hero Identity Column */}
+          <div className="flex flex-col justify-between mc-panel p-6 sm:p-7">
             <div>
               {/* Parth's Uploaded Character Portrait + Name Lockup */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
@@ -186,10 +185,6 @@ export function HeroAboutPanther({
             </div>
           </div>
 
-          {/* Right Column: Live Interactive 3D Minecraft World & 3D Voxel Parth Character */}
-          <div className="lg:col-span-6">
-            <MinecraftScene />
-          </div>
         </div>
 
         {/* Full-Width 4-Column Verified Resume Highlights Row */}

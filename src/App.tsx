@@ -22,7 +22,6 @@ import { ServicesAndEducation } from './components/ServicesAndEducation';
 import { EditablePortfolioGrid } from './components/EditablePortfolioGrid';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { MinecraftHotbar } from './components/MinecraftHotbar';
 
 export default function App() {
   const [resumeState, setResumeState] = useState<PantherResumeState>(() =>
@@ -75,7 +74,7 @@ export default function App() {
       />
 
       <main>
-        {/* 1. About Panther + Live 3D Minecraft World & Parth Voxel Avatar */}
+        {/* 1. About Panther */}
         <HeroAboutPanther
           state={resumeState}
           isEditMode={isEditMode}
@@ -138,8 +137,6 @@ export default function App() {
         professionalTitle={resumeState.professionalTitle}
         location={resumeState.contact.location}
       />
-
-      <MinecraftHotbar />
     </div>
   );
 }
