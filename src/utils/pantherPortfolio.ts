@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v18';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v19';
 
 export interface ContactInquiryInput {
   name: string;
@@ -202,7 +202,9 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
                   linkUrl: '',
                   imageUrl: '',
                 }
-              : item
+              : item && item.id === 'xskill-jrpanther' && /^\s*Jr\.Panther AI\s*$/i.test(item.title ?? '')
+                ? { ...item, title: 'AI Knowledge' }
+                : item
           )
         : DEFAULT_PANTHER_STATE.extraSkills,
       // Section 06 starts empty — user will add their own designs.

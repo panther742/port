@@ -170,9 +170,9 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   extraSkills: [
     {
       id: 'xskill-jrpanther',
-      title: 'Jr.Panther AI',
+      title: 'AI Knowledge',
       description:
-        'Built Jr.Panther, my own AI assistant with AI knowledge that answers questions about my design work, skills and experience.',
+        'Built Jr.Panther AI, my own AI assistant that knows my design work, skills and experience.',
       linkUrl: '',
       imageUrl: '',
     },
