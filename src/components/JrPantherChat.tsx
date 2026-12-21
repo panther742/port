@@ -19,7 +19,11 @@ import {
   getJrPantherAiStatus,
   streamJrPantherAiAnswer,
 } from '../utils/jrPantherAi';
-import { loadAdminSettings, type AdminSettings } from '../utils/adminSettings';
+import {
+  ADMIN_SECRET_CODE,
+  loadAdminSettings,
+  type AdminSettings,
+} from '../utils/adminSettings';
 
 interface ChatMessage {
   id: string;
@@ -27,20 +31,25 @@ interface ChatMessage {
   content: string;
 }
 
-const BRAND_CRIMSON = '#EA0044';
+interface JrPantherChatProps {
+  /** Opens the hidden Admin Panel (triggered by typing the secret code). */
+  onOpenAdmin: () => void;
+}
+
+// Minecraft yellow theme — matches the portfolio's pixel-bevel design system.
+const GOLD = '#F5B000';
+const GOLD_LIGHT = '#FFE37A';
+const GOLD_DARK = '#9E6B00';
+const GOLD_INK = '#121512';
 const WORD_DELAY_MS = 26;
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function isWebUrl(url: string): boolean {
-  return /^https?:\/\//i.test(url);
-}
-
 /**
  * Renders a single line of assistant text with **bold**, `code`, clickable URLs
- * and clickable email addresses.
+ * and clickable email addresses using the Minecraft gold theme.
  */
 function renderInline(line: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -59,7 +68,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
 
     if (token.startsWith('**') && token.endsWith('**')) {
       nodes.push(
-        <strong key={key} className="font-semibold text-[#F4F4FA]">
+        <strong key={key} className="font-semibold text-[#FFE37A]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -67,7 +76,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="px-1.5 py-0.5 rounded bg-[#23232e] text-[#F4F4FA] font-mono text-[12px]"
+          className="px-1.5 py-0.5 bg-[#0F120F] border border-[#3A3020] text-[#FFD04D] font-mono text-[12px]"
         >
           {token.slice(1, -1)}
         </code>
@@ -79,7 +88,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
           href={token}
           target={token.startsWith('mailto:') ? undefined : '_blank'}
           rel="noopener noreferrer"
-          className="text-[#FF4D7D] underline underline-offset-2 hover:text-[#FF7A9E] break-all"
+          className="text-[#F5B000] underline underline-offset-2 hover:text-[#FFD04D] break-all"
         >
           {token}
         </a>
@@ -89,7 +98,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
         <a
           key={key}
           href={`mailto:${token}`}
-          className="text-[#FF4D7D] underline underline-offset-2 hover:text-[#FF7A9E] break-all"
+          className="text-[#F5B000] underline underline-offset-2 hover:text-[#FFD04D] break-all"
         >
           {token}
         </a>
@@ -110,7 +119,7 @@ function AssistantText({ content, streaming }: { content: string; streaming: boo
   const lines = content.split('\n');
 
   return (
-    <div className="text-[13.5px] leading-relaxed text-[#E4E4EC] whitespace-pre-wrap break-words">
+    <div className="text-[13.5px] leading-relaxed text-[#E9EDE4] whitespace-pre-wrap break-words">
       {lines.map((line, lineIdx) => {
         const isLastLine = lineIdx === lines.length - 1;
         if (line.trim() === '') {
@@ -120,19 +129,12 @@ function AssistantText({ content, streaming }: { content: string; streaming: boo
         if (bulletMatch) {
           const indent = (bulletMatch[1].length > 0 ? 1 : 0) * 14;
           return (
-            <div
-              key={lineIdx}
-              className="flex gap-2"
-              style={{ paddingLeft: indent }}
-            >
-              <span className="text-[#EA0044] shrink-0 select-none">•</span>
+            <div key={lineIdx} className="flex gap-2" style={{ paddingLeft: indent }}>
+              <span className="text-[#F5B000] shrink-0 select-none">▪</span>
               <span className="min-w-0">
                 {renderInline(bulletMatch[3], `l${lineIdx}`)}
                 {streaming && isLastLine && (
-                  <span
-                    aria-hidden="true"
-                    className="jr-panther-cursor"
-                  />
+                  <span aria-hidden="true" className="jr-panther-cursor" />
                 )}
               </span>
             </div>
@@ -151,7 +153,7 @@ function AssistantText({ content, streaming }: { content: string; streaming: boo
   );
 }
 
-export function JrPantherChat() {
+export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -239,10 +241,7 @@ export function JrPantherChat() {
     async (userMessage: string, history: JrPantherTurn[]) => {
       const runId = ++streamRunIdRef.current;
       const assistantId = `assistant-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      setMessages((prev) => [
-        ...prev,
-        { id: assistantId, role: 'assistant', content: '' },
-      ]);
+      setMessages((prev) => [...prev, { id: assistantId, role: 'assistant', content: '' }]);
       setIsStreaming(true);
 
       const controller = new AbortController();
@@ -300,6 +299,15 @@ export function JrPantherChat() {
       const text = rawText.trim();
       if (!text || isStreamingRef.current) return;
 
+      // Secret code unlocks the hidden Admin Panel instead of chatting.
+      if (text.toUpperCase() === ADMIN_SECRET_CODE) {
+        setInput('');
+        abortRef.current?.abort();
+        setOpen(false);
+        onOpenAdmin();
+        return;
+      }
+
       const priorHistory: JrPantherTurn[] = messagesRef.current
         .filter((m) => m.content.trim().length > 0)
         .map((m) => ({ role: m.role, content: m.content }))
@@ -314,7 +322,7 @@ export function JrPantherChat() {
       setInput('');
       void runReply(text, priorHistory);
     },
-    [runReply]
+    [runReply, onOpenAdmin]
   );
 
   const handleSubmit = (e: FormEvent) => {
@@ -333,57 +341,67 @@ export function JrPantherChat() {
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button — Minecraft gold block */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Close Jr.Panther chat' : 'Open Jr.Panther chat'}
         aria-expanded={open}
-        className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 rounded-full pl-3.5 pr-4 py-2.5 text-sm font-semibold text-[#F2F4EE] shadow-[0_10px_30px_rgba(0,0,0,0.55)] transition-transform cursor-pointer ${
+        className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wide text-[#121512] whitespace-nowrap shrink-0 cursor-pointer transition-transform ${
           open ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100 hover:-translate-y-0.5'
         }`}
         style={{
-          backgroundColor: '#17171f',
-          border: `1.5px solid ${BRAND_CRIMSON}`,
+          backgroundColor: GOLD,
+          border: '2px solid #090B09',
+          boxShadow: `inset 2px 2px 0 ${GOLD_LIGHT}, inset -2px -3px 0 ${GOLD_DARK}, 0 6px 0 rgba(0,0,0,0.5), 0 12px 28px rgba(0,0,0,0.45)`,
         }}
       >
-        <Brain className="w-4 h-4" style={{ color: BRAND_CRIMSON }} />
+        <Brain className="w-4 h-4" strokeWidth={2.5} />
         <span>{JR_PANTHER_NAME}</span>
       </button>
 
-      {/* Chat Panel */}
+      {/* Chat Panel — Minecraft dark-stone + gold bevel theme */}
       {open && (
         <div
           role="dialog"
           aria-modal="false"
           aria-label={`${JR_PANTHER_NAME} assistant`}
-          className="fixed z-50 bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[400px] h-[min(620px,calc(100dvh-24px))] flex flex-col overflow-hidden rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+          className="mc-stone-bg fixed z-50 bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[400px] h-[min(620px,calc(100dvh-24px))] flex flex-col overflow-hidden"
           style={{
-            backgroundColor: '#141419',
-            border: '1px solid #262632',
+            border: '2px solid #090B09',
+            boxShadow:
+              'inset 2px 2px 0 rgba(255,255,255,0.08), inset -2px -2px 0 rgba(0,0,0,0.6), 0 20px 60px rgba(0,0,0,0.65)',
           }}
         >
-          {/* Header */}
+          {/* Header — Minecraft gold bar */}
           <div
             className="flex items-center justify-between gap-3 px-4 py-3 shrink-0"
-            style={{ backgroundColor: '#191920', borderBottom: '1px solid #262632' }}
+            style={{
+              backgroundColor: GOLD,
+              borderBottom: '2px solid #090B09',
+              boxShadow: `inset 0 2px 0 ${GOLD_LIGHT}, inset 0 -3px 0 ${GOLD_DARK}`,
+            }}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span
-                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                style={{ backgroundColor: 'rgba(234, 0, 68, 0.14)' }}
+                className="w-8 h-8 flex items-center justify-center shrink-0 text-[#121512]"
+                style={{
+                  backgroundColor: GOLD_LIGHT,
+                  border: '2px solid #090B09',
+                  boxShadow: `inset 1px 1px 0 #FFF2B8, inset -2px -2px 0 ${GOLD_DARK}`,
+                }}
               >
-                <Brain className="w-4.5 h-4.5" style={{ color: BRAND_CRIMSON }} />
+                <Brain className="w-4 h-4" strokeWidth={2.5} />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#F4F4FA] leading-tight">
+                <p className="font-display text-sm font-bold text-[#121512] leading-tight">
                   {JR_PANTHER_NAME}
                 </p>
-                <p className="text-[11px] text-[#9A9AAB] flex items-center gap-1.5 leading-tight mt-0.5">
+                <p className="text-[11px] text-[#3B2B00] font-mono font-semibold flex items-center gap-1.5 leading-tight mt-0.5">
                   <span
                     aria-hidden="true"
                     className="inline-block w-2 h-2 rounded-full"
-                    style={{ backgroundColor: '#22C55E' }}
+                    style={{ backgroundColor: '#2E9B1E', border: '1px solid #0B0D0B' }}
                   />
                   Online
                 </p>
@@ -397,9 +415,9 @@ export function JrPantherChat() {
                 setOpen(false);
               }}
               aria-label="Close chat"
-              className="p-1.5 rounded-lg text-[#A5A5B5] hover:text-[#F4F4FA] hover:bg-white/5 transition-colors cursor-pointer"
+              className="p-1.5 text-[#121512] hover:text-[#5A3F00] cursor-pointer"
             >
-              <X className="w-4.5 h-4.5" />
+              <X className="w-4.5 h-4.5" strokeWidth={2.5} />
             </button>
           </div>
 
@@ -414,8 +432,13 @@ export function JrPantherChat() {
                 return (
                   <div key={msg.id} className="flex justify-end">
                     <div
-                      className="max-w-[85%] rounded-2xl rounded-br-md px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#F2F2F8] whitespace-pre-wrap break-words"
-                      style={{ backgroundColor: '#23232e' }}
+                      className="max-w-[85%] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#F2F4EE] whitespace-pre-wrap break-words"
+                      style={{
+                        backgroundColor: '#2A312B',
+                        border: '2px solid #090B09',
+                        boxShadow:
+                          'inset 2px 2px 0 rgba(255,255,255,0.14), inset -2px -2px 0 rgba(0,0,0,0.55)',
+                      }}
                     >
                       {msg.content}
                     </div>
@@ -429,12 +452,24 @@ export function JrPantherChat() {
               return (
                 <div key={msg.id} className="flex items-start gap-2.5">
                   <span
-                    className="mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: 'rgba(234, 0, 68, 0.14)' }}
+                    className="mt-0.5 w-7 h-7 flex items-center justify-center shrink-0 text-[#121512]"
+                    style={{
+                      backgroundColor: GOLD,
+                      border: '2px solid #090B09',
+                      boxShadow: `inset 1px 1px 0 ${GOLD_LIGHT}, inset -2px -2px 0 ${GOLD_DARK}`,
+                    }}
                   >
-                    <Brain className="w-4 h-4" style={{ color: BRAND_CRIMSON }} />
+                    <Brain className="w-4 h-4" strokeWidth={2.5} />
                   </span>
-                  <div className="min-w-0 flex-1 pt-0.5">
+                  <div
+                    className="min-w-0 flex-1 px-3 py-2.5"
+                    style={{
+                      backgroundColor: '#1B201C',
+                      border: '2px solid #090B09',
+                      boxShadow:
+                        'inset 2px 2px 0 rgba(255,255,255,0.10), inset -2px -2px 0 rgba(0,0,0,0.55)',
+                    }}
+                  >
                     {msg.content ? (
                       <AssistantText content={msg.content} streaming={isThisStreaming} />
                     ) : (
@@ -446,15 +481,23 @@ export function JrPantherChat() {
             })}
           </div>
 
-          {/* Input Bar */}
+          {/* Input Bar — Minecraft dark slot */}
           <form
             onSubmit={handleSubmit}
             className="shrink-0 px-3 py-3"
-            style={{ backgroundColor: '#191920', borderTop: '1px solid #262632' }}
+            style={{
+              backgroundColor: '#181D19',
+              borderTop: '2px solid #090B09',
+            }}
           >
             <div
-              className="flex items-end gap-2 rounded-2xl pl-4 pr-2 py-2"
-              style={{ backgroundColor: '#20202a', border: '1px solid #2b2b38' }}
+              className="flex items-end gap-2 pl-3.5 pr-2 py-2"
+              style={{
+                backgroundColor: '#111411',
+                border: '2px solid #090B09',
+                boxShadow:
+                  'inset 2px 2px 0 rgba(0,0,0,0.72), inset -2px -2px 0 rgba(255,255,255,0.08)',
+              }}
             >
               <textarea
                 ref={inputRef}
@@ -464,19 +507,24 @@ export function JrPantherChat() {
                 onKeyDown={handleInputKeyDown}
                 placeholder={`Message ${JR_PANTHER_NAME}...`}
                 aria-label={`Message ${JR_PANTHER_NAME}`}
-                className="flex-1 bg-transparent text-[13.5px] text-[#F2F2F8] placeholder:text-[#75758a] outline-none resize-none max-h-28 py-1.5 leading-relaxed"
+                className="flex-1 bg-transparent text-[13.5px] text-[#F2F4EE] placeholder:text-[#7D8A7B] outline-none resize-none max-h-28 py-1.5 leading-relaxed"
               />
               <button
                 type="submit"
                 disabled={!canSend}
                 aria-label="Send message"
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-opacity cursor-pointer disabled:cursor-not-allowed disabled:opacity-35"
-                style={{ backgroundColor: BRAND_CRIMSON }}
+                className="w-9 h-9 flex items-center justify-center shrink-0 transition-opacity cursor-pointer disabled:cursor-not-allowed disabled:opacity-35"
+                style={{
+                  backgroundColor: GOLD,
+                  border: '2px solid #090B09',
+                  boxShadow: `inset 2px 2px 0 ${GOLD_LIGHT}, inset -2px -2px 0 ${GOLD_DARK}`,
+                  color: GOLD_INK,
+                }}
               >
-                <ArrowUp className="w-4.5 h-4.5 text-white" strokeWidth={2.5} />
+                <ArrowUp className="w-4.5 h-4.5" strokeWidth={2.75} />
               </button>
             </div>
-            <p className="mt-1.5 px-1 text-[10px] text-[#6f6f84] text-center">
+            <p className="mt-1.5 px-1 text-[10px] font-mono text-[#8E9B8B] text-center">
               {JR_PANTHER_NAME} answers from Parth M Kachhad&apos;s verified profile only
               {aiConfigured ? ' · AI connected' : ''}
             </p>

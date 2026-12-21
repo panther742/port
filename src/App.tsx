@@ -139,10 +139,9 @@ export default function App() {
         creativeIdentity={resumeState.creativeIdentity}
         professionalTitle={resumeState.professionalTitle}
         location={resumeState.contact.location}
-        onAdminClick={() => setAdminOpen(true)}
       />
 
-      <JrPantherChat />
+      <JrPantherChat onOpenAdmin={() => setAdminOpen(true)} />
       <AdminPanel
         open={adminOpen}
         onClose={() => setAdminOpen(false)}

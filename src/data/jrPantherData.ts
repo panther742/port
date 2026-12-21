@@ -43,9 +43,9 @@ PROFESSION, SOFTWARE & SKILLS
 - Adobe Photoshop Proficiency: 50%+ Proficiency (photo retouching, social media creatives, banners & posters)
 - Deliverable File Formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
-WORK EXPERIENCE (2.5+ YEARS TOTAL)
-1. Vihan Art Studio (Vesu, Surat) — 2D & 3D Graphics Designer (2+ Years · Currently Working / Running)
-2. Ramdev Graphic (Punagam, Surat) — Graphic Designer (6 Months Experience)
+WORK EXPERIENCE
+1. Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
+2. Vihan Art Studio (Vesu, Surat) — Graphic Designer (2 Years 6 Months · Completed)
 
 EDUCATION & CERTIFICATION
 - Certification: 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ADMIN_SECRET_CODE,
   DEFAULT_ADMIN_SETTINGS,
   DEFAULT_ARENA_BASE_URL,
   DEFAULT_GEMINI_MODEL,
-  getAdminPasscode,
   parseAdminSettings,
 } from './adminSettings';
 
@@ -42,6 +42,6 @@ test('parseAdminSettings rejects unknown providers and keeps known ones', () => 
   }
 });
 
-test('admin passcode defaults to panther742 when no env override exists', () => {
-  assert.equal(getAdminPasscode(), 'panther742');
+test('ADMIN_SECRET_CODE is PARTH3492', () => {
+  assert.equal(ADMIN_SECRET_CODE, 'PARTH3492');
 });

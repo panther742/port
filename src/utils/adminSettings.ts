@@ -24,10 +24,12 @@ export interface AdminSettings {
 }
 
 export const ADMIN_SETTINGS_STORAGE_KEY = 'panther_admin_settings_v1';
-export const ADMIN_SESSION_KEY = 'panther_admin_unlocked_v1';
 
-/** Default admin passcode — can be overridden with VITE_ADMIN_PASSCODE in .env. */
-export const DEFAULT_ADMIN_PASSCODE = 'panther742';
+/**
+ * Secret code typed inside the Jr.Panther chat (or anywhere on the page) that
+ * opens the hidden Admin Panel. The Admin Panel is otherwise invisible.
+ */
+export const ADMIN_SECRET_CODE = 'PARTH3492';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 export const DEFAULT_ARENA_BASE_URL = 'https://api.arena.ai/v1';
@@ -50,13 +52,6 @@ export function getEnvGeminiKey(): string {
     return fromEnv.trim();
   }
   return '';
-}
-
-export function getAdminPasscode(): string {
-  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-  const fromEnv = env?.VITE_ADMIN_PASSCODE;
-  if (fromEnv && fromEnv.trim()) return fromEnv.trim();
-  return DEFAULT_ADMIN_PASSCODE;
 }
 
 export function parseAdminSettings(raw: string | null): AdminSettings {
@@ -98,27 +93,5 @@ export function saveAdminSettings(settings: AdminSettings): boolean {
     return true;
   } catch {
     return false;
-  }
-}
-
-export function isAdminUnlocked(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function setAdminUnlocked(unlocked: boolean): void {
-  if (typeof window === 'undefined') return;
-  try {
-    if (unlocked) {
-      window.sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-    } else {
-      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    }
-  } catch {
-    // ignore storage errors
   }
 }

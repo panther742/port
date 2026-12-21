@@ -211,12 +211,12 @@ export function HeroAboutPanther({
               {currentExp?.company ?? 'Ajmera Fashion'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {currentExp?.role ?? 'Graphic Designer'} · {currentExp?.duration ?? '00 Years'}
+              {currentExp?.role ?? 'Graphics Designer (Leader)'} · {currentExp?.duration ?? 'Currently Working'}
             </p>
           </div>
 
           <div className="mc-panel p-4">
-            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2.5 Years'} Experience</p>
+            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2 Years 6 Months'} Experience</p>
             <p className="mt-1.5 font-display text-lg font-bold text-[#F2F4EE] leading-snug">
               {prevExp?.company ?? 'Vihan Art Studio'}
             </p>
