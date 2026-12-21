@@ -22,6 +22,7 @@ import { ServicesAndEducation } from './components/ServicesAndEducation';
 import { EditablePortfolioGrid } from './components/EditablePortfolioGrid';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { JrPantherChat } from './components/JrPantherChat';
 
 export default function App() {
   const [resumeState, setResumeState] = useState<PantherResumeState>(() =>
@@ -137,6 +138,8 @@ export default function App() {
         professionalTitle={resumeState.professionalTitle}
         location={resumeState.contact.location}
       />
+
+      <JrPantherChat />
     </div>
   );
 }

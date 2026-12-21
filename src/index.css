@@ -173,3 +173,30 @@
     scroll-behavior: auto;
   }
 }
+
+/* Jr.Panther AI assistant — blinking stream cursor */
+.jr-panther-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background-color: #EA0044;
+  border-radius: 1px;
+  animation: jr-panther-blink 1s steps(2, start) infinite;
+}
+
+@keyframes jr-panther-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-panther-cursor {
+    animation: none;
+  }
+}

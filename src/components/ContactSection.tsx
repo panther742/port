@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import {
   PANTHER_ASSETS,
   type ContactDetails,
@@ -272,6 +272,18 @@ export function ContactSection({
                       </a>
                     </div>
                   )}
+
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-4 h-4 text-[#F5B000] shrink-0" />
+                    <a
+                      href="assets/Parth_Kachhad_Resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#F5B000] underline underline-offset-4"
+                    >
+                      Download Resume PDF
+                    </a>
+                  </div>
                 </div>
 
                 {!contact.email && !contact.phone && (
