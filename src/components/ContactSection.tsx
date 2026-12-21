@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { PANTHER_ASSETS, type ContactDetails } from '../data/pantherData';
 import {
   validateContactForm,
@@ -199,68 +199,93 @@ export function ContactSection({
                   </div>
 
                   {contact.email && (
-                    <div className="flex items-center gap-3">
+                    <a
+                      href={`mailto:${contact.email}`}
+                      title="Open email app"
+                      className="group flex items-center gap-3 p-2 -mx-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
+                    >
                       <Mail className="w-4 h-4 text-[#F5B000] shrink-0" />
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="hover:text-[#F5B000] underline underline-offset-4"
-                      >
+                      <span className="text-[#DCE4D9] group-hover:text-[#FFE37A] underline underline-offset-4 break-all">
                         {contact.email}
-                      </a>
-                    </div>
+                      </span>
+                    </a>
                   )}
 
                   {contact.phone && (
-                    <div className="flex items-center gap-3">
-                      <Phone className="w-4 h-4 text-[#F5B000] shrink-0" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <a
                         href={`tel:${contact.phone.replace(/\s+/g, '')}`}
-                        className="hover:text-[#F5B000] underline underline-offset-4"
+                        title="Call now"
+                        className="group flex items-center gap-3 p-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
                       >
-                        {contact.phone}
+                        <Phone className="w-4 h-4 text-[#F5B000] shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block text-[10px] font-mono text-[#8E9B8B]">Call</span>
+                          <span className="block text-[#DCE4D9] group-hover:text-[#FFE37A] tabular-nums">
+                            {contact.phone}
+                          </span>
+                        </span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${contact.phone.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Open WhatsApp chat"
+                        className="group flex items-center gap-3 p-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#59A832] shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block text-[10px] font-mono text-[#8E9B8B]">WhatsApp</span>
+                          <span className="block text-[#DCE4D9] group-hover:text-[#FFE37A] tabular-nums">
+                            {contact.phone}
+                          </span>
+                        </span>
                       </a>
                     </div>
                   )}
 
                   {contact.linkedin && (
-                    <div className="flex items-center gap-3">
+                    <a
+                      href={contact.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Open LinkedIn profile"
+                      className="group flex items-center gap-3 p-2 -mx-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
+                    >
                       <Linkedin className="w-4 h-4 text-[#F5B000] shrink-0" />
-                      <a
-                        href={contact.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#F5B000] underline underline-offset-4 break-all"
-                      >
+                      <span className="text-[#DCE4D9] group-hover:text-[#FFE37A] underline underline-offset-4 break-all">
                         {socialHandle(contact.linkedin, 'LinkedIn')}
-                      </a>
-                    </div>
+                      </span>
+                    </a>
                   )}
 
                   {contact.instagram && (
-                    <div className="flex items-center gap-3">
-                      <Instagram className="w-4 h-4 text-[#F5B000] shrink-0" />
-                      <a
-                        href={contact.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#F5B000] underline underline-offset-4 break-all"
-                      >
-                        {socialHandle(contact.instagram, 'Instagram')}
-                      </a>
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-3">
-                    <FileText className="w-4 h-4 text-[#F5B000] shrink-0" />
                     <a
-                      href="assets/Parth_Ahir_Resume.pdf"
+                      href={contact.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#F5B000] underline underline-offset-4"
+                      title="Open Instagram profile"
+                      className="group flex items-center gap-3 p-2 -mx-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
                     >
-                      Download Resume PDF
+                      <Instagram className="w-4 h-4 text-[#F5B000] shrink-0" />
+                      <span className="text-[#DCE4D9] group-hover:text-[#FFE37A] underline underline-offset-4 break-all">
+                        {socialHandle(contact.instagram, 'Instagram')}
+                      </span>
                     </a>
-                  </div>
+                  )}
+
+                  <a
+                    href="assets/Parth_Ahir_Resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open resume PDF"
+                    className="group flex items-center gap-3 p-2 -mx-2 mc-slot cursor-pointer transition-colors hover:border-[#F5B000]"
+                  >
+                    <FileText className="w-4 h-4 text-[#F5B000] shrink-0" />
+                    <span className="text-[#DCE4D9] group-hover:text-[#FFE37A] underline underline-offset-4">
+                      Download Resume PDF
+                    </span>
+                  </a>
                 </div>
 
                 {!contact.email && !contact.phone && (
