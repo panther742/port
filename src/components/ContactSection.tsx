@@ -116,9 +116,9 @@ export function ContactSection({
               <div className="w-16 h-16 shrink-0 p-1 bg-[#F5B000] border-2 border-[#090B09]">
                 <img
                   src={PANTHER_ASSETS.parthCharacter}
-                  alt="Parth character icon"
+                  alt="Parth character avatar"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover bg-[#090B09]"
+                  className="w-full h-full object-cover object-center bg-[#090B09]"
                 />
               </div>
               <div>

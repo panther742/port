@@ -82,9 +82,9 @@ export function HeroAboutPanther({
                   <div className="w-full h-full bg-[#090B09] overflow-hidden">
                     <img
                       src={PANTHER_ASSETS.parthRealPhoto}
-                      alt="Parth Ahir (PANTHER) portrait"
+                      alt="Parth Ahir (PANTHER) character avatar"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-[50%_72%] scale-125"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                 </div>

@@ -23,6 +23,7 @@ import { EditablePortfolioGrid } from './components/EditablePortfolioGrid';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { JrPantherChat } from './components/JrPantherChat';
+import { AdminPanel } from './components/AdminPanel';
 
 export default function App() {
   const [resumeState, setResumeState] = useState<PantherResumeState>(() =>
@@ -31,6 +32,7 @@ export default function App() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [preselectedService, setPreselectedService] = useState<ServiceCategory | ''>('');
   const [loggedInquiries, setLoggedInquiries] = useState<LoggedInquiry[]>([]);
+  const [adminOpen, setAdminOpen] = useState(false);
 
   useEffect(() => {
     savePantherStateToStorage(resumeState);
@@ -137,9 +139,17 @@ export default function App() {
         creativeIdentity={resumeState.creativeIdentity}
         professionalTitle={resumeState.professionalTitle}
         location={resumeState.contact.location}
+        onAdminClick={() => setAdminOpen(true)}
       />
 
       <JrPantherChat />
+      <AdminPanel
+        open={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        resumeState={resumeState}
+        onResetSiteContent={handleResetToDefaults}
+        onOpenEditMode={() => setIsEditMode(true)}
+      />
     </div>
   );
 }

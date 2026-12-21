@@ -16,9 +16,10 @@ import {
   type JrPantherTurn,
 } from '../utils/jrPantherEngine';
 import {
-  isJrPantherAiConfigured,
+  getJrPantherAiStatus,
   streamJrPantherAiAnswer,
 } from '../utils/jrPantherAi';
+import { loadAdminSettings, type AdminSettings } from '../utils/adminSettings';
 
 interface ChatMessage {
   id: string;
@@ -171,7 +172,20 @@ export function JrPantherChat() {
     isStreamingRef.current = isStreaming;
   }, [isStreaming]);
 
-  const aiConfigured = useMemo(() => isJrPantherAiConfigured(), []);
+  const [settings, setSettings] = useState<AdminSettings>(() => loadAdminSettings());
+  const aiStatus = useMemo(() => getJrPantherAiStatus(settings), [settings]);
+  const aiConfigured = aiStatus.configured;
+
+  // React to Admin Panel saves without needing a page reload.
+  useEffect(() => {
+    const onSettingsChanged = () => setSettings(loadAdminSettings());
+    window.addEventListener('panther-admin-settings-changed', onSettingsChanged);
+    window.addEventListener('storage', onSettingsChanged);
+    return () => {
+      window.removeEventListener('panther-admin-settings-changed', onSettingsChanged);
+      window.removeEventListener('storage', onSettingsChanged);
+    };
+  }, []);
 
   // Esc closes the panel and cancels any in-flight reply.
   useEffect(() => {
@@ -244,13 +258,16 @@ export function JrPantherChat() {
       };
 
       let usedAi = false;
-      if (aiConfigured) {
+      if (getJrPantherAiStatus(loadAdminSettings()).configured) {
         try {
-          const aiStream = streamJrPantherAiAnswer({
-            history,
-            userMessage,
-            signal: controller.signal,
-          });
+          const aiStream = streamJrPantherAiAnswer(
+            {
+              history,
+              userMessage,
+              signal: controller.signal,
+            },
+            loadAdminSettings()
+          );
           for await (const chunk of aiStream) {
             if (runId !== streamRunIdRef.current || controller.signal.aborted) break;
             usedAi = true;
@@ -275,7 +292,7 @@ export function JrPantherChat() {
         abortRef.current = null;
       }
     },
-    [aiConfigured, pushAssistantChunk]
+    [pushAssistantChunk]
   );
 
   const sendMessage = useCallback(
@@ -460,7 +477,8 @@ export function JrPantherChat() {
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[10px] text-[#6f6f84] text-center">
-              {JR_PANTHER_NAME} answers from Parth M Kachhad&apos;s verified profile only.
+              {JR_PANTHER_NAME} answers from Parth M Kachhad&apos;s verified profile only
+              {aiConfigured ? ' · AI connected' : ''}
             </p>
           </form>
         </div>

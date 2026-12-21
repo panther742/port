@@ -1,8 +1,11 @@
+import { Settings } from 'lucide-react';
+
 interface FooterProps {
   name: string;
   creativeIdentity: string;
   professionalTitle: string;
   location: string;
+  onAdminClick?: () => void;
 }
 
 export function Footer({
@@ -10,6 +13,7 @@ export function Footer({
   creativeIdentity,
   professionalTitle,
   location,
+  onAdminClick,
 }: FooterProps) {
   return (
     <footer className="bg-[#0F120F] border-t-2 border-[#080A08] pb-20 lg:pb-24">
@@ -43,6 +47,18 @@ export function Footer({
           <a href="#contact" className="hover:text-[#F5B000] transition-colors">
             Contact
           </a>
+          {onAdminClick && (
+            <button
+              type="button"
+              onClick={onAdminClick}
+              aria-label="Open admin panel"
+              title="Admin Panel"
+              className="inline-flex items-center gap-1.5 hover:text-[#F5B000] transition-colors cursor-pointer"
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>Admin</span>
+            </button>
+          )}
         </nav>
       </div>
     </footer>

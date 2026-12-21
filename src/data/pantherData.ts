@@ -85,8 +85,9 @@ export interface PantherResumeState {
 }
 
 export const PANTHER_ASSETS = {
-  parthRealPhoto: '/assets/aistudio/image_8b048172.png',
-  parthCharacter: '/assets/aistudio/fa2b27c7-7710-4028-a01e-6fc342ac8789_026bc45a.png',
+  parthRealPhoto: '/assets/aistudio/parth_pfp.png',
+  parthCharacter: '/assets/aistudio/parth_pfp.png',
+  pantherCharacterSheet: '/assets/aistudio/panther_character_sheet.jpg',
   avatar3D: '/src/assets/images/panther_3d_avatar_1795859803905.jpg',
   mockupBranding: '/src/assets/images/mockup_logo_branding_3d_1795859801398.jpg',
   mockupPrintSocial: '/src/assets/images/mockup_print_social_3d_1795859802874.jpg',
