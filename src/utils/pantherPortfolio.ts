@@ -1,0 +1,178 @@
+import {
+  DEFAULT_PANTHER_STATE,
+  type EditablePortfolioProject,
+  type PantherResumeState,
+  type PortfolioFilter,
+  type ServiceCategory,
+} from '../data/pantherData';
+
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v2';
+
+export interface ContactInquiryInput {
+  name: string;
+  email: string;
+  service: string;
+  brief: string;
+}
+
+export interface ContactValidationErrors {
+  name?: string;
+  email?: string;
+  service?: string;
+  brief?: string;
+}
+
+export interface ContactValidationResult {
+  valid: boolean;
+  errors: ContactValidationErrors;
+}
+
+export interface LoggedInquiry extends ContactInquiryInput {
+  id: string;
+  createdAt: string;
+}
+
+export function clampProficiency(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+export function filterProjectCards(
+  projects: EditablePortfolioProject[],
+  category: PortfolioFilter
+): EditablePortfolioProject[] {
+  if (category === 'All') return projects;
+  return projects.filter((project) => project.category === category);
+}
+
+export function createEditableProjectCard(input: {
+  title: string;
+  category: ServiceCategory;
+  description: string;
+  toolUsed: string;
+  imageUrl?: string | null;
+}): EditablePortfolioProject {
+  return {
+    id: `proj-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    title: input.title.trim() || 'Untitled Design Project',
+    category: input.category,
+    description: input.description.trim() || 'Custom graphic design work by Parth M Kachhad (PANTHER).',
+    toolUsed: input.toolUsed.trim() || 'CorelDRAW',
+    imageUrl: input.imageUrl ?? null,
+    isPlaceholderSlot: !input.imageUrl,
+  };
+}
+
+export function updateProjectCardById(
+  projects: EditablePortfolioProject[],
+  id: string,
+  patch: Partial<EditablePortfolioProject>
+): EditablePortfolioProject[] {
+  return projects.map((project) => {
+    if (project.id !== id) return project;
+    const nextImageUrl = patch.imageUrl !== undefined ? patch.imageUrl : project.imageUrl;
+    return {
+      ...project,
+      ...patch,
+      isPlaceholderSlot: nextImageUrl ? false : (patch.isPlaceholderSlot ?? project.isPlaceholderSlot),
+    };
+  });
+}
+
+export function removeProjectCardById(
+  projects: EditablePortfolioProject[],
+  id: string
+): EditablePortfolioProject[] {
+  return projects.filter((project) => project.id !== id);
+}
+
+export function validateContactForm(input: ContactInquiryInput): ContactValidationResult {
+  const errors: ContactValidationErrors = {};
+  const trimmedName = input.name.trim();
+  const trimmedEmail = input.email.trim();
+  const trimmedService = input.service.trim();
+  const trimmedBrief = input.brief.trim();
+
+  if (trimmedName.length < 2) {
+    errors.name = 'Please enter your name.';
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!trimmedEmail) {
+    errors.email = 'Please enter your email address.';
+  } else if (!emailRegex.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (!trimmedService) {
+    errors.service = 'Please choose a service.';
+  }
+
+  if (trimmedBrief.length < 15) {
+    errors.brief = 'Please describe your design requirement in at least 15 characters.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
+export function parseSavedPantherState(raw: string | null): PantherResumeState {
+  if (!raw) return DEFAULT_PANTHER_STATE;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PantherResumeState>;
+    if (!parsed || typeof parsed !== 'object') return DEFAULT_PANTHER_STATE;
+
+    return {
+      ...DEFAULT_PANTHER_STATE,
+      ...parsed,
+      experiences: Array.isArray(parsed.experiences)
+        ? parsed.experiences
+        : DEFAULT_PANTHER_STATE.experiences,
+      software: Array.isArray(parsed.software)
+        ? parsed.software
+        : DEFAULT_PANTHER_STATE.software,
+      specializations: Array.isArray(parsed.specializations)
+        ? parsed.specializations
+        : DEFAULT_PANTHER_STATE.specializations,
+      skills: Array.isArray(parsed.skills)
+        ? parsed.skills
+        : DEFAULT_PANTHER_STATE.skills,
+      services: Array.isArray(parsed.services)
+        ? parsed.services
+        : DEFAULT_PANTHER_STATE.services,
+      education: Array.isArray(parsed.education)
+        ? parsed.education
+        : DEFAULT_PANTHER_STATE.education,
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects
+        : DEFAULT_PANTHER_STATE.projects,
+      contact: {
+        ...DEFAULT_PANTHER_STATE.contact,
+        ...(parsed.contact ?? {}),
+      },
+    };
+  } catch {
+    return DEFAULT_PANTHER_STATE;
+  }
+}
+
+export function loadPantherStateFromStorage(): PantherResumeState {
+  if (typeof window === 'undefined') return DEFAULT_PANTHER_STATE;
+  try {
+    return parseSavedPantherState(window.localStorage.getItem(PANTHER_STORAGE_KEY));
+  } catch {
+    return DEFAULT_PANTHER_STATE;
+  }
+}
+
+export function savePantherStateToStorage(state: PantherResumeState): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    window.localStorage.setItem(PANTHER_STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}

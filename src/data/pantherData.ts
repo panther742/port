@@ -1,0 +1,277 @@
+export type ServiceCategory =
+  | 'Logo Design'
+  | 'Branding Identity'
+  | 'Social Media Design'
+  | 'Print Design'
+  | 'Laser Cutting Design';
+
+export type PortfolioFilter = 'All' | ServiceCategory;
+
+export interface ExperienceEntry {
+  id: string;
+  company: string;
+  location: string;
+  role: string;
+  duration: string;
+  statusLabel: string;
+  orderLabel: string;
+  isCurrent?: boolean;
+}
+
+export interface SoftwareEntry {
+  id: string;
+  name: string;
+  proficiency: number;
+  note: string;
+  category: string;
+  monogram: string;
+}
+
+export interface SpecializationEntry {
+  id: string;
+  title: string;
+  focus: string;
+}
+
+export interface ServiceEntry {
+  id: string;
+  title: ServiceCategory;
+  description: string;
+  iconKey: 'logo' | 'branding' | 'social' | 'print' | 'laser';
+  mockupUrl: string;
+  mockupAlt: string;
+}
+
+export interface EducationEntry {
+  id: string;
+  qualification: string;
+  institution: string;
+  year: string;
+}
+
+export interface EditablePortfolioProject {
+  id: string;
+  title: string;
+  category: ServiceCategory;
+  description: string;
+  toolUsed: string;
+  imageUrl: string | null;
+  isPlaceholderSlot: boolean;
+}
+
+export interface ContactDetails {
+  location: string;
+  email: string;
+  phone: string;
+  availabilityNote: string;
+}
+
+export interface PantherResumeState {
+  name: string;
+  creativeIdentity: string;
+  professionalTitle: string;
+  specializationLine: string;
+  aboutMe: string;
+  experiences: ExperienceEntry[];
+  software: SoftwareEntry[];
+  specializations: SpecializationEntry[];
+  skills: string[];
+  services: ServiceEntry[];
+  education: EducationEntry[];
+  projects: EditablePortfolioProject[];
+  contact: ContactDetails;
+}
+
+export const PANTHER_ASSETS = {
+  parthRealPhoto: '/assets/aistudio/image_8b048172.png',
+  parthCharacter: '/assets/aistudio/fa2b27c7-7710-4028-a01e-6fc342ac8789_026bc45a.png',
+  avatar3D: '/src/assets/images/panther_3d_avatar_1795859803905.jpg',
+  mockupBranding: '/src/assets/images/mockup_logo_branding_3d_1795859801398.jpg',
+  mockupPrintSocial: '/src/assets/images/mockup_print_social_3d_1795859802874.jpg',
+  mockupLaserCutting: '/src/assets/images/mockup_laser_cutting_3d_1795859803792.jpg',
+};
+
+export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
+  { id: 'All', label: 'All Projects' },
+  { id: 'Logo Design', label: 'Logo Design' },
+  { id: 'Branding Identity', label: 'Branding Identity' },
+  { id: 'Social Media Design', label: 'Social Media Design' },
+  { id: 'Print Design', label: 'Print Design' },
+  { id: 'Laser Cutting Design', label: 'Laser Cutting Design' },
+];
+
+export const DEFAULT_PANTHER_STATE: PantherResumeState = {
+  name: 'Parth M Kachhad',
+  creativeIdentity: 'PANTHER',
+  professionalTitle: 'Graphic Designer',
+  specializationLine: 'CorelDRAW Specialist | Vector Artist | Branding Designer',
+  aboutMe:
+    "I'm Parth, also known as Panther — a creative graphic designer specializing in CorelDRAW, vector artwork, logo design, branding, social media creatives, and laser cutting designs. I enjoy transforming creative ideas into high-quality, professional, print-ready visual designs.",
+  experiences: [
+    {
+      id: 'exp-ajmera',
+      company: 'Ajmera Fashion',
+      location: '',
+      role: 'Graphic Designer',
+      duration: 'Present / Ongoing',
+      statusLabel: 'Currently Working',
+      orderLabel: '02',
+      isCurrent: true,
+    },
+    {
+      id: 'exp-vihan',
+      company: 'Vihan Art Studio',
+      location: 'Vesu, Surat',
+      role: '2nd & 3rd Graphics Designer',
+      duration: '2 Years',
+      statusLabel: 'Previous Experience',
+      orderLabel: '01',
+      isCurrent: false,
+    },
+  ],
+  software: [
+    {
+      id: 'sw-coreldraw',
+      name: 'CorelDRAW',
+      proficiency: 99,
+      note: 'Resume-listed proficiency — primary production environment for precision vector artwork, branding, print-ready layouts, and laser cutting paths.',
+      category: 'Vector & Print Production',
+      monogram: 'CD',
+    },
+    {
+      id: 'sw-photoshop',
+      name: 'Adobe Photoshop',
+      proficiency: 50,
+      note: 'Resume-listed proficiency — image preparation, visual mockups, compositing, and social media creative finishing.',
+      category: 'Raster & Visual Finishing',
+      monogram: 'Ps',
+    },
+  ],
+  specializations: [
+    {
+      id: 'spec-1',
+      title: 'Vector Artwork Specialist',
+      focus: 'Clean bezier precision, scalable emblems, and technical vector redrawing in CorelDRAW.',
+    },
+    {
+      id: 'spec-2',
+      title: 'Logo Design',
+      focus: 'Distinctive brand marks built for crisp reproduction across digital screens and physical print.',
+    },
+    {
+      id: 'spec-3',
+      title: 'Branding',
+      focus: 'Consistent visual identity systems uniting typography, color direction, and brand collateral.',
+    },
+    {
+      id: 'spec-4',
+      title: 'Print-Ready Vector Work',
+      focus: 'Production-accurate CMYK files, bleed tolerances, and sharp press-ready layouts.',
+    },
+    {
+      id: 'spec-5',
+      title: 'Laser Cutting Design',
+      focus: 'Closed-path vector cutting geometry prepared for metal, acrylic, wood, and architectural panels.',
+    },
+  ],
+  skills: [
+    'Logo Design',
+    'Vector Art',
+    'Branding & Identity',
+    'Social Media Design',
+    'Banner & Poster Design',
+    'Laser Cutting Design',
+    'Typography',
+  ],
+  services: [
+    {
+      id: 'srv-logo',
+      title: 'Logo Design',
+      description: 'Original vector logos crafted in CorelDRAW with clean geometry and scalable print-ready master files.',
+      iconKey: 'logo',
+      mockupUrl: PANTHER_ASSETS.mockupBranding,
+      mockupAlt: 'Dark luxury embossed monogram stationery mockup illustrating logo design craft',
+    },
+    {
+      id: 'srv-branding',
+      title: 'Branding Identity',
+      description: 'Cohesive brand identities spanning business stationery, typography rules, and visual presentation assets.',
+      iconKey: 'branding',
+      mockupUrl: PANTHER_ASSETS.mockupBranding,
+      mockupAlt: 'Matte black presentation folder and business card suite mockup for branding identity',
+    },
+    {
+      id: 'srv-social',
+      title: 'Social Media Design',
+      description: 'Structured campaign visuals, promotional creatives, and brand-consistent social media layouts.',
+      iconKey: 'social',
+      mockupUrl: PANTHER_ASSETS.mockupPrintSocial,
+      mockupAlt: 'Dark glass social media composition cards and geometric grid layout mockup',
+    },
+    {
+      id: 'srv-print',
+      title: 'Print Design',
+      description: 'Press-ready banners, posters, cards, and commercial print artwork engineered with clean CMYK tolerances.',
+      iconKey: 'print',
+      mockupUrl: PANTHER_ASSETS.mockupPrintSocial,
+      mockupAlt: 'Matte charcoal print poster mockup with golden ratio vector grid lines',
+    },
+    {
+      id: 'srv-laser',
+      title: 'Laser Cutting Design',
+      description: 'Precision vector cutting paths and geometric patterns prepared directly for CNC and laser cutting machines.',
+      iconKey: 'laser',
+      mockupUrl: PANTHER_ASSETS.mockupLaserCutting,
+      mockupAlt: 'Macro photograph of precision laser-cut matte black steel and brushed brass geometric vector panel',
+    },
+  ],
+  education: [
+    {
+      id: 'edu-gd',
+      qualification: 'GD Course',
+      institution: 'Aspire Multimedia',
+      year: '2023',
+    },
+    {
+      id: 'edu-10th',
+      qualification: '10th',
+      institution: 'Khadiyar Vidyalaya, GSHSEB',
+      year: '2022',
+    },
+  ],
+  projects: [
+    {
+      id: 'slot-01',
+      title: 'Upload Your Logo & Vector Artwork',
+      category: 'Logo Design',
+      description: 'Editable showcase slot — upload your own CorelDRAW logo or vector design file and customize this title and summary.',
+      toolUsed: 'CorelDRAW',
+      imageUrl: null,
+      isPlaceholderSlot: true,
+    },
+    {
+      id: 'slot-02',
+      title: 'Upload Your Branding or Social Creative',
+      category: 'Branding Identity',
+      description: 'Editable showcase slot — upload your own branding collateral, banner, or social media design directly from your device.',
+      toolUsed: 'CorelDRAW · Adobe Photoshop',
+      imageUrl: null,
+      isPlaceholderSlot: true,
+    },
+    {
+      id: 'slot-03',
+      title: 'Upload Your Print or Laser Cutting File',
+      category: 'Laser Cutting Design',
+      description: 'Editable showcase slot — upload a photo or render of your print-ready artwork or laser cutting pattern.',
+      toolUsed: 'CorelDRAW',
+      imageUrl: null,
+      isPlaceholderSlot: true,
+    },
+  ],
+  contact: {
+    location: 'Surat, Gujarat',
+    email: '',
+    phone: '',
+    availabilityNote: 'Available for graphic design, CorelDRAW vector artwork, branding, print, and laser cutting commissions.',
+  },
+};
