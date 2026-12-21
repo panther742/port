@@ -253,7 +253,7 @@ export function ContactSection({
                   <div className="flex items-center gap-3">
                     <FileText className="w-4 h-4 text-[#F5B000] shrink-0" />
                     <a
-                      href="assets/Parth_Kachhad_Resume.pdf"
+                      href="assets/Parth_Ahir_Resume.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-[#F5B000] underline underline-offset-4"

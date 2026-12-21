@@ -455,7 +455,7 @@ export function AdminPanel({
               onChange={(e) =>
                 setSettings({ ...settings, customSystemPrompt: e.target.value })
               }
-              placeholder="Leave blank to use the built-in strict knowledge prompt for Parth M Kachhad."
+              placeholder="Leave blank to use the built-in strict knowledge prompt for Panther (Parth Ahir)."
               aria-label="Custom system prompt"
               className={INPUT_CLASS + ' font-mono text-xs leading-relaxed resize-y'}
             />

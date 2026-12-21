@@ -1,6 +1,6 @@
 /**
  * Jr.Panther offline answer engine.
- * Strict, topic-scoped answers about Parth M Kachhad with automatic English / Hinglish matching.
+ * Conversational, ChatGPT-style answers about Panther (Parth Ahir) with automatic English / Hinglish matching.
  * Used directly when no GEMINI_API_KEY is configured, and as a safety net if the API call fails.
  */
 
@@ -23,14 +23,76 @@ interface Topic {
 }
 
 export const JR_PANTHER_FALLBACK: TopicAnswer = {
-  en: "I can answer specific questions about Parth M Kachhad's design services, tools, studio experience, education, pricing, contact details, or background. What would you like to know?",
-  hi: 'Main Parth M Kachhad ke design work, skills (CorelDRAW/Photoshop), studio experience, education, pricing, contact ya personal details ke baare mein specific jawab de sakta hoon. Aap kya jaanna chahenge?',
+  en: "I'm Jr.Panther — I know everything about Panther's design work, skills, experience, services and contact details. Ask me anything about him, or just chat with me.",
+  hi: 'Main Jr.Panther hoon — Panther ke design work, skills, experience, services aur contact details sab mujhe pata hai. Unke baare me kuch bhi poochho, ya normal chat bhi kar sakte ho.',
+};
+
+/** Alternate phrasings so repeated questions never get the exact same canned reply. */
+export const JR_PANTHER_FALLBACK_VARIANTS: TopicAnswer[] = [
+  {
+    en: "That one is outside Panther's profile — I'm his personal assistant. Want to know about his design services, tools, experience or contact?",
+    hi: 'Ye topic Panther ke profile ke bahar hai — main unka personal assistant hoon. Design services, tools, experience ya contact ke baare me poochhna ho to batao.',
+  },
+  {
+    en: 'I only have verified details about Panther. Ask me about his work, software, pricing or how to reach him and I will answer right away.',
+    hi: 'Mere paas Panther ki verified details hi hain. Unke work, software, pricing ya contact ke baare me poochho, main turant jawab dunga.',
+  },
+];
+
+/** Short conversational reply pairs so the assistant feels like a normal chat. */
+export const JR_PANTHER_CHAT_REPLIES: Record<string, TopicAnswer[]> = {
+  greeting: [
+    {
+      en: "Hey! I'm Jr.Panther. How can I help you today?",
+      hi: 'Hey! Main Jr.Panther hoon. Aaj kaise help kar sakta hoon?',
+    },
+    {
+      en: 'Hello! Good to see you. What would you like to know?',
+      hi: 'Namaste! Kya jaanna chahenge aap?',
+    },
+    {
+      en: 'Hi there! Ask me anything about Panther or his design work.',
+      hi: 'Hi! Panther ya unke design work ke baare me kuch bhi poochhiye.',
+    },
+  ],
+  thanks: [
+    {
+      en: "You're welcome! Anything else I can help you with?",
+      hi: 'Koi baat nahi! Kuch aur chahiye to batao.',
+    },
+    {
+      en: 'Happy to help. Let me know if you need anything else.',
+      hi: 'Khushi hui help karke. Aur kuch chahiye to batao.',
+    },
+  ],
+  bye: [
+    {
+      en: 'Goodbye! Feel free to come back anytime.',
+      hi: 'Bye! Jab bhi zaroorat ho, wapas aa jaana.',
+    },
+    {
+      en: 'See you soon! Take care.',
+      hi: 'Phir milte hain! Apna dhyan rakhna.',
+    },
+  ],
+  howareyou: [
+    {
+      en: "I'm doing great, thanks for asking! How can I help you with Panther's work today?",
+      hi: 'Main bilkul badhiya hoon, poochhne ke liye thanks! Panther ke work me aaj kaise help karun?',
+    },
+  ],
+  capability: [
+    {
+      en: "I'm Jr.Panther, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
+      hi: 'Main Jr.Panther, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
+    },
+  ],
 };
 
 export const JR_PANTHER_FULL_PROFILE: TopicAnswer = {
-  en: `Parth M Kachhad — full profile:
+  en: `Panther (Parth Ahir) — full profile:
 
-• Full name: Parth Mansukhbhai Kachhad (Parth M Kachhad)
+• Name: Panther (Parth Ahir)
 • Father: Mansukhbhai Kachhad
 • Date of birth: 17 March 2007 (19 years old)
 • Gender / Nationality: Male · Indian
@@ -77,10 +139,10 @@ Contact:
 • Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)
 • Discord: Panther_742 (https://discord.com/users/1231856284018544721)
 • guns.lol: https://guns.lol/parth742
-• Resume PDF: assets/Parth_Kachhad_Resume.pdf`,
-  hi: `Parth M Kachhad — full profile:
+• Resume PDF: assets/Parth_Ahir_Resume.pdf`,
+  hi: `Panther (Parth Ahir) — full profile:
 
-• Pura naam: Parth Mansukhbhai Kachhad (Parth M Kachhad)
+• Naam: Panther (Parth Ahir)
 • Father: Mansukhbhai Kachhad
 • Janm tithi: 17 March 2007 (umar 19 saal)
 • Gender / Nationality: Male · Indian
@@ -127,7 +189,7 @@ Contact:
 • Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)
 • Discord: Panther_742 (https://discord.com/users/1231856284018544721)
 • guns.lol: https://guns.lol/parth742
-• Resume PDF: assets/Parth_Kachhad_Resume.pdf`,
+• Resume PDF: assets/Parth_Ahir_Resume.pdf`,
 };
 
 const TOPICS: Topic[] = [
@@ -141,16 +203,16 @@ const TOPICS: Topic[] = [
     id: 'father',
     pattern: /\bfather(?:'s)?\b|\bpapa\b|\bpita\b|\bpitaji\b/i,
     answer: {
-      en: "Parth's father's name is Mansukhbhai Kachhad.",
-      hi: 'Parth ke father ka naam Mansukhbhai Kachhad hai.',
+      en: "Panther's father's name is Mansukhbhai Kachhad.",
+      hi: 'Panther ke father ka naam Mansukhbhai Kachhad hai.',
     },
   },
   {
     id: 'name',
     pattern: /\bfull name\b|\bnaam\b|\bwhat(?:'s| is) (?:his|parth(?:'s)?) name\b|\bhis name\b/i,
     answer: {
-      en: "Parth's full name is Parth Mansukhbhai Kachhad (display name: Parth M Kachhad).",
-      hi: 'Parth ka pura naam Parth Mansukhbhai Kachhad hai (display name: Parth M Kachhad).',
+      en: 'He goes by Panther — his name is Parth Ahir.',
+      hi: 'Unhe Panther kehte hain — unka naam Parth Ahir hai.',
     },
   },
   {
@@ -309,8 +371,8 @@ const TOPICS: Topic[] = [
     id: 'services',
     pattern: /\b(?:services?|offer|offers|provide|provides)\b|\bkya\s*services|\bkonsi\s*services|\bkaunsi\s*services/i,
     answer: {
-      en: 'Parth offers:\n• Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)\n• CNC & Laser Cutting Vector Design (Closed-path .CDR / .DXF / .SVG for MDF, Acrylic, Metal Jali & Mandalas)\n• Vector Artwork & 2D/3D Studio Graphics\n• Social Media Creatives, Festival Posts, Promotional Banners & Posters\n• Print-Ready CMYK Packaging, Labels, Brochures, Flyers & Flex Layouts',
-      hi: 'Parth ye services offer karte hain:\n• Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)\n• CNC & Laser Cutting Vector Design (Closed-path .CDR / .DXF / .SVG for MDF, Acrylic, Metal Jali & Mandalas)\n• Vector Artwork & 2D/3D Studio Graphics\n• Social Media Creatives, Festival Posts, Promotional Banners & Posters\n• Print-Ready CMYK Packaging, Labels, Brochures, Flyers & Flex Layouts',
+      en: 'Panther offers:\n• Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)\n• CNC & Laser Cutting Vector Design (Closed-path .CDR / .DXF / .SVG for MDF, Acrylic, Metal Jali & Mandalas)\n• Vector Artwork & 2D/3D Studio Graphics\n• Social Media Creatives, Festival Posts, Promotional Banners & Posters\n• Print-Ready CMYK Packaging, Labels, Brochures, Flyers & Flex Layouts',
+      hi: 'Panther ye services offer karte hain:\n• Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)\n• CNC & Laser Cutting Vector Design (Closed-path .CDR / .DXF / .SVG for MDF, Acrylic, Metal Jali & Mandalas)\n• Vector Artwork & 2D/3D Studio Graphics\n• Social Media Creatives, Festival Posts, Promotional Banners & Posters\n• Print-Ready CMYK Packaging, Labels, Brochures, Flyers & Flex Layouts',
     },
   },
   {
@@ -341,24 +403,56 @@ const TOPICS: Topic[] = [
     id: 'who',
     pattern: /\bwho\s+is\s+(?:parth|he|panther)\b|\babout\s+parth\b|\bintro(?:duction)?\b|\bintroduce\b|\bparth\s+kaun\b|\bkaun\s+hai\b|\bparth\s+ke\s+bare\b|\bparth\s+ke\s+baare\b|\bkon\s+hai\b/i,
     answer: {
-      en: 'Parth M Kachhad (Panther) is a Graphic Designer and CorelDRAW Specialist from Surat, Gujarat.',
-      hi: 'Parth M Kachhad (Panther) Surat, Gujarat ke ek Graphic Designer aur CorelDRAW Specialist hain.',
+      en: 'Panther (Parth Ahir) is a Graphic Designer and CorelDRAW Specialist from Surat, Gujarat.',
+      hi: 'Panther (Parth Ahir) Surat, Gujarat ke ek Graphic Designer aur CorelDRAW Specialist hain.',
     },
   },
   {
     id: 'greeting',
-    pattern: /^(?:hi|hello|hey|namaste|namaskar|hii+|hola|yo|good\s+(?:morning|afternoon|evening)|kem\s+cho|salaam)[\s!.,]*$/i,
+    pattern: /^(?:hi+|hey+|hello+|namaste|namaskar|hola|yo|sup|good\s+(?:morning|afternoon|evening|day)|kem\s+cho|salaam)[\s!.,?]*$/i,
     answer: {
-      en: "Hello! I'm Jr.Panther — ask me anything about Parth M Kachhad's design work, skills, experience, or contact details.",
-      hi: 'Namaste! Main Jr.Panther hoon — Parth M Kachhad ke design work, skills, experience ya contact details ke baare mein kuch bhi poochhiye.',
+      en: "Hey! I'm Jr.Panther. How can I help you today?",
+      hi: 'Hey! Main Jr.Panther hoon. Aaj kaise help kar sakta hoon?',
+    },
+  },
+  {
+    id: 'thanks',
+    pattern: /\b(?:thanks?|thank\s*you|thx|ty|shukriya|dhanyavad)\b|^thank u$/i,
+    answer: {
+      en: "You're welcome! Anything else I can help you with?",
+      hi: 'Koi baat nahi! Kuch aur chahiye to batao.',
+    },
+  },
+  {
+    id: 'bye',
+    pattern: /\b(?:bye+|goodbye|see\s*you|see\s*ya|good\s*night|take\s*care|alvida|phir\s*milte)\b/i,
+    answer: {
+      en: 'Goodbye! Feel free to come back anytime.',
+      hi: 'Bye! Jab bhi zaroorat ho, wapas aa jaana.',
+    },
+  },
+  {
+    id: 'howareyou',
+    pattern: /\b(?:how\s+are\s+you|how\s+r\s+u|how'?s\s+it\s+going|what'?s\s+up|kaise\s+ho|kaisi\s+ho|kya\s+haal)\b/i,
+    answer: {
+      en: "I'm doing great, thanks for asking! How can I help you with Panther's work today?",
+      hi: 'Main bilkul badhiya hoon, poochhne ke liye thanks! Panther ke work me aaj kaise help karun?',
+    },
+  },
+  {
+    id: 'capability',
+    pattern: /\b(?:what\s+can\s+you\s+do|who\s+are\s+you|what\s+are\s+you|help\s+me|tum\s+kya\s+kar\s+sakte|kya\s+kar\s+sakte)\b/i,
+    answer: {
+      en: "I'm Jr.Panther, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
+      hi: 'Main Jr.Panther, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
     },
   },
   {
     id: 'contact_all',
     pattern: /\b(?:contact(?:\s*(?:details?|info(?:rmation)?))?|reach\s*out|get\s*in\s*touch|how\s*to\s*contact)\b(?!\s*(?:number|no\b|phone|whats\s?app|e-?mail|mail))|\bsampark\b/i,
     answer: {
-      en: 'Contact Parth:\n• Phone / WhatsApp: +91 70164 03539 (https://wa.me/917016403539)\n• Email: Parthahir3492@gmail.com\n• Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)\n• Discord: Panther_742 (https://discord.com/users/1231856284018544721)\n• guns.lol: https://guns.lol/parth742\n• Resume PDF: assets/Parth_Kachhad_Resume.pdf',
-      hi: 'Parth se contact karein:\n• Phone / WhatsApp: +91 70164 03539 (https://wa.me/917016403539)\n• Email: Parthahir3492@gmail.com\n• Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)\n• Discord: Panther_742 (https://discord.com/users/1231856284018544721)\n• guns.lol: https://guns.lol/parth742\n• Resume PDF: assets/Parth_Kachhad_Resume.pdf',
+      en: 'Contact Panther:\n• Phone / WhatsApp: +91 70164 03539 (https://wa.me/917016403539)\n• Email: Parthahir3492@gmail.com\n• Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)\n• Discord: Panther_742 (https://discord.com/users/1231856284018544721)\n• guns.lol: https://guns.lol/parth742\n• Resume PDF: assets/Parth_Ahir_Resume.pdf',
+      hi: 'Panther se contact karein:\n• Phone / WhatsApp: +91 70164 03539 (https://wa.me/917016403539)\n• Email: Parthahir3492@gmail.com\n• Instagram: @parth_z74 (https://www.instagram.com/parth_z74/)\n• Discord: Panther_742 (https://discord.com/users/1231856284018544721)\n• guns.lol: https://guns.lol/parth742\n• Resume PDF: assets/Parth_Ahir_Resume.pdf',
     },
   },
   {
@@ -405,8 +499,8 @@ const TOPICS: Topic[] = [
     id: 'resume',
     pattern: /\b(?:resume|cv|bio\s*data)\b/i,
     answer: {
-      en: 'Resume PDF: assets/Parth_Kachhad_Resume.pdf',
-      hi: 'Resume PDF: assets/Parth_Kachhad_Resume.pdf',
+      en: 'Resume PDF: assets/Parth_Ahir_Resume.pdf',
+      hi: 'Resume PDF: assets/Parth_Ahir_Resume.pdf',
     },
   },
 ];
@@ -472,14 +566,23 @@ export function tokenizeForStreaming(text: string): string[] {
   return text.match(/\s+|\S+\s*/g) ?? (text ? [text] : []);
 }
 
+/** Rotating cursor so repeated questions get naturally varied wording. */
+let variantCursor = 0;
+
+function nextVariantIndex(bucket: number): number {
+  variantCursor = (variantCursor + 1) % Math.max(1, bucket);
+  return variantCursor;
+}
+
 /**
- * Builds a strict, topic-scoped reply for the given user message.
+ * Builds a conversational, ChatGPT-style reply for the given user message.
  */
-export function buildJrPantherAnswer(userMessage: string): string {
+export function buildJrPantherAnswer(userMessage: string, variantSeed?: number): string {
   const text = userMessage.trim();
   if (!text) return JR_PANTHER_FALLBACK.en;
 
   const lang = detectJrPantherLanguage(text);
+  const seq = typeof variantSeed === 'number' ? variantSeed : nextVariantIndex(97);
   const matched = findTopics(text);
 
   // "contact information" / "contact details" means the full contact block,
@@ -492,7 +595,8 @@ export function buildJrPantherAnswer(userMessage: string): string {
   }
 
   if (matched.length === 0) {
-    return JR_PANTHER_FALLBACK[lang];
+    const pool = [JR_PANTHER_FALLBACK, ...JR_PANTHER_FALLBACK_VARIANTS];
+    return pool[seq % pool.length][lang];
   }
 
   const full = matched.find((t) => t.id === 'full');
@@ -502,9 +606,54 @@ export function buildJrPantherAnswer(userMessage: string): string {
 
   const unique = dedupeTopics(matched);
   if (unique.length === 0) {
-    return JR_PANTHER_FALLBACK[lang];
+    const pool = [JR_PANTHER_FALLBACK, ...JR_PANTHER_FALLBACK_VARIANTS];
+    return pool[seq % pool.length][lang];
   }
 
-  const answers = unique.map((topic) => topic.answer[lang]);
+  const answers = unique.map((topic) => {
+    const pool = JR_PANTHER_CHAT_REPLIES[topic.id];
+    if (pool && pool.length > 0) {
+      return pool[seq % pool.length][lang];
+    }
+    if (topic.id === 'who') {
+      const variants: TopicAnswer[] = [
+        topic.answer,
+        {
+          en: "That's Panther — Parth Ahir, a graphic designer and CorelDRAW specialist from Surat, Gujarat.",
+          hi: 'Ye Panther hain — Parth Ahir, Surat (Gujarat) ke ek graphic designer aur CorelDRAW specialist.',
+        },
+      ];
+      return variants[seq % variants.length][lang];
+    }
+    if (topic.id === 'services' || topic.id === 'projects') {
+      const prefix =
+        lang === 'hi'
+          ? ['Ye rahi details:', 'Bilkul, ye hain:', 'Sure — ye list dekh lo:'][seq % 3]
+          : ['Here are the details:', 'Sure — here you go:', "Absolutely, here's the list:"][seq % 3];
+      return `${prefix}\n${topic.answer[lang]}`;
+    }
+    if (topic.id === 'skills' || topic.id === 'software' || topic.id === 'experience') {
+      const prefix =
+        lang === 'hi'
+          ? ['Bilkul:', 'Haan, ye rahi info:', 'Sure:'][seq % 3]
+          : ['Sure!', 'Absolutely:', 'Got it — here you go:'][seq % 3];
+      return `${prefix} ${topic.answer[lang]}`;
+    }
+    return topic.answer[lang];
+  });
   return answers.join('\n\n');
+}
+
+/** Never send the exact same reply text twice in a row for the same question. */
+export function buildNonRepeatingJrPantherAnswer(
+  userMessage: string,
+  recentAssistantReplies: string[] = []
+): string {
+  let reply = '';
+  const used = new Set(recentAssistantReplies.map((r) => r.trim()));
+  for (let attempt = 0; attempt < 7; attempt += 1) {
+    reply = buildJrPantherAnswer(userMessage, attempt + recentAssistantReplies.length);
+    if (!used.has(reply.trim())) return reply;
+  }
+  return reply;
 }

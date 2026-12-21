@@ -11,7 +11,7 @@ import {
 import { ArrowUp, Brain, X } from 'lucide-react';
 import { JR_PANTHER_NAME } from '../data/jrPantherData';
 import {
-  buildJrPantherAnswer,
+  buildNonRepeatingJrPantherAnswer,
   tokenizeForStreaming,
   type JrPantherTurn,
 } from '../utils/jrPantherEngine';
@@ -283,7 +283,12 @@ export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
         setMessages((prev) =>
           prev.map((m) => (m.id === assistantId ? { ...m, content: '' } : m))
         );
-        await streamWordByWord(buildJrPantherAnswer(userMessage));
+        const assistantHistory = messagesRef.current
+          .filter((m) => m.role === 'assistant' && m.content.trim().length > 0)
+          .map((m) => m.content);
+        await streamWordByWord(
+          buildNonRepeatingJrPantherAnswer(userMessage, assistantHistory)
+        );
       }
 
       if (runId === streamRunIdRef.current) {
@@ -525,7 +530,7 @@ export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[10px] font-mono text-[#8E9B8B] text-center">
-              {JR_PANTHER_NAME} answers from Parth M Kachhad&apos;s verified profile only
+              {JR_PANTHER_NAME} · Panther&apos;s AI assistant
               {aiConfigured ? ' · AI connected' : ''}
             </p>
           </form>

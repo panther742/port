@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildJrPantherAnswer,
+  buildNonRepeatingJrPantherAnswer,
   detectJrPantherLanguage,
   JR_PANTHER_FALLBACK,
+  JR_PANTHER_FALLBACK_VARIANTS,
   tokenizeForStreaming,
 } from './jrPantherEngine';
 
@@ -41,20 +43,22 @@ test('multi-topic question answers only the asked points', () => {
 
 test('"everything" / "sab kuch batao" returns the full verified profile', () => {
   const en = buildJrPantherAnswer('Tell me everything about Parth');
-  assert.ok(en.includes('Parth Mansukhbhai Kachhad'));
+  assert.ok(en.includes('Panther (Parth Ahir)'));
+  assert.ok(!en.includes('Parth M Kachhad'));
   assert.ok(en.includes('17 March 2007'));
   assert.ok(en.includes('10 Ashirwad Bungalows'));
   assert.ok(en.includes('https://guns.lol/parth742'));
 
   const hi = buildJrPantherAnswer('sab kuch batao');
-  assert.ok(hi.includes('Parth Mansukhbhai Kachhad'));
+  assert.ok(hi.includes('Panther (Parth Ahir)'));
+  assert.ok(!hi.includes('Parth M Kachhad'));
   assert.ok(hi.includes('umar 19 saal'));
   assert.ok(hi.includes('10 Ashirwad Bungalows'));
 });
 
 test('personal details such as DOB, father, blood group, address resolve correctly', () => {
   assert.equal(buildJrPantherAnswer('date of birth?'), 'Parth was born on 17 March 2007.');
-  assert.equal(buildJrPantherAnswer("father's name"), "Parth's father's name is Mansukhbhai Kachhad.");
+  assert.equal(buildJrPantherAnswer("father's name"), "Panther's father's name is Mansukhbhai Kachhad.");
   assert.equal(buildJrPantherAnswer('blood group'), 'Parth has B+ blood group.');
   assert.ok(buildJrPantherAnswer('address').includes('10 Ashirwad Bungalows, Godadara, Surat – 395010'));
   assert.equal(buildJrPantherAnswer('is parth married'), 'Parth is unmarried (single).');
@@ -69,15 +73,41 @@ test('contact, pricing and turnaround answers carry verified links and numbers',
   assert.ok(buildJrPantherAnswer('discord').includes('https://discord.com/users/1231856284018544721'));
   assert.ok(buildJrPantherAnswer('price for a logo').includes('https://wa.me/917016403539'));
   assert.ok(buildJrPantherAnswer('kitna time lagta hai').includes('24–48 hours'));
-  assert.ok(buildJrPantherAnswer('resume link').includes('assets/Parth_Kachhad_Resume.pdf'));
+  assert.ok(buildJrPantherAnswer('resume link').includes('assets/Parth_Ahir_Resume.pdf'));
 });
 
 test('unrelated questions fall back politely in the matching language', () => {
-  assert.equal(buildJrPantherAnswer('Who won the cricket world cup?'), JR_PANTHER_FALLBACK.en);
-  assert.equal(
-    buildJrPantherAnswer('aaj mausam kaisa hai batao'),
-    JR_PANTHER_FALLBACK.hi
-  );
+  const allowedEn = [JR_PANTHER_FALLBACK.en, ...JR_PANTHER_FALLBACK_VARIANTS.map((v) => v.en)];
+  const allowedHi = [JR_PANTHER_FALLBACK.hi, ...JR_PANTHER_FALLBACK_VARIANTS.map((v) => v.hi)];
+  assert.ok(allowedEn.includes(buildJrPantherAnswer('Who won the cricket world cup?')));
+  assert.ok(allowedHi.includes(buildJrPantherAnswer('aaj mausam kaisa hai batao')));
+});
+
+test('greetings and normal chat get a friendly ChatGPT-style reply', () => {
+  const hello = buildJrPantherAnswer('hello');
+  assert.ok(/Jr\.Panther|help|Hello|Hey/i.test(hello));
+  assert.ok(/welcome|help/i.test(buildJrPantherAnswer('thanks')));
+  assert.ok(/bye|Goodbye|See you|milte/i.test(buildJrPantherAnswer('bye')));
+});
+
+test('repeated identical questions never receive the exact same reply twice in a row', () => {
+  const seen: string[] = [];
+  for (let i = 0; i < 6; i += 1) {
+    const reply = buildNonRepeatingJrPantherAnswer('hello', seen);
+    if (seen.length > 0) {
+      assert.notEqual(reply, seen[seen.length - 1]);
+    }
+    seen.push(reply);
+  }
+
+  const fallbackSeen: string[] = [];
+  for (let i = 0; i < 4; i += 1) {
+    const reply = buildNonRepeatingJrPantherAnswer('Who won the cricket world cup?', fallbackSeen);
+    if (fallbackSeen.length > 0) {
+      assert.notEqual(reply, fallbackSeen[fallbackSeen.length - 1]);
+    }
+    fallbackSeen.push(reply);
+  }
 });
 
 test('tokenizeForStreaming preserves every character including whitespace', () => {
