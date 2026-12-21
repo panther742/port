@@ -166,6 +166,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode }: JrPantherChatProp
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const streamRunIdRef = useRef(0);
+  const chatRootRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<ChatMessage[]>([]);
   const isStreamingRef = useRef(false);
 
@@ -302,6 +303,28 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode }: JrPantherChatProp
     [pushAssistantChunk]
   );
 
+  // Close the chat when tapping/clicking anywhere outside the panel.
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: PointerEvent | MouseEvent) => {
+      const target = event.target as Node | null;
+      if (target && chatRootRef.current && !chatRootRef.current.contains(target)) {
+        abortRef.current?.abort();
+        setOpen(false);
+      }
+    };
+    // Defer so the opening click itself does not immediately close the panel.
+    const timer = window.setTimeout(() => {
+      document.addEventListener('pointerdown', handlePointerDown);
+      document.addEventListener('mousedown', handlePointerDown);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [open]);
+
   const sendMessage = useCallback(
     (rawText: string) => {
       const text = rawText.trim();
@@ -379,6 +402,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode }: JrPantherChatProp
 
       {/* Chat Panel — Minecraft dark-stone + gold bevel theme */}
       {open && (
+        <div ref={chatRootRef}>
         <div
           role="dialog"
           aria-modal="false"
@@ -546,6 +570,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode }: JrPantherChatProp
               {aiConfigured ? ' · AI connected' : ''}
             </p>
           </form>
+        </div>
         </div>
       )}
     </>
