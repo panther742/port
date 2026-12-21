@@ -110,8 +110,8 @@ Profession & skills:
 • Deliverable formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 Experience:
-• Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-• Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
+• Ajmera Fashion — Graphics Designer (Currently Working)
+• Vihaan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
 • 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)
@@ -160,8 +160,8 @@ Profession & skills:
 • Deliverable formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 Experience:
-• Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-• Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
+• Ajmera Fashion — Graphics Designer (Currently Working)
+• Vihaan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
 • 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)
@@ -347,8 +347,8 @@ const TOPICS: Topic[] = [
     id: 'experience',
     pattern: /\b(?:experience|work\s*history|employment|companies|company|studio|vihan|ramdev|worked|job)\b|\bwhere\s+(?:does\s+)?(?:he|parth)\s+work|\bwork\s+as\b|\b(?:kaha|kahan)\s*kaam|\bkitna\s*experience|\bexperience\s*kitna/i,
     answer: {
-      en: 'Parth currently works at Ajmera Fashion as Graphics Designer (Leader). Earlier he worked at Vihan Art Studio (Vesu, Surat) as Graphics Designer (Leader of the team) for 2 Years 6 Months.',
-      hi: 'Parth abhi Ajmera Fashion me Graphics Designer (Leader) ke roop me kaam kar rahe hain. Isse pehle unhone Vihan Art Studio (Vesu, Surat) me Graphics Designer (Leader of the team) ke roop me 2 saal 6 mahine kaam kiya tha.',
+      en: 'Parth currently works at Ajmera Fashion as Graphics Designer. Earlier he worked at Vihaan Art Studio (Vesu, Surat) as Graphics Designer (Leader of the team) for 2 Years 6 Months.',
+      hi: 'Parth abhi Ajmera Fashion me Graphics Designer ke roop me kaam kar rahe hain. Isse pehle unhone Vihaan Art Studio (Vesu, Surat) me Graphics Designer (Leader of the team) ke roop me 2 saal 6 mahine kaam kiya tha.',
     },
   },
   {

@@ -16,11 +16,11 @@ test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented s
   assert.equal(DEFAULT_PANTHER_STATE.creativeIdentity, 'PANTHER');
   assert.equal(DEFAULT_PANTHER_STATE.experiences.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].company, 'Ajmera Fashion');
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[0].role, 'Graphics Designer (Leader)');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[0].role, 'Graphics Designer');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].statusLabel, 'Currently Working');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].duration, 'Currently Working');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[0].isCurrent, true);
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].company, 'Vihan Art Studio');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].company, 'Vihaan Art Studio');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].location, 'Vesu, Surat');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].duration, '2 Years 6 Months');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].statusLabel, 'Completed');

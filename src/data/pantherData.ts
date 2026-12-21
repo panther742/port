@@ -151,11 +151,11 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     servicesSubtitle:
       'Inspect each graphic design service with its 3D voxel block emblem and realistic production mockup.',
     gallery: 'Creative Gallery',
-    contact: 'Start a Graphic Design Commission',
+    contact: 'Work With Panther',
     contactSubtitle:
-      'Send project details for CorelDRAW vector artwork, logos, branding, print design, or laser cutting files.',
+      "Have a project or a job opportunity? I'm always open to connecting with clients and recruiters. Let's discuss how my graphic design skills and creativity can add value to your next project or team.",
   },
-  specializationLine: 'CorelDRAW Specialist | Vector Artist | Branding Designer',
+  specializationLine: '',
   aboutMe:
     "I'm Parth, also known as Panther — a creative graphic designer specializing in CorelDRAW, vector artwork, logo design, branding, social media creatives, and laser cutting designs. I enjoy transforming creative ideas into high-quality, professional, print-ready visual designs.",
   experiences: [
@@ -163,7 +163,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       id: 'exp-ajmera',
       company: 'Ajmera Fashion',
       location: '',
-      role: 'Graphics Designer (Leader)',
+      role: 'Graphics Designer',
       duration: 'Currently Working',
       statusLabel: 'Currently Working',
       orderLabel: '02',
@@ -171,7 +171,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     },
     {
       id: 'exp-vihan',
-      company: 'Vihan Art Studio',
+      company: 'Vihaan Art Studio',
       location: 'Vesu, Surat',
       role: 'Graphics Designer (Leader)',
       duration: '2 Years 6 Months',
@@ -185,7 +185,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       id: 'sw-coreldraw',
       name: 'CorelDRAW',
       proficiency: 80,
-      note: 'Resume-listed proficiency — primary production environment for precision vector artwork, branding, print-ready layouts, and laser cutting paths.',
+      note: 'Intermediate proficiency in CorelDRAW, with practical skills in vector artwork, logo design, branding, print layouts, and laser cutting designs.',
       category: 'Vector & Print Production',
       monogram: 'CD',
     },

@@ -48,8 +48,8 @@ PROFESSION, SOFTWARE & SKILLS
 - Deliverable File Formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 WORK EXPERIENCE
-1. Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-2. Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
+1. Ajmera Fashion — Graphics Designer (Currently Working)
+2. Vihaan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 EDUCATION & CERTIFICATION
 - Certification: 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)

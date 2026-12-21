@@ -143,7 +143,9 @@ export function ContactSection({
               <div>
                 <p className="text-xs font-mono text-[#59A832]">{creativeIdentity}</p>
                 <h3 className="font-display text-lg font-bold text-[#F2F4EE]">{name}</h3>
-                <p className="text-xs text-[#AEB9AB] mt-0.5">{specializationLine}</p>
+                {specializationLine.trim().length > 0 && (
+                  <p className="text-xs text-[#AEB9AB] mt-0.5">{specializationLine}</p>
+                )}
               </div>
             </div>
 

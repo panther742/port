@@ -31,9 +31,9 @@ test('multi-topic question answers only the asked points', () => {
   const reply = buildJrPantherAnswer('tools and experience');
   assert.ok(reply.includes('CorelDRAW'));
   assert.ok(reply.includes('Adobe Photoshop'));
-  assert.ok(reply.includes('Vihan Art Studio'));
+  assert.ok(reply.includes('Vihaan Art Studio'));
   assert.ok(reply.includes('Ajmera Fashion'));
-  assert.ok(reply.includes('Graphics Designer (Leader)'));
+  assert.ok(reply.includes('Ajmera Fashion'));
   assert.ok(reply.includes('Leader of the team'));
   assert.ok(reply.includes('2 Years 6 Months'));
   assert.ok(!reply.includes('Blood'));

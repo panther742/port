@@ -99,24 +99,26 @@ export function HeroAboutPanther({
                 </div>
               </div>
 
-              {/* Specialization Line */}
-              <div className="pb-5 mb-5 border-b-2 border-[#262E27]">
-                {isEditMode ? (
-                  <label className="block">
-                    <span className="text-[11px] font-mono text-[#9EA89A]">Specialization Line</span>
-                    <input
-                      type="text"
-                      value={state.specializationLine}
-                      onChange={(e) => onUpdateField('specializationLine', e.target.value)}
-                      className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
-                    />
-                  </label>
-                ) : (
-                  <p className="text-sm sm:text-[15px] font-medium text-[#E0E7DC]">
-                    {state.specializationLine}
-                  </p>
-                )}
-              </div>
+              {/* Specialization Line (hidden when empty) */}
+              {(isEditMode || state.specializationLine.trim().length > 0) && (
+                <div className="pb-5 mb-5 border-b-2 border-[#262E27]">
+                  {isEditMode ? (
+                    <label className="block">
+                      <span className="text-[11px] font-mono text-[#9EA89A]">Specialization Line</span>
+                      <input
+                        type="text"
+                        value={state.specializationLine}
+                        onChange={(e) => onUpdateField('specializationLine', e.target.value)}
+                        className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
+                      />
+                    </label>
+                  ) : (
+                    <p className="text-sm sm:text-[15px] font-medium text-[#E0E7DC]">
+                      {state.specializationLine}
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Verified Resume About Me Prose */}
               <div>
@@ -182,17 +184,17 @@ export function HeroAboutPanther({
               {currentExp?.company ?? 'Ajmera Fashion'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {currentExp?.role ?? 'Graphics Designer (Leader)'} · {currentExp?.duration ?? 'Currently Working'}
+              {currentExp?.role ?? 'Graphics Designer'} · {currentExp?.duration ?? 'Currently Working'}
             </p>
           </div>
 
           <div className="mc-panel p-4">
             <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2 Years 6 Months'} Experience</p>
             <p className="mt-1.5 font-display text-lg font-bold text-[#F2F4EE] leading-snug">
-              {prevExp?.company ?? 'Vihan Art Studio'}
+              {prevExp?.company ?? 'Vihaan Art Studio'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphics Designer (Leader)'}
+              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphics Designer'}
             </p>
           </div>
         </div>

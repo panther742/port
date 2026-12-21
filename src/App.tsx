@@ -3,11 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_PANTHER_STATE,
   type PantherResumeState,
 } from './data/pantherData';
+import { Check, X } from 'lucide-react';
 import {
   loadPantherStateFromStorage,
   savePantherStateToStorage,
@@ -25,26 +26,61 @@ import { JrPantherChat } from './components/JrPantherChat';
 import { AdminPanel } from './components/AdminPanel';
 
 export default function App() {
-  const [resumeState, setResumeState] = useState<PantherResumeState>(() =>
+  const [savedState, setSavedState] = useState<PantherResumeState>(() =>
+    loadPantherStateFromStorage()
+  );
+  const [draftState, setDraftState] = useState<PantherResumeState>(() =>
     loadPantherStateFromStorage()
   );
   const [isEditMode, setIsEditMode] = useState(false);
+  // While Edit Mode is on the page edits a draft; Save commits it, Discard/exit restores it.
+  const resumeState = isEditMode ? draftState : savedState;
   const [loggedInquiries, setLoggedInquiries] = useState<LoggedInquiry[]>([]);
   const [adminOpen, setAdminOpen] = useState(false);
 
   useEffect(() => {
-    savePantherStateToStorage(resumeState);
-  }, [resumeState]);
+    savePantherStateToStorage(savedState);
+  }, [savedState]);
 
   const handleUpdateField = useCallback(
     <K extends keyof PantherResumeState>(field: K, value: PantherResumeState[K]) => {
-      setResumeState((prev) => ({ ...prev, [field]: value }));
+      setDraftState((prev) => ({ ...prev, [field]: value }));
     },
     []
   );
 
+  const handleSaveEdits = useCallback(() => {
+    setSavedState(draftState);
+    savePantherStateToStorage(draftState);
+    setIsEditMode(false);
+  }, [draftState]);
+
+  const handleCancelEdits = useCallback(() => {
+    setDraftState(savedState);
+    setIsEditMode(false);
+  }, [savedState]);
+
+  const handleToggleEditMode = useCallback(() => {
+    setIsEditMode((prev) => {
+      if (prev) {
+        // Turning edit mode off without saving discards the draft.
+        setDraftState(savedState);
+        return false;
+      }
+      setDraftState(savedState);
+      return true;
+    });
+  }, [savedState]);
+
+  const hasUnsavedEdits = useMemo(
+    () => isEditMode && JSON.stringify(draftState) !== JSON.stringify(savedState),
+    [isEditMode, draftState, savedState]
+  );
+
   const handleResetToDefaults = useCallback(() => {
-    setResumeState(DEFAULT_PANTHER_STATE);
+    setSavedState(DEFAULT_PANTHER_STATE);
+    setDraftState(DEFAULT_PANTHER_STATE);
+    savePantherStateToStorage(DEFAULT_PANTHER_STATE);
     setIsEditMode(false);
   }, []);
 
@@ -194,13 +230,46 @@ export default function App() {
         location={resumeState.contact.location}
       />
 
+      {/* Edit Mode floating Save bar */}
+      {isEditMode && (
+        <div className="fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 sm:pb-4 pointer-events-none">
+          <div className="max-w-[1200px] mx-auto mc-panel-elevated px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 pointer-events-auto shadow-[0_8px_28px_rgba(0,0,0,0.6)]">
+            <p className="text-[11px] sm:text-xs font-mono text-[#AEB9AB]">
+              <span className="text-[#F5B000] font-semibold">Edit Mode ON</span>
+              <span aria-hidden="true"> · </span>
+              {hasUnsavedEdits
+                ? 'You have unsaved changes — press Save to apply them to the live site.'
+                : 'Edit any text on the page, then press Save.'}
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleSaveEdits}
+                className="mc-btn-emerald px-4 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <Check className="w-4 h-4" />
+                <span>Save</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCancelEdits}
+                className="mc-btn px-3.5 py-2 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <X className="w-4 h-4" />
+                <span>Discard</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <JrPantherChat onOpenAdmin={() => setAdminOpen(true)} />
       <AdminPanel
         open={adminOpen}
         onClose={() => setAdminOpen(false)}
         resumeState={resumeState}
         isEditMode={isEditMode}
-        onToggleEditMode={() => setIsEditMode((prev) => !prev)}
+        onToggleEditMode={handleToggleEditMode}
         onResetSiteContent={handleResetToDefaults}
       />
     </div>
