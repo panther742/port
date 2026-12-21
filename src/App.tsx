@@ -7,7 +7,6 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   DEFAULT_PANTHER_STATE,
   type PantherResumeState,
-  type ServiceCategory,
 } from './data/pantherData';
 import {
   loadPantherStateFromStorage,
@@ -30,7 +29,6 @@ export default function App() {
     loadPantherStateFromStorage()
   );
   const [isEditMode, setIsEditMode] = useState(false);
-  const [preselectedService, setPreselectedService] = useState<ServiceCategory | ''>('');
   const [loggedInquiries, setLoggedInquiries] = useState<LoggedInquiry[]>([]);
   const [adminOpen, setAdminOpen] = useState(false);
 
@@ -56,14 +54,6 @@ export default function App() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
-
-  const handleSelectServiceForContact = useCallback(
-    (service: ServiceCategory) => {
-      setPreselectedService(service);
-      scrollToContact();
-    },
-    [scrollToContact]
-  );
 
   const handleLogInquiry = useCallback((inquiry: LoggedInquiry) => {
     setLoggedInquiries((prev) => [inquiry, ...prev]);
@@ -105,7 +95,6 @@ export default function App() {
           isEditMode={isEditMode}
           onChangeServices={(next) => handleUpdateField('services', next)}
           onChangeEducation={(next) => handleUpdateField('education', next)}
-          onSelectServiceForContact={handleSelectServiceForContact}
         />
 
         {/* 7. Selected Portfolio Projects (Editable & Uploadable) */}
@@ -121,7 +110,6 @@ export default function App() {
           specializationLine={resumeState.specializationLine}
           contact={resumeState.contact}
           isEditMode={isEditMode}
-          preselectedService={preselectedService}
           loggedInquiries={loggedInquiries}
           onChangeContact={(next) => handleUpdateField('contact', next)}
           onLogInquiry={handleLogInquiry}

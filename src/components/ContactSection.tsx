@@ -1,10 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
-import {
-  PANTHER_ASSETS,
-  type ContactDetails,
-  type ServiceCategory,
-} from '../data/pantherData';
+import { PANTHER_ASSETS, type ContactDetails } from '../data/pantherData';
 import {
   validateContactForm,
   type ContactValidationErrors,
@@ -18,19 +14,10 @@ interface ContactSectionProps {
   specializationLine: string;
   contact: ContactDetails;
   isEditMode: boolean;
-  preselectedService: ServiceCategory | '';
   loggedInquiries: LoggedInquiry[];
   onChangeContact: (next: ContactDetails) => void;
   onLogInquiry: (inquiry: LoggedInquiry) => void;
 }
-
-const SERVICE_LIST: ServiceCategory[] = [
-  'Logo Design',
-  'Branding Identity',
-  'Social Media Design',
-  'Print Design',
-  'Laser Cutting Design',
-];
 
 function socialHandle(url: string, label: string): string {
   const cleaned = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
@@ -45,30 +32,21 @@ export function ContactSection({
   specializationLine,
   contact,
   isEditMode,
-  preselectedService,
   loggedInquiries,
   onChangeContact,
   onLogInquiry,
 }: ContactSectionProps) {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
-  const [service, setService] = useState<string>(preselectedService || 'Logo Design');
   const [brief, setBrief] = useState('');
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [submittedNotice, setSubmittedNotice] = useState(false);
-
-  useEffect(() => {
-    if (preselectedService) {
-      setService(preselectedService);
-    }
-  }, [preselectedService]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const validation = validateContactForm({
       name: senderName,
       email: senderEmail,
-      service,
       brief,
     });
 
@@ -83,7 +61,6 @@ export function ContactSection({
       id: `inq-${Date.now()}`,
       name: senderName.trim(),
       email: senderEmail.trim(),
-      service: service.trim(),
       brief: brief.trim(),
       createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     });
@@ -342,30 +319,6 @@ export function ContactSection({
 
               <div>
                 <label
-                  htmlFor="contact-service"
-                  className="block text-xs font-mono text-[#AEB9AB] mb-1.5"
-                >
-                  Service Needed
-                </label>
-                <select
-                  id="contact-service"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full mc-slot px-3.5 py-2.5 text-sm text-[#F2F4EE]"
-                >
-                  {SERVICE_LIST.map((srv) => (
-                    <option key={srv} value={srv} className="bg-[#141814]">
-                      {srv}
-                    </option>
-                  ))}
-                </select>
-                {errors.service && (
-                  <p className="mt-1.5 text-xs text-[#FCA5A5]">{errors.service}</p>
-                )}
-              </div>
-
-              <div>
-                <label
                   htmlFor="contact-brief"
                   className="block text-xs font-mono text-[#AEB9AB] mb-1.5"
                 >
@@ -415,7 +368,7 @@ export function ContactSection({
                     >
                       <div className="flex items-center justify-between gap-2 font-mono">
                         <span className="text-[#F5B000] font-semibold">
-                          {item.name} · {item.service}
+                          {item.name}
                         </span>
                         <span className="text-[#8E9B8B] tabular-nums">{item.createdAt}</span>
                       </div>

@@ -86,17 +86,15 @@ test('parseSavedPantherState gracefully falls back on malformed JSON and merges 
 });
 
 test('validateContactForm rejects empty/invalid submissions and accepts complete inquiries', () => {
-  const empty = validateContactForm({ name: '', email: '', service: '', brief: '' });
+  const empty = validateContactForm({ name: '', email: '', brief: '' });
   assert.equal(empty.valid, false);
   assert.ok(empty.errors.name);
   assert.ok(empty.errors.email);
-  assert.ok(empty.errors.service);
   assert.ok(empty.errors.brief);
 
   const valid = validateContactForm({
     name: 'Rohan Patel',
     email: 'rohan@example.com',
-    service: 'Logo Design',
     brief: 'Need a CorelDRAW vector logo and print-ready stationery design for my studio.',
   });
   assert.equal(valid.valid, true);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, GraduationCap } from 'lucide-react';
-import type { EducationEntry, ServiceCategory, ServiceEntry } from '../data/pantherData';
+import { GraduationCap } from 'lucide-react';
+import type { EducationEntry, ServiceEntry } from '../data/pantherData';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface ServicesAndEducationProps {
@@ -9,7 +9,6 @@ interface ServicesAndEducationProps {
   isEditMode: boolean;
   onChangeServices: (next: ServiceEntry[]) => void;
   onChangeEducation: (next: EducationEntry[]) => void;
-  onSelectServiceForContact: (service: ServiceCategory) => void;
 }
 
 function IsometricVoxelIcon({ kind }: { kind: ServiceEntry['iconKey'] }) {
@@ -44,7 +43,6 @@ export function ServicesAndEducation({
   isEditMode,
   onChangeServices,
   onChangeEducation,
-  onSelectServiceForContact,
 }: ServicesAndEducationProps) {
   const [selectedId, setSelectedId] = useState<string>(services[0]?.id ?? 'srv-logo');
   const activeService = services.find((s) => s.id === selectedId) ?? services[0];
@@ -144,14 +142,6 @@ export function ServicesAndEducation({
                         {activeService.title}
                       </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onSelectServiceForContact(activeService.title)}
-                      className="mc-btn-gold px-4 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Request This Service</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
 

@@ -11,14 +11,12 @@ export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v4';
 export interface ContactInquiryInput {
   name: string;
   email: string;
-  service: string;
   brief: string;
 }
 
 export interface ContactValidationErrors {
   name?: string;
   email?: string;
-  service?: string;
   brief?: string;
 }
 
@@ -90,7 +88,6 @@ export function validateContactForm(input: ContactInquiryInput): ContactValidati
   const errors: ContactValidationErrors = {};
   const trimmedName = input.name.trim();
   const trimmedEmail = input.email.trim();
-  const trimmedService = input.service.trim();
   const trimmedBrief = input.brief.trim();
 
   if (trimmedName.length < 2) {
@@ -102,10 +99,6 @@ export function validateContactForm(input: ContactInquiryInput): ContactValidati
     errors.email = 'Please enter your email address.';
   } else if (!emailRegex.test(trimmedEmail)) {
     errors.email = 'Please enter a valid email address.';
-  }
-
-  if (!trimmedService) {
-    errors.service = 'Please choose a service.';
   }
 
   if (trimmedBrief.length < 15) {
