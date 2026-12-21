@@ -105,8 +105,8 @@ export const JR_PANTHER_FULL_PROFILE: TopicAnswer = {
 
 Profession & skills:
 • Graphic Designer & CorelDRAW Specialist
-• CorelDRAW: 99% mastery
-• Adobe Photoshop: 50%+ proficiency
+• CorelDRAW: 80% mastery
+• Adobe Photoshop: 60% proficiency
 • Deliverable formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 Experience:
@@ -155,8 +155,8 @@ Contact:
 
 Profession & skills:
 • Graphic Designer & CorelDRAW Specialist
-• CorelDRAW: 99% mastery
-• Adobe Photoshop: 50%+ proficiency
+• CorelDRAW: 80% mastery
+• Adobe Photoshop: 60% proficiency
 • Deliverable formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 Experience:
@@ -299,8 +299,8 @@ const TOPICS: Topic[] = [
     id: 'skills',
     pattern: /\b(?:skills?|speciali[sz]ations?|expertise|strengths?|good at|known for)\b|\bskills?\s*kya|\bkya\s*aata/i,
     answer: {
-      en: 'Parth specializes in CorelDRAW vector artwork (99%), Photoshop design (50%+), logo design & brand identity, CNC & laser-cutting vector design, social media creatives, and print-ready CMYK layouts.',
-      hi: 'Parth ki skills: CorelDRAW vector artwork (99%), Photoshop design (50%+), logo design & brand identity, CNC & laser-cutting vector design, social media creatives aur print-ready CMYK layouts.',
+      en: 'Parth specializes in CorelDRAW vector artwork (80%), Photoshop design (60%), logo design & brand identity, CNC & laser-cutting vector design, social media creatives, and print-ready CMYK layouts.',
+      hi: 'Parth ki skills: CorelDRAW vector artwork (80%), Photoshop design (60%), logo design & brand identity, CNC & laser-cutting vector design, social media creatives aur print-ready CMYK layouts.',
     },
   },
   {
@@ -315,24 +315,24 @@ const TOPICS: Topic[] = [
     id: 'coreldraw',
     pattern: /\bcorel\s*draw\b|\bcdr\b/i,
     answer: {
-      en: 'Parth has 99% mastery in CorelDRAW — precision vector artwork, branding, print-ready CMYK layouts, and CNC & laser-cutting designs.',
-      hi: 'Parth ki CorelDRAW me 99% mastery hai — precision vector artwork, branding, print-ready CMYK layouts aur CNC & laser-cutting designs ke liye.',
+      en: 'Parth has 80% mastery in CorelDRAW — precision vector artwork, branding, print-ready CMYK layouts, and CNC & laser-cutting designs.',
+      hi: 'Parth ki CorelDRAW me 80% mastery hai — precision vector artwork, branding, print-ready CMYK layouts aur CNC & laser-cutting designs ke liye.',
     },
   },
   {
     id: 'photoshop',
     pattern: /\bphoto\s*shop\b|\bps\b/i,
     answer: {
-      en: 'Parth has 50%+ proficiency in Adobe Photoshop — photo retouching, social media creatives, banners, and posters.',
-      hi: 'Parth ko Adobe Photoshop me 50%+ proficiency hai — photo retouching, social media creatives, banners aur posters ke liye.',
+      en: 'Parth has 60% proficiency in Adobe Photoshop — photo retouching, social media creatives, banners, and posters.',
+      hi: 'Parth ko Adobe Photoshop me 60% proficiency hai — photo retouching, social media creatives, banners aur posters ke liye.',
     },
   },
   {
     id: 'software',
     pattern: /\b(?:software|tools?|applications?|apps?|programs?)\b|\bkaunsa\s*software|\bkonsa\s*software|\bwhich\s*software/i,
     answer: {
-      en: 'Parth works with CorelDRAW (99% mastery) and Adobe Photoshop (50%+ proficiency).',
-      hi: 'Parth CorelDRAW (99% mastery) aur Adobe Photoshop (50%+ proficiency) use karte hain.',
+      en: 'Parth works with CorelDRAW (80% mastery) and Adobe Photoshop (60% proficiency).',
+      hi: 'Parth CorelDRAW (80% mastery) aur Adobe Photoshop (60% proficiency) use karte hain.',
     },
   },
   {

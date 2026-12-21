@@ -163,7 +163,7 @@ export function HeroAboutPanther({
           <div className="mc-panel p-4">
             <p className="text-xs font-mono text-[#9BA698]">{corel?.name ?? 'CorelDRAW'}</p>
             <p className="mt-1.5 font-display text-2xl font-bold text-[#59A832] tabular-nums">
-              {corel?.proficiency ?? 99}%
+              {corel?.proficiency ?? 80}%
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">Resume-listed proficiency</p>
           </div>
@@ -171,7 +171,7 @@ export function HeroAboutPanther({
           <div className="mc-panel p-4">
             <p className="text-xs font-mono text-[#9BA698]">{photoshop?.name ?? 'Adobe Photoshop'}</p>
             <p className="mt-1.5 font-display text-2xl font-bold text-[#3CE3D6] tabular-nums">
-              {photoshop?.proficiency ?? 50}%
+              {photoshop?.proficiency ?? 60}%
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">Resume-listed proficiency</p>
           </div>

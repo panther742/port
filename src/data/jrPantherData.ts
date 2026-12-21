@@ -43,8 +43,8 @@ PERSONAL PROFILE
 
 PROFESSION, SOFTWARE & SKILLS
 - Profession: Graphic Designer & CorelDRAW Specialist
-- CorelDRAW Proficiency: 99% Mastery (precision vector artwork, branding, print-ready CMYK layouts, CNC & laser-cutting designs)
-- Adobe Photoshop Proficiency: 50%+ Proficiency (photo retouching, social media creatives, banners & posters)
+- CorelDRAW Proficiency: 80% Mastery (precision vector artwork, branding, print-ready CMYK layouts, CNC & laser-cutting designs)
+- Adobe Photoshop Proficiency: 60% Proficiency (photo retouching, social media creatives, banners & posters)
 - Deliverable File Formats: .CDR, .DXF, .SVG, .EPS, .PSD, .PDF, .PNG, .JPG
 
 WORK EXPERIENCE

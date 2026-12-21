@@ -184,7 +184,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     {
       id: 'sw-coreldraw',
       name: 'CorelDRAW',
-      proficiency: 99,
+      proficiency: 80,
       note: 'Resume-listed proficiency — primary production environment for precision vector artwork, branding, print-ready layouts, and laser cutting paths.',
       category: 'Vector & Print Production',
       monogram: 'CD',
@@ -192,7 +192,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     {
       id: 'sw-photoshop',
       name: 'Adobe Photoshop',
-      proficiency: 50,
+      proficiency: 60,
       note: 'Resume-listed proficiency — image preparation, visual mockups, compositing, and social media creative finishing.',
       category: 'Raster & Visual Finishing',
       monogram: 'Ps',

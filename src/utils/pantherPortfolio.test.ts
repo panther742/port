@@ -28,9 +28,9 @@ test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented s
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].role, 'Graphics Designer (Leader)');
   assert.equal(DEFAULT_PANTHER_STATE.software.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.software[0].name, 'CorelDRAW');
-  assert.equal(DEFAULT_PANTHER_STATE.software[0].proficiency, 99);
+  assert.equal(DEFAULT_PANTHER_STATE.software[0].proficiency, 80);
   assert.equal(DEFAULT_PANTHER_STATE.software[1].name, 'Adobe Photoshop');
-  assert.equal(DEFAULT_PANTHER_STATE.software[1].proficiency, 50);
+  assert.equal(DEFAULT_PANTHER_STATE.software[1].proficiency, 60);
   assert.equal(DEFAULT_PANTHER_STATE.specializations.length, 5);
   assert.equal(DEFAULT_PANTHER_STATE.skills.length, 7);
   assert.equal(DEFAULT_PANTHER_STATE.services.length, 5);
