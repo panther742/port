@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v10';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v11';
 
 export interface ContactInquiryInput {
   name: string;
@@ -125,7 +125,25 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
         ...(parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
           ? parsed.sectionTitles
           : {}),
-        // Older saved copies may still carry the retired heading text.
+        // Older saved copies may still carry retired heading/subtitle text.
+        contact:
+          parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
+            ? ((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).contact ?? '')
+                .trim() === 'Start a Graphic Design Commission' ||
+              !((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).contact ?? '').trim()
+              ? DEFAULT_PANTHER_STATE.sectionTitles.contact
+              : ((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).contact as string)
+            : DEFAULT_PANTHER_STATE.sectionTitles.contact,
+        contactSubtitle:
+          parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
+            ? /^\s*Send project details for CorelDRAW vector artwork/i.test(
+                (parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).contactSubtitle ?? ''
+              ) ||
+              !((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).contactSubtitle ?? '').trim()
+              ? DEFAULT_PANTHER_STATE.sectionTitles.contactSubtitle
+              : ((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>)
+                  .contactSubtitle as string)
+            : DEFAULT_PANTHER_STATE.sectionTitles.contactSubtitle,
         software:
           parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
             ? (parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).software ===
@@ -144,7 +162,17 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
           )
         : DEFAULT_PANTHER_STATE.experiences,
       software: Array.isArray(parsed.software)
-        ? parsed.software
+        ? parsed.software.map((item) => {
+            // Older saved copies may still carry retired CorelDRAW note text.
+            if (
+              item &&
+              item.id === 'sw-coreldraw' &&
+              /^\s*Resume-listed proficiency\b/i.test(item.note ?? '')
+            ) {
+              return { ...item, note: DEFAULT_PANTHER_STATE.software[0].note };
+            }
+            return item;
+          })
         : DEFAULT_PANTHER_STATE.software,
       specializations: Array.isArray(parsed.specializations)
         ? parsed.specializations
