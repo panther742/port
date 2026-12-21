@@ -34,10 +34,10 @@ export function HeroAboutPanther({
           </div>
         </div>
 
-        {/* Full-Width Hero Identity Panel (3D Minecraft World removed) */}
-        <div className="grid grid-cols-1 gap-8 items-stretch">
+        {/* Hero Identity Panel + PANTHER Brand Banner */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Hero Identity Column */}
-          <div className="flex flex-col justify-between mc-panel p-6 sm:p-7">
+          <div className="lg:col-span-7 flex flex-col justify-between mc-panel p-6 sm:p-7">
             <div>
               {/* Parth's Uploaded Character Portrait + Name Lockup */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
@@ -145,6 +145,57 @@ export function HeroAboutPanther({
               >
                 <span>Experience Path</span>
               </a>
+            </div>
+          </div>
+
+          {/* PANTHER Brand Banner (from character sheet) */}
+          <div className="lg:col-span-5 mc-panel-elevated p-4 sm:p-5 flex flex-col gap-4">
+            <div className="relative flex-1 min-h-[280px] mc-slot overflow-hidden border-2 border-[#F5B000]">
+              <img
+                src={PANTHER_ASSETS.pantherStoryPoster}
+                alt="PANTHER brand banner — character poster with the tagline Silence Builds Legends"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D100D]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3">
+                <p className="text-[11px] font-mono text-[#FFE37A] tracking-wider">
+                  PANTHER · SILENCE BUILDS LEGENDS.
+                </p>
+                <span className="px-2 py-0.5 bg-[#0D100D]/80 border border-[#F5B000] text-[10px] font-mono text-[#F5B000]">
+                  BRAND BANNER
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div className="mc-slot p-2 flex flex-col items-center text-center">
+                <img
+                  src={PANTHER_ASSETS.pantherLogoLockup}
+                  alt="PANTHER logo lockup"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-16 object-cover object-center"
+                />
+                <p className="mt-1.5 text-[10px] font-mono text-[#9BA698]">LOGO</p>
+              </div>
+              <div className="mc-slot p-2 flex flex-col items-center text-center">
+                <img
+                  src={PANTHER_ASSETS.pantherCharacterLook}
+                  alt="PANTHER character look sheet"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-16 object-cover object-center"
+                />
+                <p className="mt-1.5 text-[10px] font-mono text-[#9BA698]">LOOK</p>
+              </div>
+              <div className="mc-slot p-2 flex flex-col items-center text-center">
+                <img
+                  src={PANTHER_ASSETS.pantherQuoteBanner}
+                  alt="PANTHER brand quote banner"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-16 object-cover object-center"
+                />
+                <p className="mt-1.5 text-[10px] font-mono text-[#9BA698]">QUOTE</p>
+              </div>
             </div>
           </div>
 

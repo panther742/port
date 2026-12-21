@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v4';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v5';
 
 export interface ContactInquiryInput {
   name: string;
