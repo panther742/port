@@ -59,7 +59,7 @@ test('editable portfolio project cards filter, update, and remove cleanly', () =
 
   const list = [...DEFAULT_PANTHER_STATE.projects, created];
   const laserOnly = filterProjectCards(list, 'Laser Cutting Design');
-  assert.equal(laserOnly.length, 2);
+  assert.equal(laserOnly.length, 1);
 
   const updated = updateProjectCardById(list, created.id, { title: 'Updated Laser Vector' });
   assert.equal(updated.find((p) => p.id === created.id)?.title, 'Updated Laser Vector');

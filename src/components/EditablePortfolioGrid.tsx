@@ -160,7 +160,9 @@ export function EditablePortfolioGrid({
               No projects in {activeFilter} yet.
             </p>
             <p className="mt-2 text-sm text-[#AEB9AB]">
-              Click &ldquo;Add Project Card&rdquo; to create an editable slot for this category.
+              {isEditMode
+                ? 'Click \u201cAdd Project Card\u201d to create an editable slot for this category.'
+                : 'New work is coming soon.'}
             </p>
           </div>
         ) : (
