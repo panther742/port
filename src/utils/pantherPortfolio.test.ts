@@ -25,7 +25,7 @@ test('DEFAULT_PANTHER_STATE strictly preserves resume facts with zero invented s
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].duration, '2 Years 6 Months');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].statusLabel, 'Completed');
   assert.equal(DEFAULT_PANTHER_STATE.experiences[1].isCurrent, false);
-  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].role, 'Graphic Designer');
+  assert.equal(DEFAULT_PANTHER_STATE.experiences[1].role, 'Graphics Designer (Leader)');
   assert.equal(DEFAULT_PANTHER_STATE.software.length, 2);
   assert.equal(DEFAULT_PANTHER_STATE.software[0].name, 'CorelDRAW');
   assert.equal(DEFAULT_PANTHER_STATE.software[0].proficiency, 99);

@@ -221,7 +221,7 @@ export function HeroAboutPanther({
               {prevExp?.company ?? 'Vihan Art Studio'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphic Designer'}
+              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphics Designer (Leader)'}
             </p>
           </div>
         </div>

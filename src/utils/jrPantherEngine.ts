@@ -49,7 +49,7 @@ Profession & skills:
 
 Experience:
 • Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-• Vihan Art Studio (Vesu, Surat) — Graphic Designer (2 Years 6 Months · Completed)
+• Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
 • 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)
@@ -99,7 +99,7 @@ Profession & skills:
 
 Experience:
 • Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-• Vihan Art Studio (Vesu, Surat) — Graphic Designer (2 Years 6 Months · Completed)
+• Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
 • 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)
@@ -285,8 +285,8 @@ const TOPICS: Topic[] = [
     id: 'experience',
     pattern: /\b(?:experience|work\s*history|employment|companies|company|studio|vihan|ramdev|worked|job)\b|\bwhere\s+(?:does\s+)?(?:he|parth)\s+work|\bwork\s+as\b|\b(?:kaha|kahan)\s*kaam|\bkitna\s*experience|\bexperience\s*kitna/i,
     answer: {
-      en: 'Parth currently works at Ajmera Fashion as Graphics Designer (Leader). Earlier he worked at Vihan Art Studio (Vesu, Surat) as Graphic Designer for 2 Years 6 Months.',
-      hi: 'Parth abhi Ajmera Fashion me Graphics Designer (Leader) ke roop me kaam kar rahe hain. Isse pehle unhone Vihan Art Studio (Vesu, Surat) me Graphic Designer ke roop me 2 saal 6 mahine kaam kiya tha.',
+      en: 'Parth currently works at Ajmera Fashion as Graphics Designer (Leader). Earlier he worked at Vihan Art Studio (Vesu, Surat) as Graphics Designer (Leader of the team) for 2 Years 6 Months.',
+      hi: 'Parth abhi Ajmera Fashion me Graphics Designer (Leader) ke roop me kaam kar rahe hain. Isse pehle unhone Vihan Art Studio (Vesu, Surat) me Graphics Designer (Leader of the team) ke roop me 2 saal 6 mahine kaam kiya tha.',
     },
   },
   {

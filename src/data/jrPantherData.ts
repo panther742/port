@@ -45,7 +45,7 @@ PROFESSION, SOFTWARE & SKILLS
 
 WORK EXPERIENCE
 1. Ajmera Fashion — Graphics Designer (Leader) (Currently Working)
-2. Vihan Art Studio (Vesu, Surat) — Graphic Designer (2 Years 6 Months · Completed)
+2. Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 EDUCATION & CERTIFICATION
 - Certification: 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)

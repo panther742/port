@@ -125,7 +125,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       id: 'exp-vihan',
       company: 'Vihan Art Studio',
       location: 'Vesu, Surat',
-      role: 'Graphic Designer',
+      role: 'Graphics Designer (Leader)',
       duration: '2 Years 6 Months',
       statusLabel: 'Completed',
       orderLabel: '01',
