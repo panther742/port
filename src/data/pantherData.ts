@@ -84,14 +84,17 @@ export interface PantherResumeState {
   contact: ContactDetails;
 }
 
+// All site images live in one folder: public/assets/images/
+// Drop a replacement file in with the same name (or update the path here) to swap it.
 export const PANTHER_ASSETS = {
-  parthRealPhoto: '/assets/aistudio/parth_pfp.png',
-  parthCharacter: '/assets/aistudio/parth_pfp.png',
-  pantherCharacterSheet: '/assets/aistudio/panther_character_sheet.jpg',
-  avatar3D: '/src/assets/images/panther_3d_avatar_1795859803905.jpg',
-  mockupBranding: '/src/assets/images/mockup_logo_branding_3d_1795859801398.jpg',
-  mockupPrintSocial: '/src/assets/images/mockup_print_social_3d_1795859802874.jpg',
-  mockupLaserCutting: '/src/assets/images/mockup_laser_cutting_3d_1795859803792.jpg',
+  parthRealPhoto: '/assets/images/parth_pfp.png',
+  parthCharacter: '/assets/images/parth_pfp.png',
+  parthRealSelfie: '/assets/images/parth_real_photo.png',
+  pantherCharacterSheet: '/assets/images/panther_character_sheet.jpg',
+  avatar3D: '/assets/images/panther_3d_avatar_1795859803905.jpg',
+  mockupBranding: '/assets/images/mockup_logo_branding_3d_1795859801398.jpg',
+  mockupPrintSocial: '/assets/images/mockup_print_social_3d_1795859802874.jpg',
+  mockupLaserCutting: '/assets/images/mockup_laser_cutting_3d_1795859803792.jpg',
 };
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
