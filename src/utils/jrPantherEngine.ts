@@ -52,8 +52,8 @@ Experience:
 • Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
-• 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)
-• SSC (10th Board, GSHSEB) — Khadiyar Vidhyalaya (2022 · 46.50 PR)
+• 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)
+• SSC (10th Board, GSHSEB) (2022 · 46.50 PR)
 
 Services:
 • Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)
@@ -102,8 +102,8 @@ Experience:
 • Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 Education & certification:
-• 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)
-• SSC (10th Board, GSHSEB) — Khadiyar Vidhyalaya (2022 · 46.50 PR)
+• 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)
+• SSC (10th Board, GSHSEB) (2022 · 46.50 PR)
 
 Services:
 • Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)
@@ -291,18 +291,18 @@ const TOPICS: Topic[] = [
   },
   {
     id: 'education',
-    pattern: /\b(?:education|school(?:ing)?|ssc|10th|tenth|khadiyar|vidhyalaya|board|gshseb|study|studied)\b|\bpadhai\b|\bpadha\b/i,
+    pattern: /\b(?:education|school(?:ing)?|ssc|10th|tenth|board|gshseb|study|studied)\b|\bpadhai\b|\bpadha\b/i,
     answer: {
-      en: 'Parth completed SSC (10th Board, GSHSEB) from Khadiyar Vidhyalaya in 2022 with 46.50 PR.',
-      hi: 'Parth ne SSC (10th Board, GSHSEB) Khadiyar Vidhyalaya se 2022 me 46.50 PR ke saath complete kiya hai.',
+      en: 'Parth completed SSC (10th Board, GSHSEB) in 2022 with 46.50 PR.',
+      hi: 'Parth ne SSC (10th Board, GSHSEB) 2022 me 46.50 PR ke saath complete kiya hai.',
     },
   },
   {
     id: 'certification',
-    pattern: /\b(?:certification|certificate|course|aspire|multimedia|diploma|degree|graduation)\b/i,
+    pattern: /\b(?:certification|certificate|course|diploma|degree|graduation)\b/i,
     answer: {
-      en: 'Parth completed a 3-Month Graphic Design & CorelDRAW Specialist Certificate from Aspire Multimedia in 2023 (Passed).',
-      hi: 'Parth ne 2023 me Aspire Multimedia se 3-Month Graphic Design & CorelDRAW Specialist Certificate pass kiya hai.',
+      en: 'Parth completed a 3-Month Graphic Design & CorelDRAW Specialist Certificate in 2023 (Passed).',
+      hi: 'Parth ne 2023 me 3-Month Graphic Design & CorelDRAW Specialist Certificate pass kiya hai.',
     },
   },
   {

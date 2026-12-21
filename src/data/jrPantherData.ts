@@ -48,8 +48,8 @@ WORK EXPERIENCE
 2. Vihan Art Studio (Vesu, Surat) — Graphics Designer (Leader of the team) (2 Years 6 Months · Completed)
 
 EDUCATION & CERTIFICATION
-- Certification: 3-Month Graphic Design & CorelDRAW Specialist Certificate — Aspire Multimedia (2023 · Passed)
-- Schooling: SSC (10th Board, GSHSEB) — Khadiyar Vidhyalaya (2022 · 46.50 PR)
+- Certification: 3-Month Graphic Design & CorelDRAW Specialist Certificate (2023 · Passed)
+- Schooling: SSC (10th Board, GSHSEB) (2022 · 46.50 PR)
 
 SERVICES OFFERED
 - Custom Logo Design & Brand Identity (Logos, Monograms, Visiting Cards, Stationery)

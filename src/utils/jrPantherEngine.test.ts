@@ -36,7 +36,7 @@ test('multi-topic question answers only the asked points', () => {
   assert.ok(reply.includes('2 Years 6 Months'));
   assert.ok(!reply.includes('Blood'));
   assert.ok(!reply.includes('395010'));
-  assert.ok(!reply.includes('Khadiyar'));
+  assert.ok(!reply.toLowerCase().includes('khadiyar'));
 });
 
 test('"everything" / "sab kuch batao" returns the full verified profile', () => {
