@@ -65,7 +65,7 @@ export function ServicesAndEducation({
           <RevealOnScroll>
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                05. Creative Services
+                04. Creative Services
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
                 Design Services &amp; Visual Mockup Showcase
@@ -168,7 +168,7 @@ export function ServicesAndEducation({
           <RevealOnScroll>
             <div className="max-w-2xl mb-8">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                06. Education &amp; Certification
+                05. Education &amp; Certification
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
                 Academic Foundation &amp; Graphic Design Training

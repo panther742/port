@@ -1,22 +1,13 @@
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import type { SoftwareEntry, SpecializationEntry } from '../data/pantherData';
+import type { SoftwareEntry } from '../data/pantherData';
 import { clampProficiency } from '../utils/pantherPortfolio';
-import {
-  calculateXpSegments,
-  getCraftingRecipeForSpec,
-} from '../utils/minecraftWorld';
+import { calculateXpSegments } from '../utils/minecraftWorld';
 import { InteractiveTiltCard } from './InteractiveTiltCard';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface SoftwareAndSpecsProps {
   software: SoftwareEntry[];
-  specializations: SpecializationEntry[];
-  skills: string[];
   isEditMode: boolean;
   onChangeSoftware: (next: SoftwareEntry[]) => void;
-  onChangeSpecializations: (next: SpecializationEntry[]) => void;
-  onChangeSkills: (next: string[]) => void;
 }
 
 function PixelToolEmblem({ monogram, isCorel }: { monogram: string; isCorel: boolean }) {
@@ -35,21 +26,9 @@ function PixelToolEmblem({ monogram, isCorel }: { monogram: string; isCorel: boo
 
 export function SoftwareAndSpecs({
   software,
-  specializations,
-  skills,
   isEditMode,
   onChangeSoftware,
-  onChangeSpecializations,
-  onChangeSkills,
 }: SoftwareAndSpecsProps) {
-  const [activeSpecId, setActiveSpecId] = useState<string>(
-    specializations[0]?.id ?? 'spec-1'
-  );
-
-  const activeRecipe = getCraftingRecipeForSpec(activeSpecId);
-  const activeSpec =
-    specializations.find((s) => s.id === activeSpecId) ?? specializations[0];
-
   const handleSoftwareUpdate = (id: string, patch: Partial<SoftwareEntry>) => {
     onChangeSoftware(
       software.map((item) =>
@@ -65,18 +44,6 @@ export function SoftwareAndSpecs({
           : item
       )
     );
-  };
-
-  const handleSpecUpdate = (id: string, patch: Partial<SpecializationEntry>) => {
-    onChangeSpecializations(
-      specializations.map((spec) => (spec.id === id ? { ...spec, ...patch } : spec))
-    );
-  };
-
-  const handleSkillChange = (index: number, value: string) => {
-    const next = [...skills];
-    next[index] = value;
-    onChangeSkills(next);
   };
 
   return (
@@ -213,183 +180,6 @@ export function SoftwareAndSpecs({
                 </RevealOnScroll>
               );
             })}
-          </div>
-        </div>
-
-        {/* 4. My Specializations + Interactive 3x3 Minecraft Crafting Table + Resume Skills Index */}
-        <div>
-          <RevealOnScroll>
-            <div className="max-w-2xl mb-10">
-              <p className="text-xs font-mono text-[#F5B000] mb-2">
-                04. My Specializations &amp; Crafting Bench
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Design Specializations &amp; Craft Recipes
-              </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-                Select any specialization to inspect how Parth combines his verified CorelDRAW and graphic design skills inside the 3×3 Crafting Bench.
-              </p>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left: 5 Selectable Specializations */}
-            <div className="lg:col-span-6 space-y-3">
-              {specializations.map((spec, idx) => {
-                const isActive = spec.id === activeSpecId;
-                return (
-                  <div
-                    key={spec.id}
-                    className={`transition-colors ${
-                      isActive ? 'mc-panel-elevated border-[#F5B000]' : 'mc-panel'
-                    }`}
-                  >
-                    {isEditMode ? (
-                      <div className="p-4 space-y-2">
-                        <input
-                          type="text"
-                          aria-label={`Specialization ${idx + 1} title`}
-                          value={spec.title}
-                          onChange={(e) =>
-                            handleSpecUpdate(spec.id, { title: e.target.value })
-                          }
-                          className="w-full mc-slot px-2.5 py-1.5 text-sm font-display text-[#F5B000]"
-                        />
-                        <textarea
-                          rows={2}
-                          aria-label={`Specialization ${idx + 1} focus`}
-                          value={spec.focus}
-                          onChange={(e) =>
-                            handleSpecUpdate(spec.id, { focus: e.target.value })
-                          }
-                          className="w-full mc-slot px-2.5 py-1.5 text-xs text-[#DCE4D9]"
-                        />
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setActiveSpecId(spec.id)}
-                        aria-pressed={isActive}
-                        className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer"
-                      >
-                        <div>
-                          <div className="flex items-center gap-2 text-xs font-mono">
-                            <span className="text-[#F5B000] tabular-nums">
-                              0{idx + 1}.
-                            </span>
-                            <span
-                              className={
-                                isActive ? 'text-[#59A832] font-semibold' : 'text-[#8F9B8C]'
-                              }
-                            >
-                              {isActive ? 'Selected Recipe' : 'View Recipe'}
-                            </span>
-                          </div>
-                          <h3 className="mt-1 font-display text-base sm:text-lg font-bold text-[#F2F4EE]">
-                            {spec.title}
-                          </h3>
-                          <p className="mt-1.5 text-sm text-[#B8C3B5] leading-relaxed">
-                            {spec.focus}
-                          </p>
-                        </div>
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right: Interactive 3x3 Minecraft Crafting Table Workbench */}
-            <div className="lg:col-span-6 lg:sticky lg:top-24 mc-panel-elevated p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-[#2A332B]">
-                <div>
-                  <p className="text-xs font-mono text-[#F5B000]">Crafting Table</p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-[#F2F4EE]">
-                    {activeSpec?.title ?? activeRecipe.title}
-                  </h3>
-                </div>
-                <span className="text-xs font-mono text-[#A6B2A3]">
-                  {activeRecipe.toolName}
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
-                {/* 3x3 Minecraft Crafting Grid */}
-                <div
-                  data-testid="crafting-grid"
-                  className="grid grid-cols-3 gap-2 w-full sm:w-auto"
-                >
-                  {activeRecipe.grid.map((cell, i) => (
-                    <div
-                      key={i}
-                      className={`w-full sm:w-24 h-20 mc-slot p-2 flex items-center justify-center text-center ${
-                        cell
-                          ? 'text-[#F2F4EE] bg-[#171C18]'
-                          : 'text-transparent bg-[#101310]'
-                      }`}
-                    >
-                      {cell ? (
-                        <span className="text-[11px] font-mono leading-tight text-[#DCE5D8]">
-                          {cell}
-                        </span>
-                      ) : (
-                        <span className="w-2 h-2 bg-[#1D231E] block" aria-hidden="true" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                <ArrowRight
-                  className="w-6 h-6 text-[#F5B000] rotate-90 sm:rotate-0 shrink-0"
-                  aria-hidden="true"
-                />
-
-                {/* Crafted Output Slot */}
-                <div className="w-full sm:w-40 mc-slot p-4 border-2 border-[#F5B000] bg-[#1C2118] text-center">
-                  <p className="text-[11px] font-mono text-[#F5B000]">Result</p>
-                  <p className="mt-2 font-display text-sm font-bold text-[#F2F4EE] leading-snug">
-                    {activeRecipe.outputLabel}
-                  </p>
-                  <p className="mt-2 text-[11px] font-mono text-[#59A832]">
-                    Print-Ready
-                  </p>
-                </div>
-              </div>
-
-              {/* Clean Unboxed 7-Item Resume Skills Index */}
-              <div className="mt-7 pt-5 border-t-2 border-[#2A332B]">
-                <p className="text-xs font-mono text-[#96A293] mb-3">
-                  Resume Skills Index ({skills.length})
-                </p>
-                {isEditMode ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {skills.map((skill, idx) => (
-                      <input
-                        key={idx}
-                        type="text"
-                        aria-label={`Skill ${idx + 1}`}
-                        value={skill}
-                        onChange={(e) => handleSkillChange(idx, e.target.value)}
-                        className="mc-slot px-2.5 py-1.5 text-xs text-[#F2F4EE]"
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#DCE4D9]">
-                    {skills.map((skill, idx) => (
-                      <span key={`${skill}-${idx}`} className="inline-flex items-center gap-3">
-                        <span>{skill}</span>
-                        {idx < skills.length - 1 && (
-                          <span className="text-[#F5B000]" aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
           </div>
         </div>
       </div>

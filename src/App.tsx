@@ -91,15 +91,11 @@ export default function App() {
           onChangeExperiences={(next) => handleUpdateField('experiences', next)}
         />
 
-        {/* 3. Software & Tools + 4. My Specializations & Crafting Bench */}
+        {/* 3. Software & Tools */}
         <SoftwareAndSpecs
           software={resumeState.software}
-          specializations={resumeState.specializations}
-          skills={resumeState.skills}
           isEditMode={isEditMode}
           onChangeSoftware={(next) => handleUpdateField('software', next)}
-          onChangeSpecializations={(next) => handleUpdateField('specializations', next)}
-          onChangeSkills={(next) => handleUpdateField('skills', next)}
         />
 
         {/* 5. Creative Services + 6. Education & Certification */}

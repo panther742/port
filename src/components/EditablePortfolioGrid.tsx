@@ -92,7 +92,7 @@ export function EditablePortfolioGrid({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                07. Selected Portfolio Projects
+                06. Selected Portfolio Projects
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
                 Editable Creative Gallery &amp; Upload Wall
