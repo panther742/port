@@ -137,7 +137,7 @@ export function ContactSection({
                   src={PANTHER_ASSETS.parthCharacter}
                   alt="Parth character avatar"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center bg-[#090B09]"
+                  className="w-full h-full object-contain object-center bg-[#090B09]"
                 />
               </div>
               <div>

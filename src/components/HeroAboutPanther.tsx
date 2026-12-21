@@ -42,12 +42,12 @@ export function HeroAboutPanther({
               {/* Parth's Uploaded Character Portrait + Name Lockup */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
                 <div className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 p-1.5 bg-[#F5B000] border-2 border-[#090B09] shadow-[inset_2px_2px_0_#FFE37A,inset_-2px_-2px_0_#9E6B00,0_4px_0_rgba(0,0,0,0.45)]">
-                  <div className="w-full h-full bg-[#090B09] overflow-hidden">
+                  <div className="w-full h-full bg-[#090B09] overflow-hidden flex items-center justify-center">
                     <img
                       src={PANTHER_ASSETS.parthRealPhoto}
                       alt="Parth Ahir (PANTHER) character avatar"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                 </div>
