@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PANTHER_ASSETS } from '../data/pantherData';
 
 interface HeaderProps {
   brandTitle: string;
@@ -24,19 +23,9 @@ export function Header({ brandTitle, onContactClick }: HeaderProps) {
         {/* Zone 1: Single text element Brand Wordmark */}
         <a
           href="#about"
-          className="flex items-center gap-2.5 shrink-0"
+          className="font-display text-xl font-bold tracking-wider text-[#F5B000] hover:text-[#FFD04D] transition-colors whitespace-nowrap shrink-0"
         >
-          <span className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 p-0.5 bg-[#090B09] border-2 border-[#F5B000] shadow-[inset_2px_2px_0_rgba(255,227,122,0.3),inset_-2px_-2px_0_rgba(158,107,0,0.45),0_3px_0_rgba(0,0,0,0.5)]">
-            <img
-              src={PANTHER_ASSETS.pantherEmblemLogo}
-              alt="PANTHER golden roaring panther emblem"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-contain object-center drop-shadow-[0_0_4px_rgba(245,176,0,0.35)]"
-            />
-          </span>
-          <span className="font-display text-xl font-bold tracking-wider text-[#F5B000] hover:text-[#FFD04D] transition-colors whitespace-nowrap">
-            {brandTitle}
-          </span>
+          {brandTitle}
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
