@@ -200,7 +200,6 @@ export default function App() {
         <ContactSection
           name={resumeState.name}
           creativeIdentity={resumeState.creativeIdentity}
-          specializationLine={resumeState.specializationLine}
           heading={resumeState.sectionTitles.contact}
           subtitle={resumeState.sectionTitles.contactSubtitle}
           onChangeHeading={(next) =>

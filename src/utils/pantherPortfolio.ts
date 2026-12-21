@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v8';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v9';
 
 export interface ContactInquiryInput {
   name: string;
@@ -126,8 +126,13 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
           ? parsed.sectionTitles
           : {}),
       },
+      specializationLine: '',
       experiences: Array.isArray(parsed.experiences)
-        ? parsed.experiences
+        ? parsed.experiences.map((exp) =>
+            exp && /ajmera/i.test(exp.company ?? '')
+              ? { ...exp, role: (exp.role ?? '').replace(/\s*\(leader\)/i, '').trim() || 'Graphics Designer' }
+              : exp
+          )
         : DEFAULT_PANTHER_STATE.experiences,
       software: Array.isArray(parsed.software)
         ? parsed.software

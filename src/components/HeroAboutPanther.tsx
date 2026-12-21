@@ -99,27 +99,6 @@ export function HeroAboutPanther({
                 </div>
               </div>
 
-              {/* Specialization Line (hidden when empty) */}
-              {(isEditMode || state.specializationLine.trim().length > 0) && (
-                <div className="pb-5 mb-5 border-b-2 border-[#262E27]">
-                  {isEditMode ? (
-                    <label className="block">
-                      <span className="text-[11px] font-mono text-[#9EA89A]">Specialization Line</span>
-                      <input
-                        type="text"
-                        value={state.specializationLine}
-                        onChange={(e) => onUpdateField('specializationLine', e.target.value)}
-                        className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
-                      />
-                    </label>
-                  ) : (
-                    <p className="text-sm sm:text-[15px] font-medium text-[#E0E7DC]">
-                      {state.specializationLine}
-                    </p>
-                  )}
-                </div>
-              )}
-
               {/* Verified Resume About Me Prose */}
               <div>
                 <h2 className="text-xs font-display tracking-wider text-[#95A391] mb-2.5">

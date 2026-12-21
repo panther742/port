@@ -11,7 +11,6 @@ import { RevealOnScroll } from './RevealOnScroll';
 interface ContactSectionProps {
   name: string;
   creativeIdentity: string;
-  specializationLine: string;
   heading: string;
   subtitle: string;
   onChangeHeading: (next: string) => void;
@@ -47,7 +46,6 @@ function socialHandle(url: string, label: string): string {
 export function ContactSection({
   name,
   creativeIdentity,
-  specializationLine,
   heading,
   subtitle,
   onChangeHeading,
@@ -143,9 +141,6 @@ export function ContactSection({
               <div>
                 <p className="text-xs font-mono text-[#59A832]">{creativeIdentity}</p>
                 <h3 className="font-display text-lg font-bold text-[#F2F4EE]">{name}</h3>
-                {specializationLine.trim().length > 0 && (
-                  <p className="text-xs text-[#AEB9AB] mt-0.5">{specializationLine}</p>
-                )}
               </div>
             </div>
 
