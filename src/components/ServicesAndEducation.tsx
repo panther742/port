@@ -211,7 +211,9 @@ export function ServicesAndEducation({
                           <h3 className="mt-1 font-display text-lg font-bold text-[#F2F4EE]">
                             {edu.qualification}
                           </h3>
-                          <p className="mt-1 text-sm text-[#C3CEC0]">{edu.institution}</p>
+                          {edu.institution.trim() && (
+                            <p className="mt-1 text-sm text-[#C3CEC0]">{edu.institution}</p>
+                          )}
                         </div>
                       </div>
 

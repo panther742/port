@@ -232,13 +232,13 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     {
       id: 'edu-gd',
       qualification: 'GD Course',
-      institution: 'Aspire Multimedia',
+      institution: '',
       year: '2023',
     },
     {
       id: 'edu-10th',
       qualification: '10th',
-      institution: 'Khadiyar Vidyalaya, GSHSEB',
+      institution: '',
       year: '2022',
     },
   ],
