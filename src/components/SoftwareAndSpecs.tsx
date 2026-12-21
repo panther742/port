@@ -90,7 +90,7 @@ export function SoftwareAndSpecs({
                 03. Software &amp; Tools
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Core Production Toolkit &amp; XP Levels
+                Core Production Toolkit
               </h2>
               <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
                 Exact resume-listed software proficiencies rendered as interactive 3D Minecraft tool cards.
@@ -141,13 +141,10 @@ export function SoftwareAndSpecs({
                             >
                               {item.proficiency}%
                             </span>
-                            <p className="text-[11px] font-mono text-[#8E9A8B]">
-                              XP Level
-                            </p>
                           </div>
                         </div>
 
-                        {/* Authentic 10-Segment Minecraft Experience Bar */}
+                        {/* Authentic 10-Segment Minecraft Progress Bar */}
                         <div className="mt-6">
                           <div
                             className="grid grid-cols-10 gap-1 p-1.5 mc-slot"
