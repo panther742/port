@@ -177,6 +177,64 @@ export function HeroAboutPanther({
             </p>
           </div>
         </div>
+
+        {/* Extra Skills Panel — beyond the resume toolkit */}
+        <div className="mt-4 mc-panel p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p className="text-xs font-mono text-[#F5B000]">Extra Skills</p>
+            {isEditMode && (
+              <button
+                type="button"
+                onClick={() => onUpdateField('extraSkills', [...state.extraSkills, ''])}
+                className="mc-btn-gold px-3 py-1.5 text-[11px] font-display font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>+ Add Extra Skill</span>
+              </button>
+            )}
+          </div>
+          {state.extraSkills.length === 0 && !isEditMode ? (
+            <p className="text-xs text-[#8E9B8B]">—</p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {state.extraSkills.map((skill, idx) => (
+                <div key={`${idx}-${skill}`} className="mc-slot px-3 py-2.5">
+                  {isEditMode ? (
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        aria-label={`Extra skill ${idx + 1}`}
+                        value={skill}
+                        onChange={(e) => {
+                          const next = [...state.extraSkills];
+                          next[idx] = e.target.value;
+                          onUpdateField('extraSkills', next);
+                        }}
+                        className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-[#F2F4EE] outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onUpdateField(
+                            'extraSkills',
+                            state.extraSkills.filter((_, i) => i !== idx)
+                          )
+                        }
+                        aria-label={`Remove extra skill ${idx + 1}`}
+                        className="mc-btn px-1.5 py-1 text-[10px] text-[#D29B9B] hover:text-[#FCA5A5] cursor-pointer shrink-0"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="text-xs sm:text-sm font-medium text-[#DCE4D9] leading-snug">
+                      {skill || '—'}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Minecraft Grass Block Strip & Skills Marquee Divider */}

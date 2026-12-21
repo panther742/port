@@ -92,6 +92,7 @@ export interface PantherResumeState {
   software: SoftwareEntry[];
   specializations: SpecializationEntry[];
   skills: string[];
+  extraSkills: string[];
   services: ServiceEntry[];
   education: EducationEntry[];
   projects: EditablePortfolioProject[];
@@ -153,6 +154,12 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   specializationLine: '',
   aboutMe:
     "I'm Parth, also known as Panther, a passionate Graphic Designer with 2 years of professional experience at Vihaan Art Studio and currently working at Ajmera Fashion. I specialize in CorelDRAW, Adobe Photoshop, vector artwork, logo design, branding, social media creatives, print design, and laser cutting artwork. I enjoy turning ideas into creative, visually appealing, and production-ready designs. I'm always eager to improve my skills, explore new creative possibilities, and grow as a designer.",
+  extraSkills: [
+    'Jr.Panther AI (built an AI assistant with AI knowledge)',
+    'Instagram Content Creator',
+    'AI Development',
+    'Marketing Strategy',
+  ],
   experiences: [
     {
       id: 'exp-ajmera',
