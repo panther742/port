@@ -329,7 +329,7 @@ export function ContactSection({
                   rows={4}
                   value={brief}
                   onChange={(e) => setBrief(e.target.value)}
-                  placeholder="Describe your logo, branding, print dimensions, or laser cutting requirements..."
+                  placeholder="Describe your design requirement (logo, branding, social media creative, print or laser cutting work)..."
                   className="w-full mc-slot px-3.5 py-2.5 text-sm text-[#F2F4EE] placeholder:text-[#6E7A6C]"
                 />
                 {errors.brief && (
