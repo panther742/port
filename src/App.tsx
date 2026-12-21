@@ -60,6 +60,11 @@ export default function App() {
     setIsEditMode(false);
   }, [savedState]);
 
+  const handleEnableEditMode = useCallback(() => {
+    setDraftState(savedState);
+    setIsEditMode(true);
+  }, [savedState]);
+
   const handleToggleEditMode = useCallback(() => {
     setIsEditMode((prev) => {
       if (prev) {
@@ -262,7 +267,7 @@ export default function App() {
         </div>
       )}
 
-      <JrPantherChat onOpenAdmin={() => setAdminOpen(true)} />
+      <JrPantherChat onOpenAdmin={() => setAdminOpen(true)} onOpenEditMode={handleEnableEditMode} />
       <AdminPanel
         open={adminOpen}
         onClose={() => setAdminOpen(false)}

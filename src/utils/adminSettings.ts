@@ -30,6 +30,8 @@ export const ADMIN_SETTINGS_STORAGE_KEY = 'panther_admin_settings_v1';
  * opens the hidden Admin Panel. The Admin Panel is otherwise invisible.
  */
 export const ADMIN_SECRET_CODE = 'PARTH3492';
+/** Typed in the Jr.Panther chat to turn Edit Mode on directly. */
+export const EDIT_MODE_SECRET_CODE = '349200';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 export const DEFAULT_ARENA_BASE_URL = 'https://api.arena.ai/v1';

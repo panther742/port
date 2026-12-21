@@ -21,6 +21,7 @@ import {
 } from '../utils/jrPantherAi';
 import {
   ADMIN_SECRET_CODE,
+  EDIT_MODE_SECRET_CODE,
   loadAdminSettings,
   type AdminSettings,
 } from '../utils/adminSettings';
@@ -34,6 +35,8 @@ interface ChatMessage {
 interface JrPantherChatProps {
   /** Opens the hidden Admin Panel (triggered by typing the secret code). */
   onOpenAdmin: () => void;
+  /** Turns Edit Mode on right away (triggered by typing the edit secret code). */
+  onOpenEditMode: () => void;
 }
 
 // Minecraft yellow theme — matches the portfolio's pixel-bevel design system.
@@ -153,7 +156,7 @@ function AssistantText({ content, streaming }: { content: string; streaming: boo
   );
 }
 
-export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
+export function JrPantherChat({ onOpenAdmin, onOpenEditMode }: JrPantherChatProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -313,6 +316,15 @@ export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
         return;
       }
 
+      // Edit secret code turns Edit Mode on directly instead of chatting.
+      if (text === EDIT_MODE_SECRET_CODE) {
+        setInput('');
+        abortRef.current?.abort();
+        setOpen(false);
+        onOpenEditMode();
+        return;
+      }
+
       const priorHistory: JrPantherTurn[] = messagesRef.current
         .filter((m) => m.content.trim().length > 0)
         .map((m) => ({ role: m.role, content: m.content }))
@@ -327,7 +339,7 @@ export function JrPantherChat({ onOpenAdmin }: JrPantherChatProps) {
       setInput('');
       void runReply(text, priorHistory);
     },
-    [runReply, onOpenAdmin]
+    [runReply, onOpenAdmin, onOpenEditMode]
   );
 
   const handleSubmit = (e: FormEvent) => {
