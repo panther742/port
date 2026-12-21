@@ -28,7 +28,7 @@ export function ExperienceTimeline({
               02. Professional Experience
             </p>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-              Career Progression &amp; Studio Journey
+              Career Progression
             </h2>
             <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
               Verified studio employment history presented chronologically across distinct roles.
