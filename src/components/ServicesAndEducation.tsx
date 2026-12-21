@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { GraduationCap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, Edit3, GraduationCap, ImagePlus, Plus, Trash2, Upload } from 'lucide-react';
 import type { EducationEntry, ServiceEntry } from '../data/pantherData';
 import { RevealOnScroll } from './RevealOnScroll';
 
@@ -57,7 +57,43 @@ export function ServicesAndEducation({
   onChangeEducation,
 }: ServicesAndEducationProps) {
   const [selectedId, setSelectedId] = useState<string>(services[0]?.id ?? 'srv-logo');
+  const [servicesEditMode, setServicesEditMode] = useState(false);
   const activeService = services.find((s) => s.id === selectedId) ?? services[0];
+
+  // Leaving global Edit Mode also leaves service editing.
+  useEffect(() => {
+    if (!isEditMode) setServicesEditMode(false);
+  }, [isEditMode]);
+
+  const handleAddService = () => {
+    const created: ServiceEntry = {
+      id: `srv-${Date.now()}`,
+      title: 'Logo Design',
+      description: 'Describe this service here.',
+      iconKey: 'logo',
+      mockupUrl: '',
+      mockupAlt: 'Service mockup preview',
+    };
+    onChangeServices([...services, created]);
+    setSelectedId(created.id);
+  };
+
+  const handleRemoveService = (id: string) => {
+    const next = services.filter((srv) => srv.id !== id);
+    onChangeServices(next);
+    if (selectedId === id) setSelectedId(next[0]?.id ?? '');
+  };
+
+  const handleMockupUpload = (id: string, file: File | null) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        handleServiceUpdate(id, { mockupUrl: reader.result });
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleServiceUpdate = (id: string, patch: Partial<ServiceEntry>) => {
     onChangeServices(services.map((s) => (s.id === id ? { ...s, ...patch } : s)));
@@ -158,9 +194,37 @@ export function ServicesAndEducation({
         <div>
           <RevealOnScroll>
             <div className="max-w-2xl mb-10">
-              <p className="text-xs font-mono text-[#F5B000] mb-2">
-                05. Creative Services
-              </p>
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
+                <p className="text-xs font-mono text-[#F5B000]">
+                  05. Creative Services
+                </p>
+                {isEditMode && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setServicesEditMode((prev) => !prev)}
+                      className={`px-3 py-2 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                        servicesEditMode ? 'mc-btn-emerald' : 'mc-btn text-[#E7ECE4]'
+                      }`}
+                    >
+                      {servicesEditMode ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <Edit3 className="w-3.5 h-3.5" />
+                      )}
+                      <span>{servicesEditMode ? 'Done Editing' : 'Edit Services'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAddService}
+                      className="mc-btn-gold px-3 py-2 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add Service</span>
+                    </button>
+                  </div>
+                )}
+              </div>
               {isEditMode ? (
                 <input
                   type="text"
@@ -202,7 +266,7 @@ export function ServicesAndEducation({
                       isActive ? 'mc-panel-elevated border-[#F5B000]' : 'mc-panel'
                     }
                   >
-                    {isEditMode ? (
+                    {servicesEditMode ? (
                       <div className="p-4 space-y-2">
                         <input
                           type="text"
@@ -224,6 +288,39 @@ export function ServicesAndEducation({
                           }
                           className="w-full mc-slot px-2.5 py-1.5 text-xs text-[#DCE4D9]"
                         />
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedId(srv.id)}
+                            className="mc-btn px-2.5 py-1.5 text-[11px] font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            <ImagePlus className="w-3.5 h-3.5 text-[#F5B000]" />
+                            <span>Preview Mockup</span>
+                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <label className="mc-btn px-2.5 py-1.5 text-[11px] font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+                              <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
+                              <span>{srv.mockupUrl ? 'Replace' : 'Upload'}</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                aria-label={`Upload mockup for ${srv.title}`}
+                                onChange={(e) =>
+                                  handleMockupUpload(srv.id, e.target.files?.[0] ?? null)
+                                }
+                                className="sr-only"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveService(srv.id)}
+                              aria-label={`Delete ${srv.title}`}
+                              className="mc-btn p-1.5 text-[#D29B9B] hover:text-[#FCA5A5] cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     ) : (
                       <button

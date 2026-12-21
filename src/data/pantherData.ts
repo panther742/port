@@ -128,11 +128,6 @@ export const PANTHER_ASSETS = {
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
   { id: 'All', label: 'All Projects' },
-  { id: 'Logo Design', label: 'Logo Design' },
-  { id: 'Branding Identity', label: 'Branding Identity' },
-  { id: 'Social Media Design', label: 'Social Media Design' },
-  { id: 'Print Design', label: 'Print Design' },
-  { id: 'Laser Cutting Design', label: 'Laser Cutting Design' },
 ];
 
 export const DEFAULT_PANTHER_STATE: PantherResumeState = {

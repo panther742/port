@@ -48,10 +48,20 @@ export function EditablePortfolioGrid({
 }: EditablePortfolioGridProps) {
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>('All');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [cardEditMode, setCardEditMode] = useState(false);
+  const [previewProject, setPreviewProject] = useState<EditablePortfolioProject | null>(null);
   const [lightboxProject, setLightboxProject] =
     useState<EditablePortfolioProject | null>(null);
 
   const visibleProjects = filterProjectCards(projects, activeFilter);
+
+  // Leaving global Edit Mode also leaves card editing.
+  useEffect(() => {
+    if (!isEditMode) {
+      setCardEditMode(false);
+      setEditingId(null);
+    }
+  }, [isEditMode]);
 
   useEffect(() => {
     if (!lightboxProject) return;
@@ -73,6 +83,13 @@ export function EditablePortfolioGrid({
     });
     onChangeProjects([...projects, created]);
     setEditingId(created.id);
+  };
+
+  const handleToggleCardEditMode = () => {
+    setCardEditMode((prev) => {
+      if (prev) setEditingId(null);
+      return !prev;
+    });
   };
 
   const handleFileUpload = (projectId: string, file: File | null) => {
@@ -116,14 +133,26 @@ export function EditablePortfolioGrid({
             </div>
 
             {isEditMode && (
-              <button
-                type="button"
-                onClick={handleAddCard}
-                className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Project Card</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0 self-start md:self-auto">
+                <button
+                  type="button"
+                  onClick={handleToggleCardEditMode}
+                  className={`px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                    cardEditMode ? 'mc-btn-emerald' : 'mc-btn text-[#E7ECE4]'
+                  }`}
+                >
+                  {cardEditMode ? <Check className="w-4 h-4" /> : <Edit3 className="w-4 h-4" />}
+                  <span>{cardEditMode ? 'Done Editing' : 'Edit Projects'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAddCard}
+                  className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add Project Card</span>
+                </button>
+              </div>
             )}
           </div>
         </RevealOnScroll>
@@ -168,7 +197,7 @@ export function EditablePortfolioGrid({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleProjects.map((project) => {
-              const isEditing = isEditMode || editingId === project.id;
+              const isEditing = cardEditMode || editingId === project.id;
               return (
                 <article
                   key={project.id}
@@ -309,8 +338,23 @@ export function EditablePortfolioGrid({
                       </div>
                     )}
 
-                    {/* Action Bar — only visible while Admin Panel Edit Mode is on */}
-                    {isEditMode && (
+                    {/* View-state Edit button — only while Admin Panel Edit Mode is on */}
+                    {isEditMode && !isEditing && (
+                      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-end">
+                        <button
+                          type="button"
+                          onClick={() => setEditingId(project.id)}
+                          aria-label={`Edit ${project.title}`}
+                          className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                        >
+                          <Edit3 className="w-3.5 h-3.5 text-[#F5B000]" />
+                          <span>Edit</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Action Bar — only while editing cards in Edit Mode */}
+                    {isEditing && (
                       <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                         <label className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
                           <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
