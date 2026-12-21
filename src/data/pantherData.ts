@@ -157,7 +157,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
   },
   specializationLine: '',
   aboutMe:
-    "I'm Parth, also known as Panther — a creative graphic designer specializing in CorelDRAW, vector artwork, logo design, branding, social media creatives, and laser cutting designs. I enjoy transforming creative ideas into high-quality, professional, print-ready visual designs.",
+    "I'm Parth, also known as Panther, a passionate Graphic Designer with 2 years of professional experience at Vihaan Art Studio and currently working at Ajmera Fashion. I specialize in CorelDRAW, Adobe Photoshop, vector artwork, logo design, branding, social media creatives, print design, and laser cutting artwork. I enjoy turning ideas into creative, visually appealing, and production-ready designs. I'm always eager to improve my skills, explore new creative possibilities, and grow as a designer.",
   experiences: [
     {
       id: 'exp-ajmera',

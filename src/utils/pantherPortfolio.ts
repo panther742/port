@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v14';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v15';
 
 export interface ContactInquiryInput {
   name: string;
@@ -154,6 +154,12 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
             : DEFAULT_PANTHER_STATE.sectionTitles.software,
       },
       specializationLine: '',
+      aboutMe:
+        !parsed.aboutMe ||
+        !parsed.aboutMe.trim() ||
+        /^\s*I'm Parth, also known as Panther — a creative graphic designer/i.test(parsed.aboutMe)
+          ? DEFAULT_PANTHER_STATE.aboutMe
+          : parsed.aboutMe,
       experiences: Array.isArray(parsed.experiences)
         ? parsed.experiences.map((exp) =>
             exp && /ajmera/i.test(exp.company ?? '')
