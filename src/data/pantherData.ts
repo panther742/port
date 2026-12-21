@@ -88,6 +88,7 @@ export interface PantherResumeState {
 // Drop a replacement file in with the same name (or update the path here) to swap it.
 export const PANTHER_ASSETS = {
   // Brand identity (from the PANTHER character sheet)
+  pantherEmblemLogo: '/assets/images/panther_emblem_logo.png',
   pantherLogoMark: '/assets/images/panther_logo_mark.jpg',
   pantherLogoLockup: '/assets/images/panther_logo_lockup.jpg',
   pantherSignature: '/assets/images/panther_signature.jpg',
