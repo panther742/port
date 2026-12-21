@@ -95,7 +95,7 @@ export function EditablePortfolioGrid({
                 06. Selected Portfolio Projects
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Editable Creative Gallery &amp; Upload Wall
+                Creative Gallery
               </h2>
               <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
                 Every slot is editable so you can upload your real CorelDRAW logos, branding suites, print layouts, and laser cutting designs directly from your device.
