@@ -143,7 +143,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     experience: 'Career Progression',
     experienceSubtitle:
       'Verified studio employment history presented chronologically across distinct roles.',
-    software: 'Core Production Toolkit',
+    software: 'Creative Toolkit',
     softwareSubtitle:
       'Exact resume-listed software proficiencies rendered as interactive 3D Minecraft tool cards.',
     foundation: 'Foundation',
