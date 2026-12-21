@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v9';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v10';
 
 export interface ContactInquiryInput {
   name: string;
@@ -125,6 +125,15 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
         ...(parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
           ? parsed.sectionTitles
           : {}),
+        // Older saved copies may still carry the retired heading text.
+        software:
+          parsed.sectionTitles && typeof parsed.sectionTitles === 'object'
+            ? (parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).software ===
+                'Core Production Toolkit' ||
+              !((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).software ?? '').trim()
+              ? DEFAULT_PANTHER_STATE.sectionTitles.software
+              : ((parsed.sectionTitles as Partial<PantherResumeState['sectionTitles']>).software as string)
+            : DEFAULT_PANTHER_STATE.sectionTitles.software,
       },
       specializationLine: '',
       experiences: Array.isArray(parsed.experiences)
