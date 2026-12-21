@@ -1,11 +1,9 @@
-import { ArrowDownRight, Edit3, RotateCcw, Check } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { PANTHER_ASSETS, type PantherResumeState } from '../data/pantherData';
 
 interface HeroAboutPantherProps {
   state: PantherResumeState;
   isEditMode: boolean;
-  onToggleEditMode: () => void;
-  onResetToDefaults: () => void;
   onUpdateField: <K extends keyof PantherResumeState>(
     field: K,
     value: PantherResumeState[K]
@@ -15,8 +13,6 @@ interface HeroAboutPantherProps {
 export function HeroAboutPanther({
   state,
   isEditMode,
-  onToggleEditMode,
-  onResetToDefaults,
   onUpdateField,
 }: HeroAboutPantherProps) {
   const corel = state.software.find((s) => s.id === 'sw-coreldraw') ?? state.software[0];
@@ -35,39 +31,6 @@ export function HeroAboutPanther({
             <span>{state.professionalTitle}</span>
             <span aria-hidden="true">·</span>
             <span>{state.contact.location}</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleEditMode}
-              className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
-                isEditMode ? 'mc-btn-emerald' : 'mc-btn text-[#E7ECE4]'
-              }`}
-            >
-              {isEditMode ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Done Editing</span>
-                </>
-              ) : (
-                <>
-                  <Edit3 className="w-3.5 h-3.5 text-[#F5B000]" />
-                  <span>Edit Resume &amp; Info</span>
-                </>
-              )}
-            </button>
-
-            {isEditMode && (
-              <button
-                type="button"
-                onClick={onResetToDefaults}
-                className="mc-btn px-3 py-1.5 text-xs font-medium text-[#D5DDD1] flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Defaults</span>
-              </button>
-            )}
           </div>
         </div>
 

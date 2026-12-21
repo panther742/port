@@ -3,9 +3,11 @@ import {
   AlertTriangle,
   Bot,
   Check,
+  Edit3,
   Eye,
   EyeOff,
   LogOut,
+  RotateCcw,
   Save,
   Settings,
   ShieldCheck,
@@ -29,8 +31,9 @@ interface AdminPanelProps {
   open: boolean;
   onClose: () => void;
   resumeState: PantherResumeState;
+  isEditMode: boolean;
+  onToggleEditMode: () => void;
   onResetSiteContent: () => void;
-  onOpenEditMode: () => void;
 }
 
 // Minecraft yellow theme tokens (matches the portfolio's pixel-bevel design system).
@@ -58,8 +61,9 @@ export function AdminPanel({
   open,
   onClose,
   resumeState,
+  isEditMode,
+  onToggleEditMode,
   onResetSiteContent,
-  onOpenEditMode,
 }: AdminPanelProps) {
   const [settings, setSettings] = useState<AdminSettings>(() => loadAdminSettings());
   const [showGeminiKey, setShowGeminiKey] = useState(false);
@@ -473,26 +477,38 @@ export function AdminPanel({
                   Current profile: {resumeState.name} · {resumeState.professionalTitle}
                 </p>
                 <p className="text-[11px] text-[#9BA698] mt-0.5">
-                  Edit name, about, experience, services, projects &amp; contact details inline.
+                  {isEditMode
+                    ? 'Edit Mode is ON — inline fields are visible on the page. Close this panel and edit any text on the site.'
+                    : 'Turn on Edit Mode to edit name, about, experience, services, projects & contact details inline on the page.'}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenEditMode();
-                }}
-                className={MC_BTN}
+                onClick={onToggleEditMode}
+                className={`px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  isEditMode ? 'mc-btn-emerald' : MC_BTN
+                }`}
               >
-                Open Edit Mode
+                {isEditMode ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Done Editing</span>
+                  </>
+                ) : (
+                  <>
+                    <Edit3 className="w-3.5 h-3.5" />
+                    <span>Edit Mode</span>
+                  </>
+                )}
               </button>
             </div>
             <button
               type="button"
               onClick={onResetSiteContent}
-              className="px-3.5 py-2 text-xs font-medium bg-[#3A2420] border-2 border-[#090B09] text-[#FCA5A5] hover:bg-[#472B26] transition-colors cursor-pointer shadow-[inset_2px_2px_0_rgba(255,255,255,0.10),inset_-2px_-2px_0_rgba(0,0,0,0.45)]"
+              className="px-3.5 py-2 text-xs font-medium bg-[#3A2420] border-2 border-[#090B09] text-[#FCA5A5] hover:bg-[#472B26] transition-colors cursor-pointer shadow-[inset_2px_2px_0_rgba(255,255,255,0.10),inset_-2px_-2px_0_rgba(0,0,0,0.45)] inline-flex items-center gap-1.5"
             >
-              Reset site content to defaults
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset site content to defaults</span>
             </button>
           </section>
         </div>

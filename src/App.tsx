@@ -81,8 +81,6 @@ export default function App() {
         <HeroAboutPanther
           state={resumeState}
           isEditMode={isEditMode}
-          onToggleEditMode={() => setIsEditMode((prev) => !prev)}
-          onResetToDefaults={handleResetToDefaults}
           onUpdateField={handleUpdateField}
         />
 
@@ -146,8 +144,9 @@ export default function App() {
         open={adminOpen}
         onClose={() => setAdminOpen(false)}
         resumeState={resumeState}
+        isEditMode={isEditMode}
+        onToggleEditMode={() => setIsEditMode((prev) => !prev)}
         onResetSiteContent={handleResetToDefaults}
-        onOpenEditMode={() => setIsEditMode(true)}
       />
     </div>
   );

@@ -288,7 +288,7 @@ export function ContactSection({
 
                 {!contact.email && !contact.phone && (
                   <p className="text-xs font-mono text-[#8E9B8B] pt-2 border-t border-white/10">
-                    Tip: Turn on &ldquo;Edit Resume &amp; Info&rdquo; at the top to add your direct email or phone number anytime.
+                    Tip: Open the Admin Panel and enable Edit Mode to add your direct email or phone number anytime.
                   </p>
                 )}
               </div>
