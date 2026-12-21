@@ -226,13 +226,14 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     },
   ],
   skills: [
-    'Logo Design',
-    'Vector Art',
-    'Branding & Identity',
     'Social Media Design',
+    'Branding & Identity',
     'Banner & Poster Design',
+    'Photo Editing & Retouching',
     'Laser Cutting Design',
+    'Print Design & Prepress',
     'Typography',
+    'Logo Design',
   ],
   services: [
     {
