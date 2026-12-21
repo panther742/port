@@ -8,6 +8,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import type { ExtraSkillItem } from '../data/pantherData';
 import { RevealOnScroll } from './RevealOnScroll';
@@ -33,12 +34,24 @@ export function ExtraSkillsSection({
 }: ExtraSkillsSectionProps) {
   const [selectedId, setSelectedId] = useState<string>(extraSkills[0]?.id ?? '');
   const [editingMode, setEditingMode] = useState(false);
+  const [popupId, setPopupId] = useState<string | null>(null);
   const activeItem = extraSkills.find((item) => item.id === selectedId) ?? extraSkills[0];
+  const popupItem = popupId ? extraSkills.find((item) => item.id === popupId) ?? null : null;
 
   // Leaving global Edit Mode also leaves item editing.
   useEffect(() => {
     if (!isEditMode) setEditingMode(false);
   }, [isEditMode]);
+
+  // Close the popup on Escape.
+  useEffect(() => {
+    if (!popupId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPopupId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [popupId]);
 
   const handleItemUpdate = (id: string, patch: Partial<ExtraSkillItem>) => {
     onChangeExtraSkills(extraSkills.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -219,8 +232,12 @@ export function ExtraSkillsSection({
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setSelectedId(item.id)}
+                        onClick={() => {
+                          setSelectedId(item.id);
+                          setPopupId(item.id);
+                        }}
                         aria-pressed={isActive}
+                        aria-haspopup="dialog"
                         className="w-full p-4 text-left flex items-start gap-4 cursor-pointer"
                       >
                         <span
@@ -292,6 +309,102 @@ export function ExtraSkillsSection({
           </div>
         )}
       </div>
+
+      {/* Category detail popup — opens when an Extra Skill card is clicked */}
+      {popupItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${popupItem.title} details`}
+          onClick={() => setPopupId(null)}
+          className="fixed inset-0 z-50 bg-black/85 p-3 sm:p-6 flex items-center justify-center overflow-y-auto"
+        >
+          <div
+            className="w-full max-w-3xl mc-panel-elevated overflow-hidden my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Gold header bar */}
+            <div
+              className="flex items-center justify-between gap-3 px-4 py-3"
+              style={{ backgroundColor: '#F5B000', borderBottom: '2px solid #090B09' }}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className="w-8 h-8 flex items-center justify-center shrink-0 text-[#121512]"
+                  style={{
+                    backgroundColor: '#FFE37A',
+                    border: '2px solid #090B09',
+                    boxShadow: 'inset 1px 1px 0 #FFF2B8, inset -2px -2px 0 #9E6B00',
+                  }}
+                >
+                  <Sparkles className="w-4 h-4" strokeWidth={2.5} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono text-[#3B2B00] font-semibold leading-none">
+                    Extra Skills · 07
+                  </p>
+                  <h3 className="mt-1 font-display text-base sm:text-lg font-bold text-[#121512] leading-tight truncate">
+                    {popupItem.title}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPopupId(null)}
+                aria-label="Close extra skill popup"
+                className="p-1.5 text-[#121512] hover:text-[#5A3F00] cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" strokeWidth={2.5} />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 space-y-4">
+              {popupItem.imageUrl.trim() ? (
+                <div className="mc-slot p-2 max-h-[52vh] overflow-hidden flex items-center justify-center">
+                  <img
+                    src={popupItem.imageUrl}
+                    alt={popupItem.title}
+                    referrerPolicy="no-referrer"
+                    className="max-h-[48vh] w-auto object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="mc-slot h-44 sm:h-56 flex items-center justify-center text-xs font-mono text-[#8E9B8B]">
+                  No image added yet
+                </div>
+              )}
+
+              <div>
+                <p className="text-xs font-mono text-[#F5B000] mb-1.5">About this skill</p>
+                <p className="text-sm sm:text-[15px] text-[#C9D3C6] leading-relaxed whitespace-pre-wrap">
+                  {popupItem.description.trim() || 'No description added yet.'}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-2">
+                {popupItem.linkUrl.trim() && (
+                  <a
+                    href={popupItem.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mc-btn-gold px-4 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  >
+                    <span>Open Link</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setPopupId(null)}
+                  className="mc-btn px-4 py-2 text-xs font-medium text-[#E7ECE4] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
