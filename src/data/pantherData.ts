@@ -114,8 +114,8 @@ export const PANTHER_ASSETS = {
   pantherStoryPoster: '/assets/images/panther_story_poster.jpg',
   pantherCharacterSheet: '/assets/images/panther_character_sheet.jpg',
   // Avatars
-  parthRealPhoto: '/assets/images/panther_cartoon_avatar.jpg',
-  parthCharacter: '/assets/images/panther_cartoon_avatar.jpg',
+  parthRealPhoto: '/assets/images/parth_pfp.png',
+  parthCharacter: '/assets/images/parth_pfp.png',
   parthRealSelfie: '/assets/images/parth_real_photo.png',
   // Service & project visuals
   mockupBranding: '/assets/images/panther_logo_lockup.jpg',

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, FileText, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { PANTHER_ASSETS, type ContactDetails } from '../data/pantherData';
 import {
   validateContactForm,
@@ -246,6 +246,20 @@ export function ContactSection({
                         className="hover:text-[#F5B000] underline underline-offset-4"
                       >
                         {contact.phone}
+                      </a>
+                    </div>
+                  )}
+
+                  {contact.phone && (
+                    <div className="flex items-center gap-3">
+                      <MessageCircle className="w-4 h-4 text-[#59A832] shrink-0" />
+                      <a
+                        href={`https://wa.me/${contact.phone.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F5B000] underline underline-offset-4"
+                      >
+                        WhatsApp: {contact.phone}
                       </a>
                     </div>
                   )}
