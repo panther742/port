@@ -198,7 +198,7 @@ export async function* streamJrPantherAiAnswer(
     return;
   }
   if (settings.aiProvider === 'offline') {
-    throw new Error('Arena AI is set to offline mode.');
+    throw new Error('Jr.Panther is set to offline mode.');
   }
   yield* streamGeminiAnswer(options, settings);
 }

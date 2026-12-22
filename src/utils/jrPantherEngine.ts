@@ -1,5 +1,5 @@
 /**
- * Arena AI offline answer engine.
+ * Jr.Panther offline answer engine.
  * Conversational, ChatGPT-style answers about Panther (Parth Ahir) with automatic English / Hinglish matching.
  * Used directly when no GEMINI_API_KEY is configured, and as a safety net if the API call fails.
  */
@@ -23,8 +23,8 @@ interface Topic {
 }
 
 export const JR_PANTHER_FALLBACK: TopicAnswer = {
-  en: "I'm Arena AI — I know everything about Panther's design work, skills, experience, services and contact details. Ask me anything about him, or just chat with me.",
-  hi: 'Main Arena AI hoon — Panther ke design work, skills, experience, services aur contact details sab mujhe pata hai. Unke baare me kuch bhi poochho, ya normal chat bhi kar sakte ho.',
+  en: "I'm Jr.Panther — I know everything about Panther's design work, skills, experience, services and contact details. Ask me anything about him, or just chat with me.",
+  hi: 'Main Jr.Panther hoon — Panther ke design work, skills, experience, services aur contact details sab mujhe pata hai. Unke baare me kuch bhi poochho, ya normal chat bhi kar sakte ho.',
 };
 
 /** Alternate phrasings so repeated questions never get the exact same canned reply. */
@@ -43,8 +43,8 @@ export const JR_PANTHER_FALLBACK_VARIANTS: TopicAnswer[] = [
 export const JR_PANTHER_CHAT_REPLIES: Record<string, TopicAnswer[]> = {
   greeting: [
     {
-      en: "Hey! I'm Arena AI. How can I help you today?",
-      hi: 'Hey! Main Arena AI hoon. Aaj kaise help kar sakta hoon?',
+      en: "Hey! I'm Jr.Panther. How can I help you today?",
+      hi: 'Hey! Main Jr.Panther hoon. Aaj kaise help kar sakta hoon?',
     },
     {
       en: 'Hello! Good to see you. What would you like to know?',
@@ -83,8 +83,8 @@ export const JR_PANTHER_CHAT_REPLIES: Record<string, TopicAnswer[]> = {
   ],
   capability: [
     {
-      en: "I'm Arena AI, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
-      hi: 'Main Arena AI, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
+      en: "I'm Jr.Panther, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
+      hi: 'Main Jr.Panther, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
     },
   ],
 };
@@ -411,8 +411,8 @@ const TOPICS: Topic[] = [
     id: 'greeting',
     pattern: /^(?:hi+|hey+|hello+|namaste|namaskar|hola|yo|sup|good\s+(?:morning|afternoon|evening|day)|kem\s+cho|salaam)[\s!.,?]*$/i,
     answer: {
-      en: "Hey! I'm Arena AI. How can I help you today?",
-      hi: 'Hey! Main Arena AI hoon. Aaj kaise help kar sakta hoon?',
+      en: "Hey! I'm Jr.Panther. How can I help you today?",
+      hi: 'Hey! Main Jr.Panther hoon. Aaj kaise help kar sakta hoon?',
     },
   },
   {
@@ -443,8 +443,8 @@ const TOPICS: Topic[] = [
     id: 'capability',
     pattern: /\b(?:what\s+can\s+you\s+do|who\s+are\s+you|what\s+are\s+you|help\s+me|tum\s+kya\s+kar\s+sakte|kya\s+kar\s+sakte)\b/i,
     answer: {
-      en: "I'm Arena AI, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
-      hi: 'Main Arena AI, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
+      en: "I'm Jr.Panther, Panther's AI assistant. I can tell you about his graphic design services, CorelDRAW and Photoshop skills, work experience, education, projects, pricing, turnaround time and contact details — or just chat with you.",
+      hi: 'Main Jr.Panther, Panther ka AI assistant hoon. Main unki graphic design services, CorelDRAW aur Photoshop skills, work experience, education, projects, pricing, turnaround time aur contact details bata sakta hoon — ya normal chat bhi kar sakta hoon.',
     },
   },
   {

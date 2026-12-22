@@ -10,7 +10,6 @@ import {
 } from 'react';
 import { ArrowUp, Brain, X } from 'lucide-react';
 import { JR_PANTHER_NAME } from '../data/jrPantherData';
-import { ARENA_AI_NAME } from '../data/arenaAiData';
 import type { PantherResumeState } from '../data/pantherData';
 import {
   buildNonRepeatingJrPantherAnswer,
@@ -414,7 +413,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? 'Close Arena AI chat' : 'Open Arena AI chat'}
+        aria-label={open ? 'Close Jr.Panther chat' : 'Open Jr.Panther chat'}
         aria-expanded={open}
         className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wide text-[#121512] whitespace-nowrap shrink-0 cursor-pointer transition-transform ${
           open ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100 hover:-translate-y-0.5'
@@ -426,7 +425,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
         }}
       >
         <Brain className="w-4 h-4" strokeWidth={2.5} />
-        <span>{ARENA_AI_NAME}</span>
+        <span>{JR_PANTHER_NAME}</span>
       </button>
 
       {/* Chat Panel — Minecraft dark-stone + gold bevel theme */}
@@ -435,7 +434,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
         <div
           role="dialog"
           aria-modal="false"
-          aria-label={`${ARENA_AI_NAME} assistant`}
+          aria-label={`${JR_PANTHER_NAME} assistant`}
           className="mc-stone-bg fixed z-50 bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[400px] h-[min(620px,calc(100dvh-24px))] flex flex-col overflow-hidden"
           style={{
             border: '2px solid #090B09',
@@ -465,7 +464,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
               </span>
               <div className="min-w-0">
                 <p className="font-display text-sm font-bold text-[#121512] leading-tight">
-                  {ARENA_AI_NAME}
+                  {JR_PANTHER_NAME}
                 </p>
                 <p className="text-[11px] text-[#3B2B00] font-mono font-semibold flex items-center gap-1.5 leading-tight mt-0.5">
                   <span
@@ -575,8 +574,8 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder={`Message ${ARENA_AI_NAME}...`}
-                aria-label={`Message ${ARENA_AI_NAME}`}
+                placeholder={`Message ${JR_PANTHER_NAME}...`}
+                aria-label={`Message ${JR_PANTHER_NAME}`}
                 className="flex-1 bg-transparent text-[13.5px] text-[#F2F4EE] placeholder:text-[#7D8A7B] outline-none resize-none max-h-28 py-1.5 leading-relaxed"
               />
               <button
@@ -595,7 +594,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[10px] font-mono text-[#8E9B8B] text-center">
-              {ARENA_AI_NAME} · Panther&apos;s agent-mode AI
+              {JR_PANTHER_NAME} · Panther&apos;s agent-mode AI
               {aiConfigured ? ' · AI connected' : ' · offline answers'}
             </p>
           </form>
