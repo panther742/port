@@ -6,7 +6,7 @@ import {
   type ServiceCategory,
 } from '../data/pantherData';
 
-export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v19';
+export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v20';
 
 export interface ContactInquiryInput {
   name: string;
@@ -186,9 +186,8 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
       skills: Array.isArray(parsed.skills)
         ? parsed.skills
         : DEFAULT_PANTHER_STATE.skills,
-      services: Array.isArray(parsed.services)
-        ? parsed.services
-        : DEFAULT_PANTHER_STATE.services,
+      // Service mockup images start empty — user uploads their own real work.
+      services: DEFAULT_PANTHER_STATE.services.map((srv) => ({ ...srv, mockupUrl: '' })),
       education: Array.isArray(parsed.education)
         ? parsed.education
         : DEFAULT_PANTHER_STATE.education,

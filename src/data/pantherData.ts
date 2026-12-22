@@ -282,7 +282,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       title: 'Logo Design',
       description: 'Original vector logos crafted in CorelDRAW with clean geometry and scalable print-ready master files.',
       iconKey: 'logo',
-      mockupUrl: PANTHER_ASSETS.pantherLogoLockup,
+      mockupUrl: '',
       mockupAlt: 'PANTHER gold panther logo lockup with tagline Silence Builds Legends',
     },
     {
@@ -290,7 +290,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       title: 'Branding Identity',
       description: 'Cohesive brand identities spanning business stationery, typography rules, and visual presentation assets.',
       iconKey: 'branding',
-      mockupUrl: PANTHER_ASSETS.mockupCharacterLook,
+      mockupUrl: '',
       mockupAlt: 'PANTHER brand character look sheet showing front, back and full-body identity',
     },
     {
@@ -298,7 +298,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       title: 'Social Media Design',
       description: 'Structured campaign visuals, promotional creatives, and brand-consistent social media layouts.',
       iconKey: 'social',
-      mockupUrl: PANTHER_ASSETS.pantherReelBanner,
+      mockupUrl: '',
       mockupAlt: 'PANTHER reel and shorts banner frames with motivational story captions',
     },
     {
@@ -306,7 +306,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       title: 'Print Design',
       description: 'Press-ready banners, posters, cards, and commercial print artwork engineered with clean CMYK tolerances.',
       iconKey: 'print',
-      mockupUrl: PANTHER_ASSETS.mockupStoryPoster,
+      mockupUrl: '',
       mockupAlt: 'PANTHER story poster design with gold title and black suit character',
     },
     {
@@ -314,7 +314,7 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       title: 'Laser Cutting Design',
       description: 'Precision vector cutting paths and geometric patterns prepared directly for CNC and laser cutting machines.',
       iconKey: 'laser',
-      mockupUrl: PANTHER_ASSETS.pantherOutfit,
+      mockupUrl: '',
       mockupAlt: 'PANTHER outfit and accessories brand kit: suit, sunglasses, gold watch and panther ring',
     },
   ],
