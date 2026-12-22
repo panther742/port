@@ -1,178 +1,48 @@
-import { useState } from 'react';
-import { ArrowUpRight, GraduationCap } from 'lucide-react';
-import type { EducationEntry, ServiceCategory, ServiceEntry } from '../data/pantherData';
+import { GraduationCap } from 'lucide-react';
+import type { EducationEntry } from '../data/pantherData';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface ServicesAndEducationProps {
-  services: ServiceEntry[];
   education: EducationEntry[];
+  foundationHeading: string;
   isEditMode: boolean;
-  onChangeServices: (next: ServiceEntry[]) => void;
+  onChangeFoundationHeading: (next: string) => void;
   onChangeEducation: (next: EducationEntry[]) => void;
-  onSelectServiceForContact: (service: ServiceCategory) => void;
-}
-
-function IsometricVoxelIcon({ kind }: { kind: ServiceEntry['iconKey'] }) {
-  const palette: Record<ServiceEntry['iconKey'], { top: string; left: string; right: string }> = {
-    logo: { top: '#FFE37A', left: '#F5B000', right: '#B37700' },
-    branding: { top: '#8BE067', left: '#59A832', right: '#326E1B' },
-    social: { top: '#8CF4EB', left: '#3CE3D6', right: '#1E8D86' },
-    print: { top: '#D2A679', left: '#9E7446', right: '#634424' },
-    laser: { top: '#FCD34D', left: '#E07A2E', right: '#8E3E14' },
-  };
-  const c = palette[kind];
-
-  return (
-    <svg
-      width="38"
-      height="38"
-      viewBox="0 0 38 38"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <polygon points="19,3 34,11 19,19 4,11" fill={c.top} stroke="#0B0D0B" strokeWidth="2" />
-      <polygon points="4,11 19,19 19,35 4,27" fill={c.left} stroke="#0B0D0B" strokeWidth="2" />
-      <polygon points="34,11 19,19 19,35 34,27" fill={c.right} stroke="#0B0D0B" strokeWidth="2" />
-    </svg>
-  );
 }
 
 export function ServicesAndEducation({
-  services,
   education,
+  foundationHeading,
   isEditMode,
-  onChangeServices,
+  onChangeFoundationHeading,
   onChangeEducation,
-  onSelectServiceForContact,
 }: ServicesAndEducationProps) {
-  const [selectedId, setSelectedId] = useState<string>(services[0]?.id ?? 'srv-logo');
-  const activeService = services.find((s) => s.id === selectedId) ?? services[0];
-
-  const handleServiceUpdate = (id: string, patch: Partial<ServiceEntry>) => {
-    onChangeServices(services.map((s) => (s.id === id ? { ...s, ...patch } : s)));
-  };
-
   const handleEduUpdate = (id: string, patch: Partial<EducationEntry>) => {
     onChangeEducation(education.map((e) => (e.id === id ? { ...e, ...patch } : e)));
   };
 
   return (
-    <section id="services" className="py-16 sm:py-20 border-b-2 border-[#222923]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-16">
-        {/* 5. Creative Services */}
+    <section id="education" className="py-16 sm:py-20 border-b-2 border-[#222923]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div>
-          <RevealOnScroll>
-            <div className="max-w-2xl mb-10">
-              <p className="text-xs font-mono text-[#F5B000] mb-2">
-                05. Creative Services
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Design Services &amp; Visual Mockup Showcase
-              </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-                Inspect each graphic design service with its 3D voxel block emblem and realistic production mockup.
-              </p>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left Service Selector Stack */}
-            <div className="lg:col-span-5 space-y-3">
-              {services.map((srv) => {
-                const isActive = srv.id === activeService?.id;
-                return (
-                  <div
-                    key={srv.id}
-                    className={
-                      isActive ? 'mc-panel-elevated border-[#F5B000]' : 'mc-panel'
-                    }
-                  >
-                    {isEditMode ? (
-                      <div className="p-4 space-y-2">
-                        <p className="font-display text-sm text-[#F5B000]">{srv.title}</p>
-                        <textarea
-                          rows={2}
-                          aria-label={`${srv.title} description`}
-                          value={srv.description}
-                          onChange={(e) =>
-                            handleServiceUpdate(srv.id, { description: e.target.value })
-                          }
-                          className="w-full mc-slot px-2.5 py-1.5 text-xs text-[#DCE4D9]"
-                        />
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedId(srv.id)}
-                        aria-pressed={isActive}
-                        className="w-full p-4 text-left flex items-start gap-4 cursor-pointer"
-                      >
-                        <IsometricVoxelIcon kind={srv.iconKey} />
-                        <div className="min-w-0">
-                          <h3 className="font-display text-base font-bold text-[#F2F4EE]">
-                            {srv.title}
-                          </h3>
-                          <p className="mt-1 text-xs sm:text-sm text-[#B4C0B1] leading-relaxed">
-                            {srv.description}
-                          </p>
-                        </div>
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right Realistic Studio Mockup framed in a Minecraft Showcase Frame */}
-            {activeService && (
-              <div className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between">
-                <div className="relative aspect-[16/10] w-full mc-slot overflow-hidden">
-                  <img
-                    src={activeService.mockupUrl}
-                    alt={activeService.mockupAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D100D]/90 via-[#0D100D]/25 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-mono text-[#F5B000]">
-                        Featured Service Mockup
-                      </p>
-                      <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#F2F4EE]">
-                        {activeService.title}
-                      </h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onSelectServiceForContact(activeService.title)}
-                      className="mc-btn-gold px-4 py-2 text-xs font-display font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Request This Service</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#C3CEC0]">
-                  <p className="max-w-xl leading-relaxed">{activeService.description}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* 6. Education & Certification */}
-        <div id="education">
           <RevealOnScroll>
             <div className="max-w-2xl mb-8">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                06. Education &amp; Certification
+                04. Education &amp; Certification
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Academic Foundation &amp; Graphic Design Training
-              </h2>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Foundation section heading"
+                  value={foundationHeading}
+                  onChange={(e) => onChangeFoundationHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {foundationHeading}
+                </h2>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -221,7 +91,9 @@ export function ServicesAndEducation({
                           <h3 className="mt-1 font-display text-lg font-bold text-[#F2F4EE]">
                             {edu.qualification}
                           </h3>
-                          <p className="mt-1 text-sm text-[#C3CEC0]">{edu.institution}</p>
+                          {edu.institution.trim() && (
+                            <p className="mt-1 text-sm text-[#C3CEC0]">{edu.institution}</p>
+                          )}
                         </div>
                       </div>
 

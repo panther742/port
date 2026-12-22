@@ -25,6 +25,9 @@ import { RevealOnScroll } from './RevealOnScroll';
 
 interface EditablePortfolioGridProps {
   projects: EditablePortfolioProject[];
+  heading: string;
+  isEditMode: boolean;
+  onChangeHeading: (next: string) => void;
   onChangeProjects: (next: EditablePortfolioProject[]) => void;
 }
 
@@ -38,14 +41,27 @@ const SERVICE_OPTIONS: ServiceCategory[] = [
 
 export function EditablePortfolioGrid({
   projects,
+  heading,
+  isEditMode,
+  onChangeHeading,
   onChangeProjects,
 }: EditablePortfolioGridProps) {
   const [activeFilter, setActiveFilter] = useState<PortfolioFilter>('All');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [cardEditMode, setCardEditMode] = useState(false);
+  const [previewProject, setPreviewProject] = useState<EditablePortfolioProject | null>(null);
   const [lightboxProject, setLightboxProject] =
     useState<EditablePortfolioProject | null>(null);
 
   const visibleProjects = filterProjectCards(projects, activeFilter);
+
+  // Leaving global Edit Mode also leaves card editing.
+  useEffect(() => {
+    if (!isEditMode) {
+      setCardEditMode(false);
+      setEditingId(null);
+    }
+  }, [isEditMode]);
 
   useEffect(() => {
     if (!lightboxProject) return;
@@ -67,6 +83,13 @@ export function EditablePortfolioGrid({
     });
     onChangeProjects([...projects, created]);
     setEditingId(created.id);
+  };
+
+  const handleToggleCardEditMode = () => {
+    setCardEditMode((prev) => {
+      if (prev) setEditingId(null);
+      return !prev;
+    });
   };
 
   const handleFileUpload = (projectId: string, file: File | null) => {
@@ -92,24 +115,45 @@ export function EditablePortfolioGrid({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-mono text-[#F5B000] mb-2">
-                07. Selected Portfolio Projects
+                05. Explore Projects
               </p>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-                Editable Creative Gallery &amp; Upload Wall
-              </h2>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-                Every slot is editable so you can upload your real CorelDRAW logos, branding suites, print layouts, and laser cutting designs directly from your device.
-              </p>
+              {isEditMode ? (
+                <input
+                  type="text"
+                  aria-label="Gallery section heading"
+                  value={heading}
+                  onChange={(e) => onChangeHeading(e.target.value)}
+                  className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                  {heading}
+                </h2>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleAddCard}
-              className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Project Card</span>
-            </button>
+            {isEditMode && (
+              <div className="flex flex-wrap items-center gap-2 shrink-0 self-start md:self-auto">
+                <button
+                  type="button"
+                  onClick={handleToggleCardEditMode}
+                  className={`px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+                    cardEditMode ? 'mc-btn-emerald' : 'mc-btn text-[#E7ECE4]'
+                  }`}
+                >
+                  {cardEditMode ? <Check className="w-4 h-4" /> : <Edit3 className="w-4 h-4" />}
+                  <span>{cardEditMode ? 'Done Editing' : 'Edit Projects'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAddCard}
+                  className="mc-btn-gold px-4 py-2.5 text-xs font-display font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add Project Card</span>
+                </button>
+              </div>
+            )}
           </div>
         </RevealOnScroll>
 
@@ -145,13 +189,15 @@ export function EditablePortfolioGrid({
               No projects in {activeFilter} yet.
             </p>
             <p className="mt-2 text-sm text-[#AEB9AB]">
-              Click &ldquo;Add Project Card&rdquo; to create an editable slot for this category.
+              {isEditMode
+                ? 'Click \u201cAdd Project Card\u201d to create an editable slot for this category.'
+                : 'New work is coming soon.'}
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleProjects.map((project) => {
-              const isEditing = editingId === project.id;
+              const isEditing = cardEditMode || editingId === project.id;
               return (
                 <article
                   key={project.id}
@@ -292,43 +338,37 @@ export function EditablePortfolioGrid({
                       </div>
                     )}
 
-                    {/* Action Bar */}
-                    <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                      <label className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                        <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
-                        <span>{project.imageUrl ? 'Replace Image' : 'Upload Design'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          aria-label={`Upload image for ${project.title}`}
-                          onChange={(e) =>
-                            handleFileUpload(project.id, e.target.files?.[0] ?? null)
-                          }
-                          className="sr-only"
-                        />
-                      </label>
-
-                      <div className="flex items-center gap-1.5">
+                    {/* View-state Edit button — only while Admin Panel Edit Mode is on */}
+                    {isEditMode && !isEditing && (
+                      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-end">
                         <button
                           type="button"
-                          onClick={() => setEditingId(isEditing ? null : project.id)}
-                          aria-label={isEditing ? `Save ${project.title}` : `Edit ${project.title}`}
-                          className={`px-2.5 py-1.5 text-xs font-medium inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
-                            isEditing ? 'mc-btn-emerald' : 'mc-btn text-[#D5DDD1]'
-                          }`}
+                          onClick={() => setEditingId(project.id)}
+                          aria-label={`Edit ${project.title}`}
+                          className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                         >
-                          {isEditing ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              <span>Save</span>
-                            </>
-                          ) : (
-                            <>
-                              <Edit3 className="w-3.5 h-3.5" />
-                              <span>Edit</span>
-                            </>
-                          )}
+                          <Edit3 className="w-3.5 h-3.5 text-[#F5B000]" />
+                          <span>Edit</span>
                         </button>
+                      </div>
+                    )}
+
+                    {/* Action Bar — only while editing cards in Edit Mode */}
+                    {isEditing && (
+                      <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <label className="mc-btn px-3 py-1.5 text-xs font-medium text-[#E7ECE4] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+                          <Upload className="w-3.5 h-3.5 text-[#F5B000]" />
+                          <span>{project.imageUrl ? 'Replace Image' : 'Upload Design'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            aria-label={`Upload image for ${project.title}`}
+                            onChange={(e) =>
+                              handleFileUpload(project.id, e.target.files?.[0] ?? null)
+                            }
+                            className="sr-only"
+                          />
+                        </label>
 
                         <button
                           type="button"
@@ -342,7 +382,7 @@ export function EditablePortfolioGrid({
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </article>
               );

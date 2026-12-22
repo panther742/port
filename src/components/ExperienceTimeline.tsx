@@ -4,13 +4,21 @@ import { RevealOnScroll } from './RevealOnScroll';
 
 interface ExperienceTimelineProps {
   experiences: ExperienceEntry[];
+  heading: string;
+  subtitle: string;
   isEditMode: boolean;
+  onChangeHeading: (next: string) => void;
+  onChangeSubtitle: (next: string) => void;
   onChangeExperiences: (next: ExperienceEntry[]) => void;
 }
 
 export function ExperienceTimeline({
   experiences,
+  heading,
+  subtitle,
   isEditMode,
+  onChangeHeading,
+  onChangeSubtitle,
   onChangeExperiences,
 }: ExperienceTimelineProps) {
   const handleUpdate = (id: string, patch: Partial<ExperienceEntry>) => {
@@ -27,12 +35,32 @@ export function ExperienceTimeline({
             <p className="text-xs font-mono text-[#F5B000] mb-2">
               02. Professional Experience
             </p>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
-              Career Progression &amp; Studio Journey
-            </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
-              Verified studio employment history presented chronologically across distinct roles.
-            </p>
+            {isEditMode ? (
+              <input
+                type="text"
+                aria-label="Experience section heading"
+                value={heading}
+                onChange={(e) => onChangeHeading(e.target.value)}
+                className="w-full mc-slot px-3 py-2 text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]"
+              />
+            ) : (
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#F2F4EE]">
+                {heading}
+              </h2>
+            )}
+            {isEditMode ? (
+              <textarea
+                rows={2}
+                aria-label="Experience section subtitle"
+                value={subtitle}
+                onChange={(e) => onChangeSubtitle(e.target.value)}
+                className="mt-3 w-full mc-slot px-3 py-2 text-sm text-[#AEB9AB] leading-relaxed"
+              />
+            ) : (
+              <p className="mt-3 text-sm sm:text-[15px] text-[#AEB9AB] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
         </RevealOnScroll>
 

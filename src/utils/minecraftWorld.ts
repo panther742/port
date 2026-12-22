@@ -210,7 +210,7 @@ export const CRAFTING_RECIPES: CraftingRecipeItem[] = [
     specializationId: 'spec-1',
     title: 'Vector Artwork Specialist',
     outputLabel: 'Precision Vector Master',
-    toolName: 'CorelDRAW (99%)',
+    toolName: 'CorelDRAW (80%)',
     grid: [
       'CorelDRAW',
       'Vector Art',
@@ -227,7 +227,7 @@ export const CRAFTING_RECIPES: CraftingRecipeItem[] = [
     specializationId: 'spec-2',
     title: 'Logo Design',
     outputLabel: 'Brand Mark Emblem',
-    toolName: 'CorelDRAW (99%)',
+    toolName: 'CorelDRAW (80%)',
     grid: [
       null,
       'CorelDRAW',
@@ -261,7 +261,7 @@ export const CRAFTING_RECIPES: CraftingRecipeItem[] = [
     specializationId: 'spec-4',
     title: 'Print-Ready Vector Work',
     outputLabel: 'Press-Ready CMYK File',
-    toolName: 'CorelDRAW (99%)',
+    toolName: 'CorelDRAW (80%)',
     grid: [
       'CorelDRAW',
       'CorelDRAW',
@@ -278,7 +278,7 @@ export const CRAFTING_RECIPES: CraftingRecipeItem[] = [
     specializationId: 'spec-5',
     title: 'Laser Cutting Design',
     outputLabel: 'CNC Closed-Path File',
-    toolName: 'CorelDRAW (99%)',
+    toolName: 'CorelDRAW (80%)',
     grid: [
       'Vector Art',
       'CorelDRAW',

@@ -41,9 +41,9 @@ test('world time preset cycles cleanly through day, sunset, and night', () => {
   assert.equal(getNextWorldTime('night'), 'day');
 });
 
-test('XP bar segment math maps CorelDRAW 99% and Photoshop 50% accurately', () => {
-  assert.equal(calculateXpSegments(99, 10), 10);
-  assert.equal(calculateXpSegments(50, 10), 5);
+test('XP bar segment math maps CorelDRAW 80% and Photoshop 60% accurately', () => {
+  assert.equal(calculateXpSegments(80, 10), 8);
+  assert.equal(calculateXpSegments(60, 10), 6);
   assert.equal(calculateXpSegments(0, 10), 0);
   assert.equal(calculateXpSegments(150, 10), 10);
 });

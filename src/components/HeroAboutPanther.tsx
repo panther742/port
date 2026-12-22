@@ -1,12 +1,9 @@
-import { ArrowDownRight, Edit3, RotateCcw, Check } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { PANTHER_ASSETS, type PantherResumeState } from '../data/pantherData';
-import { MinecraftScene } from '../three/MinecraftScene';
 
 interface HeroAboutPantherProps {
   state: PantherResumeState;
   isEditMode: boolean;
-  onToggleEditMode: () => void;
-  onResetToDefaults: () => void;
   onUpdateField: <K extends keyof PantherResumeState>(
     field: K,
     value: PantherResumeState[K]
@@ -16,8 +13,6 @@ interface HeroAboutPantherProps {
 export function HeroAboutPanther({
   state,
   isEditMode,
-  onToggleEditMode,
-  onResetToDefaults,
   onUpdateField,
 }: HeroAboutPantherProps) {
   const corel = state.software.find((s) => s.id === 'sw-coreldraw') ?? state.software[0];
@@ -37,55 +32,22 @@ export function HeroAboutPanther({
             <span aria-hidden="true">·</span>
             <span>{state.contact.location}</span>
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleEditMode}
-              className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
-                isEditMode ? 'mc-btn-emerald' : 'mc-btn text-[#E7ECE4]'
-              }`}
-            >
-              {isEditMode ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Done Editing</span>
-                </>
-              ) : (
-                <>
-                  <Edit3 className="w-3.5 h-3.5 text-[#F5B000]" />
-                  <span>Edit Resume &amp; Info</span>
-                </>
-              )}
-            </button>
-
-            {isEditMode && (
-              <button
-                type="button"
-                onClick={onResetToDefaults}
-                className="mc-btn px-3 py-1.5 text-xs font-medium text-[#D5DDD1] flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Defaults</span>
-              </button>
-            )}
-          </div>
         </div>
 
-        {/* 2-Column Hero Split: Left Identity + Parth Uploaded Character / Right Live 3D Minecraft World */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between mc-panel p-6 sm:p-7">
+        {/* Full-Width Hero Identity Panel */}
+        <div className="grid grid-cols-1 gap-8 items-stretch">
+          {/* Hero Identity Column */}
+          <div className="flex flex-col justify-between mc-panel p-6 sm:p-7">
             <div>
               {/* Parth's Uploaded Character Portrait + Name Lockup */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
                 <div className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 p-1.5 bg-[#F5B000] border-2 border-[#090B09] shadow-[inset_2px_2px_0_#FFE37A,inset_-2px_-2px_0_#9E6B00,0_4px_0_rgba(0,0,0,0.45)]">
-                  <div className="w-full h-full bg-[#090B09] overflow-hidden">
+                  <div className="w-full h-full bg-[#090B09] overflow-hidden flex items-center justify-center">
                     <img
                       src={PANTHER_ASSETS.parthRealPhoto}
-                      alt="Parth M Kachhad (PANTHER) portrait"
+                      alt="Parth Ahir (PANTHER) character avatar"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-[50%_72%] scale-125"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                 </div>
@@ -111,6 +73,15 @@ export function HeroAboutPanther({
                           className="mt-1 w-full mc-slot px-2.5 py-1.5 text-sm text-[#F2F4EE]"
                         />
                       </label>
+                      <label className="block">
+                        <span className="text-[11px] font-mono text-[#9EA89A]">Professional Title</span>
+                        <input
+                          type="text"
+                          value={state.professionalTitle}
+                          onChange={(e) => onUpdateField('professionalTitle', e.target.value)}
+                          className="mt-1 w-full mc-slot px-2.5 py-1.5 text-sm text-[#F2F4EE]"
+                        />
+                      </label>
                     </div>
                   ) : (
                     <>
@@ -126,25 +97,6 @@ export function HeroAboutPanther({
                     </>
                   )}
                 </div>
-              </div>
-
-              {/* Specialization Line */}
-              <div className="pb-5 mb-5 border-b-2 border-[#262E27]">
-                {isEditMode ? (
-                  <label className="block">
-                    <span className="text-[11px] font-mono text-[#9EA89A]">Specialization Line</span>
-                    <input
-                      type="text"
-                      value={state.specializationLine}
-                      onChange={(e) => onUpdateField('specializationLine', e.target.value)}
-                      className="mt-1 w-full mc-slot px-3 py-2 text-sm text-[#F2F4EE]"
-                    />
-                  </label>
-                ) : (
-                  <p className="text-sm sm:text-[15px] font-medium text-[#E0E7DC]">
-                    {state.specializationLine}
-                  </p>
-                )}
               </div>
 
               {/* Verified Resume About Me Prose */}
@@ -185,11 +137,6 @@ export function HeroAboutPanther({
               </a>
             </div>
           </div>
-
-          {/* Right Column: Live Interactive 3D Minecraft World & 3D Voxel Parth Character */}
-          <div className="lg:col-span-6">
-            <MinecraftScene />
-          </div>
         </div>
 
         {/* Full-Width 4-Column Verified Resume Highlights Row */}
@@ -197,7 +144,7 @@ export function HeroAboutPanther({
           <div className="mc-panel p-4">
             <p className="text-xs font-mono text-[#9BA698]">{corel?.name ?? 'CorelDRAW'}</p>
             <p className="mt-1.5 font-display text-2xl font-bold text-[#59A832] tabular-nums">
-              {corel?.proficiency ?? 99}%
+              {corel?.proficiency ?? 80}%
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">Resume-listed proficiency</p>
           </div>
@@ -205,7 +152,7 @@ export function HeroAboutPanther({
           <div className="mc-panel p-4">
             <p className="text-xs font-mono text-[#9BA698]">{photoshop?.name ?? 'Adobe Photoshop'}</p>
             <p className="mt-1.5 font-display text-2xl font-bold text-[#3CE3D6] tabular-nums">
-              {photoshop?.proficiency ?? 50}%
+              {photoshop?.proficiency ?? 60}%
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">Resume-listed proficiency</p>
           </div>
@@ -216,17 +163,17 @@ export function HeroAboutPanther({
               {currentExp?.company ?? 'Ajmera Fashion'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {currentExp?.role ?? 'Graphic Designer'} · {currentExp?.duration ?? 'Present / Ongoing'}
+              {currentExp?.role ?? 'Graphics Designer'} · {currentExp?.duration ?? 'Currently Working'}
             </p>
           </div>
 
           <div className="mc-panel p-4">
-            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2 Years'} Experience</p>
+            <p className="text-xs font-mono text-[#9BA698]">{prevExp?.duration ?? '2 Years 6 Months'} Experience</p>
             <p className="mt-1.5 font-display text-lg font-bold text-[#F2F4EE] leading-snug">
-              {prevExp?.company ?? 'Vihan Art Studio'}
+              {prevExp?.company ?? 'Vihaan Art Studio'}
             </p>
             <p className="mt-1 text-xs text-[#BAC4B7]">
-              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? '2nd & 3rd Graphics Designer'}
+              {prevExp?.location ?? 'Vesu, Surat'} · {prevExp?.role ?? 'Graphics Designer'}
             </p>
           </div>
         </div>
