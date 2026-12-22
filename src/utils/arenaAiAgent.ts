@@ -121,6 +121,7 @@ export const ARENA_TOOL_DEFINITIONS: ArenaToolDefinition[] = [
         title: { type: 'string' },
         description: { type: 'string' },
         linkUrl: { type: 'string' },
+        statsLine: { type: 'string', description: 'Optional one-line stats strip. Keep counts as dashes until the user supplies real figures.' },
       },
       required: ['title'],
     },
@@ -136,6 +137,7 @@ export const ARENA_TOOL_DEFINITIONS: ArenaToolDefinition[] = [
         description: { type: 'string' },
         linkUrl: { type: 'string' },
         imageUrl: { type: 'string' },
+        statsLine: { type: 'string', description: 'One-line stats strip shown under the card. Keep counts as dashes until the user supplies real figures.' },
       },
       required: ['match'],
     },
@@ -274,6 +276,7 @@ export function buildArenaSiteSnapshot(state: PantherResumeState): string {
         description: x.description,
         linkUrl: x.linkUrl,
         hasImage: Boolean(x.imageUrl && x.imageUrl.trim()),
+        statsLine: x.statsLine ?? '',
       })),
       services: state.services.map((s) => ({
         id: s.id,
@@ -376,6 +379,7 @@ export function applyArenaToolCall(
         description: str(args.description),
         linkUrl: str(args.linkUrl),
         imageUrl: '',
+        statsLine: str(args.statsLine),
       };
       return {
         state: { ...state, extraSkills: [...state.extraSkills, created] },
@@ -396,6 +400,7 @@ export function applyArenaToolCall(
               description: args.description !== undefined ? str(args.description) : x.description,
               linkUrl: args.linkUrl !== undefined ? str(args.linkUrl) : x.linkUrl,
               imageUrl: args.imageUrl !== undefined ? str(args.imageUrl) : x.imageUrl,
+              statsLine: args.statsLine !== undefined ? str(args.statsLine) : x.statsLine,
             }
           : x
       );

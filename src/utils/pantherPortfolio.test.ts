@@ -100,3 +100,72 @@ test('validateContactForm rejects empty/invalid submissions and accepts complete
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
 });
+
+test('07 Extra Skills default cards carry animated GIF visuals and placeholder stats only', () => {
+  const skills = DEFAULT_PANTHER_STATE.extraSkills;
+  assert.equal(skills.length, 4);
+  for (const skill of skills) {
+    assert.match(skill.imageUrl, /^\/assets\/images\/xskill_[a-z0-9_]+\.gif$/);
+    assert.ok(!/instagram content creator/i.test(skill.title));
+  }
+  const reels = skills.find((s) => s.id === 'xskill-insta');
+  assert.ok(reels);
+  assert.equal(reels?.title, 'Content Creator');
+  assert.ok(!/instagram/i.test(reels?.description ?? ''));
+  // Placeholder only — no invented follower/subscriber figures.
+  assert.match(reels?.statsLine ?? '', /Followers: —/);
+  assert.match(reels?.statsLine ?? '', /Subscribers: —/);
+});
+
+test('parseSavedPantherState migrates legacy Extra Skill cards without overwriting custom edits', () => {
+  const migrated = parseSavedPantherState(
+    JSON.stringify({
+      extraSkills: [
+        {
+          id: 'xskill-jrpanther',
+          title: 'Jr.Panther AI',
+          description:
+            'Built Jr.Panther AI, my own AI assistant that knows my design work, skills and experience.',
+          linkUrl: '',
+          imageUrl: '',
+        },
+        {
+          id: 'xskill-insta',
+          title: 'Instagram Content Creator',
+          description:
+            'Creating reels, edits, and social media content with AI tools and creative direction.',
+          linkUrl: '',
+          imageUrl: '',
+        },
+      ],
+    })
+  );
+  const jr = migrated.extraSkills.find((s) => s.id === 'xskill-jrpanther');
+  const insta = migrated.extraSkills.find((s) => s.id === 'xskill-insta');
+  assert.equal(jr?.title, 'AI Knowledge');
+  assert.equal(jr?.imageUrl, '/assets/images/xskill_jrpanther_ai_demo.gif');
+  assert.equal(insta?.title, 'Content Creator');
+  assert.equal(insta?.imageUrl, '/assets/images/xskill_insta_reels_followers.gif');
+  assert.match(insta?.statsLine ?? '', /Followers: —/);
+
+  const custom = parseSavedPantherState(
+    JSON.stringify({
+      extraSkills: [
+        {
+          id: 'xskill-insta',
+          title: 'My Social Work',
+          description: 'Custom text I wrote myself.',
+          linkUrl: 'https://example.com',
+          imageUrl: 'data:image/png;base64,AAA',
+          statsLine: 'Followers: 1.2K  ·  Subscribers: 300',
+        },
+      ],
+    })
+  );
+  const kept = custom.extraSkills.find((s) => s.id === 'xskill-insta');
+  assert.equal(kept?.title, 'My Social Work');
+  assert.equal(kept?.description, 'Custom text I wrote myself.');
+  assert.equal(kept?.linkUrl, 'https://example.com');
+  assert.equal(kept?.imageUrl, 'data:image/png;base64,AAA');
+  assert.equal(kept?.statsLine, 'Followers: 1.2K  ·  Subscribers: 300');
+});

@@ -7,6 +7,7 @@ import {
   DEFAULT_GEMINI_MODEL,
   parseAdminSettings,
 } from './adminSettings';
+import { getArenaAiSystemPrompt, getJrPantherSystemPrompt } from './jrPantherAi';
 
 test('parseAdminSettings falls back to defaults on empty or malformed input', () => {
   assert.deepEqual(parseAdminSettings(null), DEFAULT_ADMIN_SETTINGS);
@@ -44,4 +45,18 @@ test('parseAdminSettings rejects unknown providers and keeps known ones', () => 
 
 test('ADMIN_SECRET_CODE is PARTH3492', () => {
   assert.equal(ADMIN_SECRET_CODE, 'PARTH3492');
+});
+
+test('default and custom AI prompts keep the answer-first general-knowledge rule', () => {
+  const defaultPrompt = getJrPantherSystemPrompt(DEFAULT_ADMIN_SETTINGS);
+  assert.match(defaultPrompt, /ANSWER-FIRST GENERAL KNOWLEDGE/);
+  assert.match(defaultPrompt, /do not say "I don't know"/);
+  assert.match(defaultPrompt, /cover every requested part|answer every part/i);
+  assert.match(defaultPrompt, /Never impose an arbitrary short-answer limit/);
+
+  const custom = { ...DEFAULT_ADMIN_SETTINGS, customSystemPrompt: 'Be concise.' };
+  assert.match(getJrPantherSystemPrompt(custom), /^Be concise\./);
+  assert.match(getJrPantherSystemPrompt(custom), /MANDATORY ANSWER POLICY/);
+  assert.match(getJrPantherSystemPrompt(custom), /Do not artificially shorten a response/);
+  assert.match(getArenaAiSystemPrompt(custom), /MANDATORY ANSWER POLICY/);
 });

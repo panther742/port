@@ -61,23 +61,23 @@ interface Topic {
 }
 
 export const JR_PANTHER_FALLBACK: TopicAnswer = {
-  en: "I'm Jr.Panther — I know everything about Panther's design work, skills, experience, services and contact details, and I can help with design, AI, tech, coding and learning questions too. Ask me anything, or just chat with me.",
-  hi: 'Main Jr.Panther hoon — Panther ke design work, skills, experience, services aur contact details sab mujhe pata hai, aur design, AI, tech, coding aur learning ke sawaalon me bhi help kar sakta hoon. Kuch bhi poochho, ya normal chat bhi kar sakte ho.',
+  en: "I'm Jr.Panther. Ask me your question and I'll give you the clearest, most useful answer I can.",
+  hi: 'Main Jr.Panther hoon. Apna sawaal poochho—main uska seedha aur sabse upyogi jawab dene ki koshish karunga.',
 };
 
-/** Alternate phrasings so repeated questions never get the exact same canned reply. */
+/** Clarifying replies are reserved for empty, unclear, or genuinely ambiguous messages. */
 export const JR_PANTHER_FALLBACK_VARIANTS: TopicAnswer[] = [
   {
-    en: "Hmm, I'm not sure about that one. I can help with Panther's design work, services, pricing and contact details — or with design, AI, tech, coding and learning questions. What would you like to know?",
-    hi: 'Hmm, is baare me mujhe pakka nahi pata. Main Panther ke design work, services, pricing aur contact details me help kar sakta hoon — ya design, AI, tech, coding aur learning ke sawaalon me. Aap kya jaanna chahte ho?',
+    en: "I can answer that—what year, place, or version do you mean? That detail changes the answer, so I want to give you the right one.",
+    hi: 'Main jawab de sakta hoon—kis saal, jagah, ya version ki baat hai? Ye detail answer badal sakti hai, isliye sahi context bata do.',
   },
   {
-    en: "I don't have reliable information on that. If it is about Panther, ask me about his work, software, experience, pricing or how to reach him — and for general topics I can help with design, AI, technology and coding. If it still matters, check a trusted source or ask Panther directly.",
-    hi: 'Is baare me mere paas bharosemand information nahi hai. Agar Panther ke baare me hai to unke work, software, experience, pricing ya contact ke baare me poochho — aur general topics me main design, AI, technology aur coding me help kar sakta hoon. Zaroori ho to kisi trusted source se check karo ya Panther se directly poochho.',
+    en: "Let me answer the exact thing you mean. Could you add one detail about the context—such as the year, location, or specific item?",
+    hi: 'Main aapke exact sawaal ka jawab dunga. Bas ek context bata do—jaise saal, jagah, ya kis cheez ki baat ho rahi hai.',
   },
   {
-    en: "That is outside what I can confirm. I am best at Panther's portfolio, plus practical design, AI, tech and coding help — want to try one of those?",
-    hi: 'Ye main pakka confirm nahi kar sakta. Main Panther ke portfolio me aur practical design, AI, tech aur coding help me sabse accha hoon — inme se kuch poochhna chahoge?',
+    en: "I can work through it with you. Which specific situation or version are you asking about?",
+    hi: 'Main is par aapki help karunga. Aap kis specific situation ya version ke baare me poochh rahe ho?',
   },
 ];
 
@@ -1078,12 +1078,25 @@ function answerProfile(
     if (wordCount > 5) return null;
   }
 
-  // Don't override the general brain's design playbooks for "logo"/"poster"/"typography" etc.:
-  // profile topics only take keywords that are genuinely about Panther's own details.
-  const blockedByGeneral: Record<string, boolean> = {
-    skills: false,
-  };
-  void blockedByGeneral;
+  // Never mistake an ordinary general-knowledge question for a Panther profile
+  // question just because a generic word like "who", "work", or "how" matched.
+  const directPantherReference =
+    /\b(?:panther|parth|his|he|him|uska|uski|unka|unke|unko|unhone)\b/.test(normalizedText);
+  const assistantIdentityQuestion =
+    /\b(?:who are you|who made you|what can you do|your name|tum kaun ho|kisne banaya)\b/.test(normalizedText);
+  const combinedProfileAsk =
+    /\b(?:tools?|software|skills?)\b/.test(normalizedText) &&
+    /\b(?:experience|services?|projects?|education)\b/.test(normalizedText);
+  const inheritedProfileContext = Boolean(pm.contextBrief?.topicIds?.length);
+  if (
+    !isBareKeyword &&
+    !directPantherReference &&
+    !assistantIdentityQuestion &&
+    !combinedProfileAsk &&
+    !inheritedProfileContext
+  ) {
+    return null;
+  }
 
   const uniqueIds = [...new Set(fuzzyTopics)];
   const replies = uniqueIds

@@ -8,6 +8,25 @@ import {
 
 export const PANTHER_STORAGE_KEY = 'panther_portfolio_resume_v20';
 
+// Old default copy for the 07 Extra Skills cards (pre-GIF update), used only to
+// recognise untouched saved cards so they can be moved to the new defaults.
+const LEGACY_EXTRA_SKILL_COPY: Record<string, string> = {
+  'xskill-jrpanther':
+    'Built Jr.Panther AI, my own AI assistant that knows my design work, skills and experience.',
+  'xskill-insta':
+    'Creating reels, edits, and social media content with AI tools and creative direction.',
+  'xskill-ai-dev': 'Building and experimenting with AI tools, assistants, and workflow automations.',
+  'xskill-marketing':
+    'Planning content, promotion and branding strategies for creative projects and pages.',
+};
+
+const LEGACY_EXTRA_SKILL_TITLES: Record<string, RegExp> = {
+  'xskill-jrpanther': /^\s*(?:Jr\.Panther AI|AI Knowledge)\s*$/i,
+  'xskill-insta': /^\s*(?:Instagram Content Creator|Reels & Posts)\s*$/i,
+  'xskill-ai-dev': /^\s*AI Development\s*$/i,
+  'xskill-marketing': /^\s*Marketing Strategy\s*$/i,
+};
+
 export interface ContactInquiryInput {
   name: string;
   email: string;
@@ -192,19 +211,35 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
         ? parsed.education
         : DEFAULT_PANTHER_STATE.education,
       extraSkills: Array.isArray(parsed.extraSkills)
-        ? parsed.extraSkills.map((item) =>
-            typeof item === 'string'
-              ? {
-                  id: `xskill-${(item as string).slice(0, 8).toLowerCase().replace(/\s+/g, '-')}`,
-                  title: item as string,
-                  description: '',
-                  linkUrl: '',
-                  imageUrl: '',
-                }
-              : item && item.id === 'xskill-jrpanther' && /^\s*Jr\.Panther AI\s*$/i.test(item.title ?? '')
-                ? { ...item, title: 'AI Knowledge' }
-                : item
-          )
+        ? parsed.extraSkills.map((item) => {
+            if (typeof item === 'string') {
+              return {
+                id: `xskill-${(item as string).slice(0, 8).toLowerCase().replace(/\s+/g, '-')}`,
+                title: item as string,
+                description: '',
+                linkUrl: '',
+                imageUrl: '',
+                statsLine: '',
+              };
+            }
+            if (!item) return item;
+            const defaults = DEFAULT_PANTHER_STATE.extraSkills.find((d) => d.id === item.id);
+            if (!defaults) return item;
+            // Migrate cards saved before the 07 Extra Skills visuals update: replace the old
+            // default copy (and the old "Instagram" label), keep any user edits, and fill in
+            // the default GIF when the card has no image of its own yet.
+            const hadOldDefaultCopy = item.description === LEGACY_EXTRA_SKILL_COPY[item.id];
+            const hadOldTitle = LEGACY_EXTRA_SKILL_TITLES[item.id]?.test(item.title ?? '') ?? false;
+            const hasCustomImage =
+              typeof item.imageUrl === 'string' && item.imageUrl.trim().length > 0;
+            return {
+              ...item,
+              title: hadOldTitle || hadOldDefaultCopy ? defaults.title : item.title,
+              description: hadOldDefaultCopy ? defaults.description : item.description,
+              imageUrl: hasCustomImage ? item.imageUrl : defaults.imageUrl,
+              statsLine: item.statsLine ?? defaults.statsLine,
+            };
+          })
         : DEFAULT_PANTHER_STATE.extraSkills,
       // Section 06 starts empty — user will add their own designs.
       projects: DEFAULT_PANTHER_STATE.projects,

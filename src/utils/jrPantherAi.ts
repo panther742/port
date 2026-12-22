@@ -1,4 +1,4 @@
-import { JR_PANTHER_SYSTEM_PROMPT } from '../data/jrPantherData';
+import { JR_PANTHER_ANSWER_POLICY, JR_PANTHER_SYSTEM_PROMPT } from '../data/jrPantherData';
 import { ARENA_AI_SYSTEM_PROMPT, ARENA_AI_NAME } from '../data/arenaAiData';
 import { getEnvGeminiKey, loadAdminSettings, type AdminSettings } from './adminSettings';
 import type { JrPantherTurn } from './jrPantherEngine';
@@ -54,13 +54,13 @@ export function isJrPantherAiConfigured(): boolean {
 
 export function getJrPantherSystemPrompt(settings: AdminSettings = loadAdminSettings()): string {
   const custom = settings.customSystemPrompt.trim();
-  return custom || JR_PANTHER_SYSTEM_PROMPT;
+  return custom ? `${custom}\n\n${JR_PANTHER_ANSWER_POLICY}` : JR_PANTHER_SYSTEM_PROMPT;
 }
 
-/** Arena AI (agent mode) uses its own agent prompt; the custom override still applies. */
+/** Arena AI (agent mode) uses its own agent prompt; custom text keeps the same answer-first rule. */
 export function getArenaAiSystemPrompt(settings: AdminSettings = loadAdminSettings()): string {
   const custom = settings.customSystemPrompt.trim();
-  return custom || ARENA_AI_SYSTEM_PROMPT;
+  return custom ? `${custom}\n\n${JR_PANTHER_ANSWER_POLICY}` : ARENA_AI_SYSTEM_PROMPT;
 }
 
 export interface JrPantherStreamOptions {
@@ -102,7 +102,7 @@ async function* streamGeminiAnswer(
     config: {
       systemInstruction: getJrPantherSystemPrompt(settings),
       temperature: 0.35,
-      maxOutputTokens: 1200,
+      maxOutputTokens: 8192,
       abortSignal: options.signal,
     },
   });

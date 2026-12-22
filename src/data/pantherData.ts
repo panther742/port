@@ -74,6 +74,8 @@ export interface ExtraSkillItem {
   description: string;
   linkUrl: string;
   imageUrl: string;
+  /** Optional one-line stat strip shown under the card (e.g. "Followers: — · Subscribers: —"). */
+  statsLine?: string;
 }
 
 export interface SectionTitles {
@@ -135,6 +137,11 @@ export const PANTHER_ASSETS = {
   mockupCharacterLook: '/assets/images/panther_character_look.jpg',
   mockupQuoteBanner: '/assets/images/panther_brand_quote_banner.jpg',
   mockupLaserCutting: '/assets/images/mockup_laser_cutting_3d_1795859803792.jpg',
+  // Extra Skills (07) animated work visuals
+  xskillAiDemo: '/assets/images/xskill_jrpanther_ai_demo.gif',
+  xskillReels: '/assets/images/xskill_insta_reels_followers.gif',
+  xskillAiDev: '/assets/images/xskill_ai_dev_jrpanther.gif',
+  xskillMarketing: '/assets/images/xskill_marketing_jrpanther.gif',
 };
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
@@ -172,30 +179,34 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
       id: 'xskill-jrpanther',
       title: 'AI Knowledge',
       description:
-        'Built Jr.Panther AI, my own AI assistant that knows my design work, skills and experience.',
+        'Built Jr.Panther AI, my own AI assistant that knows my design work, skills and experience. Watch the live demo animation to see it answer a visitor question in real time.',
       linkUrl: '',
-      imageUrl: '',
+      imageUrl: '/assets/images/xskill_jrpanther_ai_demo.gif',
     },
     {
       id: 'xskill-insta',
-      title: 'Instagram Content Creator',
-      description: 'Creating reels, edits, and social media content with AI tools and creative direction.',
+      title: 'Content Creator',
+      description:
+        'Designing short-form reels and ready-to-post social creatives — hook, layout, and edit built with AI tools plus my own creative direction.',
       linkUrl: '',
-      imageUrl: '',
+      imageUrl: '/assets/images/xskill_insta_reels_followers.gif',
+      statsLine: 'Followers: —  ·  Subscribers: —',
     },
     {
       id: 'xskill-ai-dev',
       title: 'AI Development',
-      description: 'Building and experimenting with AI tools, assistants, and workflow automations.',
+      description:
+        'Building and experimenting with AI tools, assistants, and workflow automations — from concept and prompt design to a working assistant on a live website.',
       linkUrl: '',
-      imageUrl: '',
+      imageUrl: '/assets/images/xskill_ai_dev_jrpanther.gif',
     },
     {
       id: 'xskill-marketing',
       title: 'Marketing Strategy',
-      description: 'Planning content, promotion and branding strategies for creative projects and pages.',
+      description:
+        'Planning content, promotion and branding strategies for creative projects and pages — audience, content calendar, reach and growth tracking.',
       linkUrl: '',
-      imageUrl: '',
+      imageUrl: '/assets/images/xskill_marketing_jrpanther.gif',
     },
   ],
   experiences: [

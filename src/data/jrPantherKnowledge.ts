@@ -684,8 +684,8 @@ export const BRAIN_PLAYBOOKS: BrainPlaybook[] = [
       /\b(?:parth|panther) (?:ke|ki) (?:extra|dusri|dusre) skills\b/,
     ],
     answer: {
-      en: 'Yes! Besides graphic design, Panther\'s Extra Skills on the site are:\n• AI Knowledge — he built Jr.Panther AI, his own assistant that knows his design work, skills and experience.\n• AI Development — building and experimenting with AI tools, assistants and workflow automations.\n• Instagram Content Creator — reels, edits and social media content with AI tools and creative direction.\n• Marketing Strategy — planning content, promotion and branding strategies for creative projects and pages.\nSo yes, he works with AI and technology alongside his core CorelDRAW and Photoshop design work.',
-      hi: 'Haan! Graphic design ke alawa Panther ki Extra Skills website par ye hain:\n• AI Knowledge — unhone khud Jr.Panther AI banaya hai, unka apna assistant jo unke design work, skills aur experience jaanta hai.\n• AI Development — AI tools, assistants aur workflow automations par kaam aur experiments.\n• Instagram Content Creator — AI tools aur creative direction ke saath reels, edits aur social media content.\n• Marketing Strategy — creative projects aur pages ke liye content, promotion aur branding strategies ki planning.\nTo haan, apne core CorelDRAW aur Photoshop design kaam ke saath-saath wo AI aur technology par bhi kaam karte hain.',
+      en: 'Yes! Besides graphic design, Panther\'s Extra Skills on the site are:\n• AI Knowledge — he built Jr.Panther AI, his own assistant that knows his design work, skills and experience.\n• AI Development — building and experimenting with AI tools, assistants and workflow automations.\n• Content Creator — designing short-form reels and ready-to-post social creatives with AI tools plus his own creative direction.\n• Marketing Strategy — planning content, promotion and branding strategies for creative projects and pages.\nSo yes, he works with AI and technology alongside his core CorelDRAW and Photoshop design work.',
+      hi: 'Haan! Graphic design ke alawa Panther ki Extra Skills website par ye hain:\n• AI Knowledge — unhone khud Jr.Panther AI banaya hai, unka apna assistant jo unke design work, skills aur experience jaanta hai.\n• AI Development — AI tools, assistants aur workflow automations par kaam aur experiments.\n• Content Creator — AI tools aur apni creative direction ke saath short-form reels aur ready-to-post social creatives.\n• Marketing Strategy — creative projects aur pages ke liye content, promotion aur branding strategies ki planning.\nTo haan, apne core CorelDRAW aur Photoshop design kaam ke saath-saath wo AI aur technology par bhi kaam karte hain.',
     },
   },
   /* ------------------------------ General knowledge ------------------------------ */
@@ -699,7 +699,7 @@ export const BRAIN_PLAYBOOKS: BrainPlaybook[] = [
   },
   {
     id: 'why-sky-blue',
-    patterns: [/\bwhy is the sky blue\b/, /\bsky (?:kaise|kyu|kyun) (?:neela|blue)\b/, /\bsky blue kyun\b/, /\bwhat is photosynthesis\b/, /\bphotosynthesis kya\b/, /\bwater cycle\b/],
+    patterns: [/\bwhy is the sky blue\b/, /\bsky (?:kaise|kyu|kyun) (?:neela|blue)\b/, /\bsky blue kyun\b/, /\b(?:what is|explain|define) photosynthesis\b/, /\bphotosynthesis (?:kya|explain|samjhao)\b/, /\bwater cycle\b/],
     answer: {
       en: 'Sunlight contains all colours. Air molecules scatter the short blue wavelengths much more than red — this is called Rayleigh scattering — so blue light reaches your eyes from all directions of the sky. Photosynthesis is how plants make food: using sunlight, they combine carbon dioxide and water into glucose and release oxygen. The water cycle is water evaporating, forming clouds, falling as rain and flowing back to the sea.',
       hi: 'Sunlight me saare colours hote hain. Hawa ke molecules chhoti blue wavelengths ko laal se kahin zyada scatter karte hain — ise Rayleigh scattering kehte hain — isliye aasman ki har direction se blue light aapki aankhon tak pahunchti hai. Photosynthesis me plants khana banate hain: sunlight se carbon dioxide aur paani ko glucose me badalte hain aur oxygen chhodte hain. Water cycle me paani bhaap banta hai, badal banta hai, baarish hoti hai aur wapas samundar me jaata hai.',
@@ -851,6 +851,46 @@ export interface GeneralFact {
 }
 
 export const GENERAL_FACTS: GeneralFact[] = [
+  {
+    id: 'electricity-explained',
+    pattern: /\b(?:how does electricity work|what is electricity|electricity kya hai|bijli kaise kaam karti)\b/,
+    answer: {
+      en: 'Electricity is energy carried by electric charge. In a closed circuit, voltage pushes charges through a conductor; current is the flow of charge, and resistance limits it. A device converts that electrical energy into light, heat, motion or another useful form. AC periodically changes direction; DC flows in one direction.',
+      hi: 'Electricity electric charge se transfer hone wali energy hai. Closed circuit me voltage charge ko wire me chalata hai; current charge ka flow hai aur resistance us flow ko rokta hai. Device is energy ko light, heat, motion ya kisi aur useful form me badalta hai. AC me direction badalti rehti hai, DC ek hi direction me flow karti hai.',
+    },
+  },
+  {
+    id: 'who-invented-ai',
+    pattern: /\b(?:who (?:invented|created|started) (?:artificial intelligence|ai)|who is the father of ai|ai kisne banaya)\b/,
+    answer: {
+      en: 'AI was not invented by one person. The field was formally launched at the 1956 Dartmouth workshop, organized by John McCarthy, who coined the term “artificial intelligence”; early pioneers also included Marvin Minsky, Claude Shannon and others.',
+      hi: 'AI kisi ek insaan ne invent nahi ki. Is field ki shuruaat 1956 ke Dartmouth workshop se hui, jise John McCarthy ne organize kiya tha; “artificial intelligence” term bhi unhone diya. Marvin Minsky, Claude Shannon aur kai doosre researchers bhi early pioneers the.',
+    },
+  },
+  {
+    id: 'cricket-world-cup-2019',
+    pattern: /\b(?:2019|two thousand nineteen)\b[\s\S]{0,40}\b(?:cricket )?(?:world cup|worldcup)\b|\b(?:cricket )?world cup\b[\s\S]{0,40}\b(?:2019|two thousand nineteen)\b/,
+    answer: {
+      en: 'If you mean the men’s ODI Cricket World Cup, England won the 2019 final against New Zealand after a tied match and Super Over. If you mean a different format, tell me which one.',
+      hi: 'Agar aap men’s ODI Cricket World Cup ki baat kar rahe ho, England ne 2019 final New Zealand ke against jeeta tha—match aur Super Over dono tie hone ke baad boundary count se. Kisi aur format ki baat hai to batao.',
+    },
+  },
+  {
+    id: 'cricket-world-cup-clarification',
+    pattern: /\b(?:who won|winner of|won the|cricket)\b[\s\S]{0,48}\b(?:cricket )?(?:world cup|worldcup)\b|\b(?:cricket )?world cup\b[\s\S]{0,32}\b(?:winner|won|who)\b/,
+    answer: {
+      en: 'There are several Cricket World Cups, so the winner depends on format and year. For example, Australia won the men’s ODI World Cup in 2023, while India won the men’s T20 World Cup in 2024. Which format and year do you mean?',
+      hi: 'Cricket World Cup alag formats aur saalon me hote hain, isliye winner format aur year par depend karta hai. Example: men’s ODI World Cup 2023 Australia ne jeeta tha, aur men’s T20 World Cup 2024 India ne. Aap kis format aur year ki baat kar rahe ho?',
+    },
+  },
+  {
+    id: 'live-weather-guidance',
+    pattern: /\b(?:weather|forecast|temperature|rain today|mausam|mosam|baarish|barish)\b/,
+    answer: {
+      en: 'I can’t see a live weather feed in this chat. Check the current forecast for your city; if you paste it here, I can explain the temperature, rain chance and advisories.',
+      hi: 'Is chat me live weather feed nahi hai. Apne shehar ka current forecast check karo; yahan bhej doge to main temperature, baarish ke chance aur advisories samjha dunga.',
+    },
+  },
   {
     id: 'capital-india',
     pattern: /\b(?:capital of india|india'?s capital|india ki rajdhani|bharat ki rajdhani)\b/,

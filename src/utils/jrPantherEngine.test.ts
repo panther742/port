@@ -76,11 +76,29 @@ test('contact, pricing and turnaround answers carry verified links and numbers',
   assert.ok(buildJrPantherAnswer('resume link').includes('assets/Parth_Ahir_Resume.pdf'));
 });
 
-test('unrelated questions fall back politely in the matching language', () => {
-  const allowedEn = [JR_PANTHER_FALLBACK.en, ...JR_PANTHER_FALLBACK_VARIANTS.map((v) => v.en)];
-  const allowedHi = [JR_PANTHER_FALLBACK.hi, ...JR_PANTHER_FALLBACK_VARIANTS.map((v) => v.hi)];
-  assert.ok(allowedEn.includes(buildJrPantherAnswer('Who won the cricket world cup?')));
-  assert.ok(allowedHi.includes(buildJrPantherAnswer('aaj mausam kaisa hai batao')));
+test('general questions get a best-effort answer instead of the old dont-know deflection', () => {
+  const cricket = buildJrPantherAnswer('Who won the cricket world cup?');
+  assert.match(cricket, /Australia.*2023|India.*2024/);
+  assert.doesNotMatch(cricket, /not sure|don't know|outside what I can confirm/i);
+
+  const specificCup = buildJrPantherAnswer('Who won the 2019 cricket world cup?');
+  assert.match(specificCup, /England.*2019/);
+
+  const weather = buildJrPantherAnswer('aaj mausam kaisa hai batao');
+  assert.match(weather, /live weather feed|current forecast/i);
+  assert.doesNotMatch(weather, /mujhe nahi pata|mujhe pakka nahi pata/i);
+
+  assert.match(buildJrPantherAnswer('How does electricity work?'), /voltage|electric charge/i);
+  assert.match(buildJrPantherAnswer('Who invented AI?'), /Dartmouth|John McCarthy/i);
+  assert.match(buildJrPantherAnswer('Explain photosynthesis'), /glucose|oxygen/i);
+});
+
+test('only unclear input gets the short clarifying fallback, not a generic refusal', () => {
+  const answer = buildJrPantherAnswer('asdfgh qwerty zxcvb');
+  assert.match(answer, /detail|context|sawaal|poochho/i);
+  assert.doesNotMatch(answer, /I don't know|not sure|mujhe nahi pata|pakka nahi pata/i);
+  assert.ok(JR_PANTHER_FALLBACK.en.length > 0);
+  assert.ok(JR_PANTHER_FALLBACK_VARIANTS.length > 0);
 });
 
 test('greetings and normal chat get a friendly ChatGPT-style reply', () => {
@@ -102,7 +120,7 @@ test('repeated identical questions never receive the exact same reply twice in a
 
   const fallbackSeen: string[] = [];
   for (let i = 0; i < 4; i += 1) {
-    const reply = buildNonRepeatingJrPantherAnswer('Who won the cricket world cup?', fallbackSeen);
+    const reply = buildNonRepeatingJrPantherAnswer('asdfgh qwerty zxcvb', fallbackSeen);
     if (fallbackSeen.length > 0) {
       assert.notEqual(reply, fallbackSeen[fallbackSeen.length - 1]);
     }
