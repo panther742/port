@@ -1184,9 +1184,9 @@ export function buildGeneralBrainAnswer(
   const raw = prepared.original.trim();
 
   // --- Time & date ---
-  const asksTime = /\b(?:what(?:'s| is)? (?:the )?time|time kya|kitne baje|abhi time|samay kya|current time|time batao|what time is it|time)\b/.test(text) && /\b(?:time|baje|samay|waqt|clock)\b/.test(text);
+  const asksTime = /\b(?:what(?:'s| is)? (?:the )?time|what time is it|time kya(?: hai)?|kitne baje(?: hain| hai| ho)?|abhi (?:time|kitne baje)|samay kya|current time|time batao|waqt kya|clock kya|kya time hua|is it (?:am|pm))\b/.test(text);
   const asksDate = /\b(?:what(?:'s| is)? (?:the )?date|today'?s date|date kya|aaj (?:ki )?(?:date|tarikh)|aaj ka din|which day|konsa din|what day is (?:it|today)|aaj kya (?:din|date)|today date)\b/.test(text);
-  const businessTimeContext = /\b(?:delivery|turnaround|kitne din|kitna time lagega|lagta|takes?|project|design|price|pricing|cost|charge|charges|rate|quote|budget|service|services|logo|poster)\b/.test(text);
+  const businessTimeContext = /\b(?:delivery|turnaround|kitne din|kitna time lagega|lagta|takes?|project|design|price|pricing|cost|charge|charges|rate|quote|budget|service|services|logo|poster|management|manage|productivity|routine|schedule|planning|plan|waste|save)\b/.test(text);
   if ((asksTime || asksDate) && prepared.content.length <= 5 && !businessTimeContext) {
     const kind = asksTime && asksDate ? 'both' : asksTime ? 'time' : 'date';
     return {
