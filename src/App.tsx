@@ -295,7 +295,16 @@ export default function App() {
         </div>
       )}
 
-      <JrPantherChat onOpenAdmin={() => setAdminOpen(true)} onOpenEditMode={handleEnableEditMode} />
+      <JrPantherChat
+        onOpenAdmin={() => setAdminOpen(true)}
+        onOpenEditMode={handleEnableEditMode}
+        getSiteState={() => resumeState}
+        onAgentUpdateState={(next) => {
+          setSavedState(next);
+          setDraftState(next);
+          savePantherStateToStorage(next);
+        }}
+      />
       <AdminPanel
         open={adminOpen}
         onClose={() => setAdminOpen(false)}

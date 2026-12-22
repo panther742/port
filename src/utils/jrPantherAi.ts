@@ -1,6 +1,14 @@
 import { JR_PANTHER_SYSTEM_PROMPT } from '../data/jrPantherData';
+import { ARENA_AI_SYSTEM_PROMPT, ARENA_AI_NAME } from '../data/arenaAiData';
 import { getEnvGeminiKey, loadAdminSettings, type AdminSettings } from './adminSettings';
 import type { JrPantherTurn } from './jrPantherEngine';
+import {
+  applyArenaToolCall,
+  buildArenaSiteSnapshot,
+  toOpenAiTools,
+  type ArenaToolCall,
+} from './arenaAiAgent';
+import type { PantherResumeState } from '../data/pantherData';
 
 /**
  * Resolves the effective API key for the given provider.
@@ -47,6 +55,12 @@ export function isJrPantherAiConfigured(): boolean {
 export function getJrPantherSystemPrompt(settings: AdminSettings = loadAdminSettings()): string {
   const custom = settings.customSystemPrompt.trim();
   return custom || JR_PANTHER_SYSTEM_PROMPT;
+}
+
+/** Arena AI (agent mode) uses its own agent prompt; the custom override still applies. */
+export function getArenaAiSystemPrompt(settings: AdminSettings = loadAdminSettings()): string {
+  const custom = settings.customSystemPrompt.trim();
+  return custom || ARENA_AI_SYSTEM_PROMPT;
 }
 
 export interface JrPantherStreamOptions {
@@ -184,7 +198,199 @@ export async function* streamJrPantherAiAnswer(
     return;
   }
   if (settings.aiProvider === 'offline') {
-    throw new Error('Jr.Panther is set to offline mode.');
+    throw new Error('Arena AI is set to offline mode.');
   }
   yield* streamGeminiAnswer(options, settings);
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Arena AI — agent mode (tool-calling loop)                           */
+/* ------------------------------------------------------------------ */
+
+export interface ArenaAgentOptions {
+  /** Conversation so far (user/assistant text only), oldest first. */
+  history: JrPantherTurn[];
+  /** The new user message. */
+  userMessage: string;
+  /** Current live site state (for the snapshot tool). */
+  getState: () => PantherResumeState;
+  /** Applies a state patch produced by a tool call. */
+  setState: (next: PantherResumeState) => void;
+  /** Optional callback so the UI can scroll to a section after a tool runs. */
+  onScrollTo?: (elementId: string) => void;
+  /** Called for every streamed text delta. */
+  onText: (delta: string) => void;
+  /** Optional abort signal. */
+  signal?: AbortSignal;
+  settings?: AdminSettings;
+}
+
+interface OpenAiToolCallDelta {
+  index?: number;
+  id?: string;
+  type?: string;
+  function?: { name?: string; arguments?: string };
+}
+
+async function postArenaChat(body: Record<string, unknown>, apiKey: string, base: string, signal?: AbortSignal) {
+  return fetch(`${base}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    signal,
+    body: JSON.stringify(body),
+  });
+}
+
+/**
+ * Runs one Arena AI agent turn: streams assistant text and executes any tool
+ * calls the model requests against the live site state. Loops until the model
+ * produces a final answer (max 6 tool rounds).
+ */
+export async function runArenaAgentTurn(options: ArenaAgentOptions): Promise<void> {
+  const settings = options.settings ?? loadAdminSettings();
+  const apiKey = getArenaApiKey(settings);
+  if (!apiKey) {
+    throw new Error('Arena AI API key is not configured.');
+  }
+  const base = (settings.arenaBaseUrl || 'https://api.arena.ai/v1').replace(/\/+$/, '');
+  const model = settings.arenaModel || DEFAULT_ARENA_MODEL_FALLBACK;
+  const systemPrompt = getArenaAiSystemPrompt(settings);
+
+  const messages: Record<string, unknown>[] = [
+    {
+      role: 'system',
+      content:
+        systemPrompt +
+        '\n\nCurrent live site snapshot (JSON):\n' +
+        buildArenaSiteSnapshot(options.getState()),
+    },
+    ...options.history.map((turn) => ({
+      role: turn.role === 'assistant' ? 'assistant' : 'user',
+      content: turn.content,
+    })),
+    { role: 'user', content: options.userMessage },
+  ];
+
+  const tools = toOpenAiTools();
+
+  for (let round = 0; round < 6; round += 1) {
+    if (options.signal?.aborted) return;
+
+    const response = await postArenaChat(
+      { model, stream: true, temperature: 0.3, messages, tools, tool_choice: 'auto' },
+      apiKey,
+      base,
+      options.signal
+    );
+
+    if (!response.ok || !response.body) {
+      throw new Error(`Arena AI request failed (${response.status}).`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let assistantText = '';
+    const toolCalls: { id: string; name: string; arguments: string }[] = [];
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data:')) continue;
+        const payload = trimmed.slice(5).trim();
+        if (!payload || payload === '[DONE]') continue;
+        try {
+          const parsed = JSON.parse(payload) as {
+            choices?: {
+              delta?: {
+                content?: string;
+                tool_calls?: OpenAiToolCallDelta[];
+              };
+            }[];
+          };
+          const delta = parsed.choices?.[0]?.delta;
+          if (!delta) continue;
+          if (delta.content) {
+            assistantText += delta.content;
+            options.onText(delta.content);
+          }
+          if (Array.isArray(delta.tool_calls)) {
+            for (const tc of delta.tool_calls) {
+              const index = typeof tc.index === 'number' ? tc.index : 0;
+              if (!toolCalls[index]) {
+                toolCalls[index] = {
+                  id: tc.id || `call_${index}`,
+                  name: tc.function?.name || '',
+                  arguments: '',
+                };
+              }
+              if (tc.id) toolCalls[index].id = tc.id;
+              if (tc.function?.name) toolCalls[index].name += tc.function.name;
+              if (tc.function?.arguments) toolCalls[index].arguments += tc.function.arguments;
+            }
+          }
+        } catch {
+          // Ignore malformed keep-alive chunks.
+        }
+      }
+    }
+
+    const pending = toolCalls.filter((c) => c && c.name);
+    if (pending.length === 0) {
+      // Final answer reached.
+      return;
+    }
+
+    // Record the assistant tool-call turn, then execute each tool.
+    messages.push({
+      role: 'assistant',
+      content: assistantText || null,
+      tool_calls: pending.map((c) => ({
+        id: c.id,
+        type: 'function',
+        function: { name: c.name, arguments: c.arguments || '{}' },
+      })),
+    });
+
+    for (const call of pending) {
+      let args: Record<string, unknown> = {};
+      try {
+        args = JSON.parse(call.arguments || '{}') as Record<string, unknown>;
+      } catch {
+        args = {};
+      }
+
+      if (call.name === 'get_site_snapshot') {
+        messages.push({
+          role: 'tool',
+          tool_call_id: call.id,
+          content: buildArenaSiteSnapshot(options.getState()),
+        });
+        continue;
+      }
+
+      const outcome = applyArenaToolCall(
+        { name: call.name, arguments: args } satisfies ArenaToolCall,
+        options.getState()
+      );
+      options.setState(outcome.state);
+      if (outcome.scrollTo) options.onScrollTo?.(outcome.scrollTo);
+      messages.push({
+        role: 'tool',
+        tool_call_id: call.id,
+        content: JSON.stringify({ ok: true, summary: outcome.summary }),
+      });
+    }
+  }
+}
+
+const DEFAULT_ARENA_MODEL_FALLBACK = 'gpt-4o-mini';

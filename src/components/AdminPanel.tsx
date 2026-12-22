@@ -120,7 +120,7 @@ export function AdminPanel({
     try {
       if (settings.aiProvider === 'offline') {
         setTestState('error');
-        setTestMessage('Jr.Panther is set to Offline Verified Engine — no AI key required.');
+        setTestMessage('Arena AI is set to Offline Verified Engine — no AI key required.');
         return;
       }
 
@@ -220,7 +220,7 @@ export function AdminPanel({
                 Admin Panel
               </p>
               <p className="text-[11px] text-[#3B2B00] font-mono font-semibold leading-tight mt-0.5">
-                Jr.Panther AI &amp; site settings
+                Arena AI &amp; site settings
               </p>
             </div>
           </div>
@@ -253,7 +253,7 @@ export function AdminPanel({
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" style={{ color: GOLD }} />
               <h3 className="font-display text-sm font-bold text-[#F2F4EE]">
-                Jr.Panther AI Engine
+                Arena AI Engine
               </h3>
             </div>
 
@@ -413,7 +413,7 @@ export function AdminPanel({
 
             {settings.aiProvider === 'offline' && (
               <div className="mc-panel-elevated p-4 text-xs text-[#C7D2C4] leading-relaxed">
-                Jr.Panther will answer from the built-in verified knowledge base (strict answers,
+                Arena AI will answer from the built-in verified knowledge base (strict answers,
                 English + Hinglish). No API key is needed and no data leaves the browser.
               </div>
             )}
@@ -446,7 +446,7 @@ export function AdminPanel({
             <div className="flex items-center gap-2">
               <Bot className="w-4 h-4" style={{ color: GOLD }} />
               <h3 className="font-display text-sm font-bold text-[#F2F4EE]">
-                Jr.Panther System Prompt (optional override)
+                Arena AI System Prompt (optional override)
               </h3>
             </div>
             <textarea
