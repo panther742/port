@@ -319,7 +319,7 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
           .filter((m) => m.role === 'assistant' && m.content.trim().length > 0)
           .map((m) => m.content);
         await streamWordByWord(
-          buildNonRepeatingJrPantherAnswer(userMessage, assistantHistory)
+          buildNonRepeatingJrPantherAnswer(userMessage, assistantHistory, { history })
         );
       }
 
