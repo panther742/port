@@ -31,7 +31,9 @@ export function ExtraSkillsSection({
   onChangeSubtitle,
   onChangeExtraSkills,
 }: ExtraSkillsSectionProps) {
-  const [selectedId, setSelectedId] = useState<string>(extraSkills[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState<string>(
+    extraSkills.find((item) => item.title === 'Story Writing')?.id ?? extraSkills[0]?.id ?? ''
+  );
   const [editingMode, setEditingMode] = useState(false);
   const activeItem = extraSkills.find((item) => item.id === selectedId) ?? extraSkills[0];
 
@@ -264,7 +266,10 @@ export function ExtraSkillsSection({
 
             {/* Right Preview Panel */}
             {activeItem && (
-              <div className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between">
+              <div
+                className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between"
+                style={{ justifyContent: 'flex-start' }}
+              >
                 <div className="relative aspect-[16/10] w-full mc-slot overflow-hidden">
                   {activeItem.imageUrl.trim() ? (
                     <img
@@ -281,7 +286,6 @@ export function ExtraSkillsSection({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D100D]/90 via-[#0D100D]/25 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
-                      <p className="text-xs font-mono text-[#F5B000]">Featured Extra Skill</p>
                       <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#F2F4EE]">
                         {activeItem.title}
                       </h3>
@@ -289,7 +293,10 @@ export function ExtraSkillsSection({
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#C3CEC0]">
+                <div
+                  className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#C3CEC0]"
+                  style={{ marginTop: 0, paddingTop: 4 }}
+                >
                   <div className="max-w-xl">
                     <p className="leading-relaxed">{activeItem.description}</p>
                     {activeItem.statsLine?.trim() && (

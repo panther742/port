@@ -20,6 +20,9 @@ const LEGACY_EXTRA_SKILL_COPY: Record<string, string> = {
     'Planning content, promotion and branding strategies for creative projects and pages.',
 };
 
+const PREVIOUS_MARKETING_DEFAULT_COPY =
+  'Planning content, promotion and branding strategies for creative projects and pages — audience, content calendar, reach and growth tracking.';
+
 const LEGACY_EXTRA_SKILL_TITLES: Record<string, RegExp> = {
   'xskill-jrpanther': /^\s*(?:Jr\.Panther AI|AI Knowledge)\s*$/i,
   'xskill-insta': /^\s*(?:Instagram Content Creator|Reels & Posts)\s*$/i,
@@ -228,10 +231,17 @@ export function parseSavedPantherState(raw: string | null): PantherResumeState {
             // Migrate cards saved before the 07 Extra Skills visuals update: replace the old
             // default copy (and the old "Instagram" label), keep any user edits, and fill in
             // the default GIF when the card has no image of its own yet.
-            const hadOldDefaultCopy = item.description === LEGACY_EXTRA_SKILL_COPY[item.id];
+            const hadOldDefaultCopy =
+              item.description === LEGACY_EXTRA_SKILL_COPY[item.id] ||
+              (item.id === 'xskill-marketing' && item.description === PREVIOUS_MARKETING_DEFAULT_COPY);
             const hadOldTitle = LEGACY_EXTRA_SKILL_TITLES[item.id]?.test(item.title ?? '') ?? false;
+            const hasPreviousMarketingGif =
+              item.id === 'xskill-marketing' &&
+              item.imageUrl === '/assets/images/xskill_marketing_jrpanther.gif';
             const hasCustomImage =
-              typeof item.imageUrl === 'string' && item.imageUrl.trim().length > 0;
+              typeof item.imageUrl === 'string' &&
+              item.imageUrl.trim().length > 0 &&
+              !hasPreviousMarketingGif;
             return {
               ...item,
               title: hadOldTitle || hadOldDefaultCopy ? defaults.title : item.title,

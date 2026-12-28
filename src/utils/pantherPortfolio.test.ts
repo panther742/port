@@ -111,6 +111,10 @@ test('07 Extra Skills default cards carry animated GIF visuals and placeholder s
   const reels = skills.find((s) => s.id === 'xskill-insta');
   assert.ok(reels);
   assert.equal(reels?.title, 'Content Creator');
+  const storyWriting = skills.find((s) => s.id === 'xskill-marketing');
+  assert.equal(storyWriting?.title, 'Story Writing');
+  assert.equal(storyWriting?.imageUrl, '/assets/images/xskill_story_writing.gif');
+  assert.ok(!/marketing|branding|promotion/i.test(storyWriting?.description ?? ''));
   assert.ok(!/instagram/i.test(reels?.description ?? ''));
   // Placeholder only — no invented follower/subscriber figures.
   assert.match(reels?.statsLine ?? '', /Followers: —/);
@@ -137,6 +141,14 @@ test('parseSavedPantherState migrates legacy Extra Skill cards without overwriti
           linkUrl: '',
           imageUrl: '',
         },
+        {
+          id: 'xskill-marketing',
+          title: 'Marketing Strategy',
+          description:
+            'Planning content, promotion and branding strategies for creative projects and pages — audience, content calendar, reach and growth tracking.',
+          linkUrl: '',
+          imageUrl: '/assets/images/xskill_marketing_jrpanther.gif',
+        },
       ],
     })
   );
@@ -147,6 +159,10 @@ test('parseSavedPantherState migrates legacy Extra Skill cards without overwriti
   assert.equal(insta?.title, 'Content Creator');
   assert.equal(insta?.imageUrl, '/assets/images/xskill_insta_reels_followers.gif');
   assert.match(insta?.statsLine ?? '', /Followers: —/);
+  const migratedStory = migrated.extraSkills.find((s) => s.id === 'xskill-marketing');
+  assert.equal(migratedStory?.title, 'Story Writing');
+  assert.equal(migratedStory?.description, DEFAULT_PANTHER_STATE.extraSkills.find((s) => s.id === 'xskill-marketing')?.description);
+  assert.equal(migratedStory?.imageUrl, '/assets/images/xskill_story_writing.gif');
 
   const custom = parseSavedPantherState(
     JSON.stringify({

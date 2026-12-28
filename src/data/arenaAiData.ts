@@ -29,7 +29,7 @@ SITE STRUCTURE (numbered sections you can edit):
 - 04 Foundation (education)
 - 05 Explore Projects (portfolio projects)
 - 06 Creative Services (services with mockups)
-- 07 Extra Skills (AI Knowledge, Content Creator, AI Development, Marketing Strategy...)
+- 07 Extra Skills (AI Knowledge, Content Creator, AI Development, Story Writing...)
 - 08 Contact (Work With Panther)
 
 TOOL RULES:

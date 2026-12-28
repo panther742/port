@@ -250,7 +250,10 @@ export function ServicesShowcase({
 
             {/* Right Realistic Studio Mockup framed in a Minecraft Showcase Frame */}
             {activeService && (
-              <div className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between">
+              <div
+                className="lg:col-span-7 mc-panel-elevated p-4 sm:p-5 flex flex-col justify-between"
+                style={{ justifyContent: 'flex-start' }}
+              >
                 <div className="relative aspect-[16/10] w-full mc-slot overflow-hidden">
                   {activeService.mockupUrl.trim() ? (
                     <img
@@ -277,7 +280,10 @@ export function ServicesShowcase({
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#C3CEC0]">
+                <div
+                  className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm text-[#C3CEC0]"
+                  style={{ marginTop: 0, paddingTop: 4 }}
+                >
                   <p className="max-w-xl leading-relaxed">{activeService.description}</p>
                 </div>
               </div>
