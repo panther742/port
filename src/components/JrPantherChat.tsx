@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type FormEvent,
@@ -185,8 +184,6 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
   }, [isStreaming]);
 
   const [settings, setSettings] = useState<AdminSettings>(() => loadAdminSettings());
-  const aiStatus = useMemo(() => getJrPantherAiStatus(settings), [settings]);
-  const aiConfigured = aiStatus.configured;
 
   // React to Admin Panel saves without needing a page reload.
   useEffect(() => {
@@ -593,10 +590,6 @@ export function JrPantherChat({ onOpenAdmin, onOpenEditMode, getSiteState, onAge
                 <ArrowUp className="w-4.5 h-4.5" strokeWidth={2.75} />
               </button>
             </div>
-            <p className="mt-1.5 px-1 text-[10px] font-mono text-[#8E9B8B] text-center">
-              {JR_PANTHER_NAME} · Panther&apos;s agent-mode AI
-              {aiConfigured ? ' · AI connected' : ' · offline answers'}
-            </p>
           </form>
         </div>
         </div>

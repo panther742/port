@@ -141,7 +141,7 @@ export const PANTHER_ASSETS = {
   xskillAiDemo: '/assets/images/xskill_jrpanther_ai_demo.gif',
   xskillReels: '/assets/images/xskill_insta_reels_followers.gif',
   xskillAiDev: '/assets/images/xskill_ai_dev_jrpanther.gif',
-  xskillMarketing: '/assets/images/xskill_marketing_jrpanther.gif',
+  xskillStoryWriting: '/assets/images/xskill_story_writing.gif',
 };
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioFilter; label: string }[] = [
@@ -202,11 +202,11 @@ export const DEFAULT_PANTHER_STATE: PantherResumeState = {
     },
     {
       id: 'xskill-marketing',
-      title: 'Marketing Strategy',
+      title: 'Story Writing',
       description:
-        'Planning content, promotion and branding strategies for creative projects and pages — audience, content calendar, reach and growth tracking.',
+        'Writing imaginative stories with memorable characters, engaging scenes, and creative twists.',
       linkUrl: '',
-      imageUrl: '/assets/images/xskill_marketing_jrpanther.gif',
+      imageUrl: '/assets/images/xskill_story_writing.gif',
     },
   ],
   experiences: [
